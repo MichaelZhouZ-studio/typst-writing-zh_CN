@@ -1,0 +1,304 @@
+---
+name: typst-writing
+description: Typst 写作与排版的完整工作流、规范与范例库。凡是用 Typst 写中文/英文文档（论文、报告、公文、讲义、简历、幻灯片、书籍章节），或需要 Typst 语法速查、set/show 规则、中文排版（CJK 字体、首行缩进、标点、GB/T 7714 文献、党政机关公文 GB/T 9704 版式）、公式、表格图、模板开发、Universe 包选型、编译排错时使用。Covers Typst 0.13–0.15: markup/code/math modes, styling and introspection, Chinese typography, math, tables/figures, page layout, bibliography, packages, and compile-time debugging.
+agent_created: true
+metadata:
+  version: "1.0"
+  targets: "Typst 0.13–0.15（示例按 0.15.2 验证）"
+  official: "https://typst.app/docs/"
+  chinese: "https://typst.dev/"
+---
+
+# Typst 写作与排版（typst-writing）
+
+Typst 把「标记语言 + 脚本语言 + 数学排版」合成一套系统：日常写作像 Markdown，
+需要自动化时能写函数、读数据、算布局，公式又能接近 LaTeX 的质量。
+本 skill 的目标不是罗列 API，而是让写出来的文档**结构正确、样式可维护、中文排得对、交付前真的检查过**。
+
+## 先记住五条
+
+1. **先语义，后样式。** 标题用 `=`，图表用 `figure`，引用用 `@label`；不要把「图 1」「表 2」「[3]」手打进正文。
+2. **样式只写一次。** 全局用 `set`，局部用 `show`，成套样式封装成模板函数；正文里不出现零散的 `#text(size: ...)`。
+3. **中文先配置再写作。** `lang`、`region`、`font`、`par` 四件套没配好，后面写什么都是错的（见 [03-中文排版](references/03-中文排版.md)）。
+4. **改一次，编译一次。** Typst 编译是毫秒到秒级，不要攒一堆错误再查；报错先看 [09-编译与排错](references/09-编译与排错.md)。
+5. **编译成功 ≠ 排版正确。** 交付前必须渲染成 PNG 逐页看：溢出、孤行、图表错位、字体回退都只有看图才发现。
+
+## 任务路由：先读哪一份
+
+| 你现在要做的 | 先读 | 再查 |
+|---|---|---|
+| 第一次写 / 语法记不清 | [01-语言与语法](references/01-语言与语法.md) | [10-范例库](references/10-范例库.md) |
+| 调样式、写模板、做自动化 | [02-样式与模板](references/02-样式与模板.md) | [06-页面版式](references/06-页面版式.md) |
+| 写中文文档（重点） | [03-中文排版](references/03-中文排版.md) | [11-写作规范](references/11-写作规范.md) |
+| 公式、符号、单位 | [04-数学公式](references/04-数学公式.md) | [11-写作规范](references/11-写作规范.md) |
+| 表格、图、子图、题注 | [05-表格图表](references/05-表格图表.md) | [01-语言与语法](references/01-语言与语法.md) |
+| 页面、页眉页脚、封面、目录 | [06-页面版式](references/06-页面版式.md) | [02-样式与模板](references/02-样式与模板.md) |
+| 参考文献、交叉引用 | [07-引用与文献](references/07-引用与文献.md) | [11-写作规范](references/11-写作规范.md) |
+| 选包、装包、离线 | [08-包与生态](references/08-包与生态.md) | [09-编译与排错](references/09-编译与排错.md) |
+| 报错、字体缺失、布局不收敛 | [09-编译与排错](references/09-编译与排错.md) | [03-中文排版](references/03-中文排版.md) |
+| 要一份能改的成品 | `assets/templates/` | [10-范例库](references/10-范例库.md) |
+| 写党政机关公文（通知、请示、报告、批复、函等） | `assets/templates/zh-gongwen.typ` | [10-范例库](references/10-范例库.md) §4 |
+
+> 不要一上来通读全部参考。先按上表读一份，写完立刻编译；遇到具体问题再查第二份。
+
+## 最小可用骨架（中文，复制即用）
+
+```typst
+#set document(title: "文档标题", author: "作者")
+#set page(
+  paper: "a4",
+  margin: (x: 2.6cm, y: 2.54cm),
+  numbering: "1",
+)
+#set text(
+  lang: "zh",
+  region: "CN",
+  font: ((name: "Times New Roman", covers: "latin-in-cjk"), "Source Han Serif SC", "SimSun"),
+  size: 10.5pt,
+)
+#set par(
+  justify: true,
+  leading: 0.8em,
+  first-line-indent: (amount: 2em, all: true),
+  spacing: 0.7em,
+)
+#set heading(numbering: "1.1")
+#show heading: set text(font: ("Source Han Sans", "SimHei"), weight: "bold")
+#show heading: set text(cjk-latin-spacing: none)
+
+= 引言
+
+中文正文。英文与数字 123 会自动处理中西文间距，不要在源码里手动加空格。
+
+== 研究背景
+
+#lorem(30)
+
+= 方法
+
+#figure(
+  table(
+    columns: 3,
+    stroke: none,
+    table.hline(),
+    table.header([名称], [数量], [备注]),
+    table.hline(stroke: 0.5pt),
+    [甲], [1], [第一项],
+    [乙], [2], [第二项],
+    table.hline(),
+  ),
+  caption: [三线表示例],
+) <tab:demo>
+
+如@tab:demo 所示，数据符合预期。
+```
+
+这份骨架没有封面、目录和文献；需要完整成品时用 `assets/templates/` 下对应模板：`zh-report.typ`（技术报告）、`zh-gongwen.typ`（党政机关公文）、`zh-paper.typ`（学术论文）、`zh-slides.typ`（幻灯片）。
+
+## 三模式速查
+
+| 模式 | 进入方式 | 用途 | 例子 |
+|---|---|---|---|
+| 标记 Markup | 默认 | 正文、标题、列表 | `= 标题`、`*粗*`、`- 项` |
+| 代码 Code | `#` 或代码块 | 变量、函数、逻辑 | `#let x = 1`、`#(1 + 2)` |
+| 数学 Math | `$...$` | 公式 | `$x^2 + y^2 = z^2$` |
+
+切换规则只有一句话：**在标记里用 `#` 进入代码；在代码里用 `[...]` 回到标记；用 `$...$` 进入数学。**
+进入代码后，同一条表达式内不需要重复 `#`。
+
+```typst
+#let name = "Typst"
+#let greeting(who) = [你好，#who！]
+
+#greeting(name)
+
+#let items = (1, 2, 3)
+#for x in items [第 #x 项 ]
+```
+
+## 最常用的写法（先会这些就够写 80%）
+
+| 要做的事 | 写法 |
+|---|---|
+| 一级/二级标题 | `= 标题` / `== 小节` |
+| 粗体/斜体 | `*粗体*` / `_斜体_` |
+| 无序/有序列表 | `- 项` / `+ 项` |
+| 术语表 | `/ 术语：解释` |
+| 引用块 | `> 引文` |
+| 行内代码/代码块 | `` `code` `` / 三个反引号围栏 |
+| 链接 | `https://typst.app` 或 `#link("...")[文字]` |
+| 标签/引用 | `= 标题 <sec:intro>` / `@sec:intro` |
+| 脚注 | `正文#footnote[脚注内容]` |
+| 行内/行间公式 | `$x$` / `$ x $`（两侧留空格即成块） |
+| 换行不分段 | 行尾 `\` |
+| 不换行空格 | `~` |
+| 注释 | `// 单行` / `/* 多行 */` |
+| 插入图片 | `#image("fig/a.png", width: 80%)` |
+| 带题注的图 | `#figure(image("a.png"), caption: [说明]) <fig:a>` |
+| 表格 | `#table(columns: 3, [a], [b], [c])` |
+| 目录 | `#outline(title: [目录], depth: 2)` |
+| 参考文献 | `#bibliography("refs.bib", style: "gb-7714-2015-numeric")` |
+| 分页/分栏 | `#pagebreak()` / `#columns(2)[...]` |
+
+## 中文排版默认值（为什么是这些数）
+
+| 项目 | 推荐值 | 理由 |
+|---|---|---|
+| 语言/地区 | `lang: "zh", region: "CN"` | 启用中文断行、标点压缩、正确引号；繁体用 `"TW"` |
+| 正文字体 | 西文 Times New Roman + 中文思源宋体/宋体 | 用 `covers: "latin-in-cjk"` 防止中西共用标点被西文字体抢走 |
+| 字号 | 10.5pt（五号）或 12pt（小四） | 中文打印常用字号 |
+| 行距 | `leading: 0.75em–0.85em` | 行高 ≈ 字号 + leading；0.8em 约等于 1.8 倍行距 |
+| 首行缩进 | `(amount: 2em, all: true)` | 中文每段缩进两字，首段也缩进 |
+| 对齐 | `justify: true` | 中文两端对齐；纯英文可改 `false` |
+| 段间距 | `spacing: 0.5em–0.8em` | 书籍可设 0，报告留一点 |
+| 中英间距 | `cjk-latin-spacing: auto`（默认） | 自动加 1/4 空隙，**不要手打空格** |
+| 标题字体 | 黑体/思源黑体，加粗 | 宋体常无粗体字形，见 [03](references/03-中文排版.md) |
+| 图表题注 | 表题在上、图题在下 | 用 `figure.caption(position:)` 控制 |
+
+## 十条硬规则（违反就会返工）
+
+1. **不要用空格、回车、空行做布局。** 用 `#v()`、`#h()`、`#grid()`、`#align()`、`#block()`。
+2. **不要手写编号。** 图表、公式、章节、文献全部用计数器或 `@ref`；手写编号一改就全错。
+3. **不要把样式散落在正文。** 一段一个 `#text(size: 9pt)` 的文档无法维护；统一进 `set`/`show` 或模板。
+4. **`\` 只是换行，不是分段。** 分段用空行；连续两个 `\` 不会产生空行。
+5. **中文里不要手动加中英文空格。** Typst 的 `cjk-latin-spacing` 已经处理；手加会变成双倍空隙。引用写成 `如@fig:x 所示`：`@` 前不加空格，后面必须加空格或标点，否则 `@fig:x所示` 会把汉字吞进标签名（见 [07](references/07-引用与文献.md)）。
+6. **标记模式调用函数必须带 `#`。** `text(red)[x]` 是正文文字，`#text(red)[x]` 才是调用。
+7. **内容用 `[...]`，不要用 `"..."`。** 字符串不是内容；`#text("红色")` 会报类型错误。
+8. **路径用 `/`，不要用 `\`。** Typst 0.15 起禁止反斜杠路径；`"fig\\a.png"` 会失败。
+9. **引用前先有编号。** 公式要 `#set math.equation(numbering: "(1)")`，标题要 `#set heading(numbering: ...)`，否则 `@label` 报错。
+10. **不要搬运 LaTeX/Word 命令。** `\section{}`、`\textbf{}`、`**加粗**` 都不是 Typst 语法。
+
+## 工作流（照做，不要跳步）
+
+### 0. 先定规格
+
+写之前先回答：文档类型（论文/报告/讲义/简历/幻灯片）、纸张与版心、字号行距、单双栏、是否中文、是否需要目录/页眉/文献。
+规格不清就先看 `assets/templates/` 里最接近的一份，改它比从零写快。
+
+### 1. 搭语义骨架
+
+先只写标题层级、图表占位、公式编号、文献引用键，**不写样式**：
+
+```typst
+= 引言
+== 背景
+= 方法
+#figure(..., caption: [...]) <fig:pipeline>
+如@fig:pipeline 所示……
+= 实验
+= 结论
+```
+
+### 2. 配全局样式
+
+把字体、页面、段落、标题、图表题注一次性配好，再填内容。中文务必先配 [03](references/03-中文排版.md) 的四件套。
+
+### 3. 填内容
+
+按 [11-写作规范](references/11-写作规范.md) 写：一段一意、标题平行、图表先引用后出现、数字单位统一、术语一致。
+
+### 4. 编译并修错
+
+```bash
+python scripts/typst_build.py 文档.typ --png
+```
+
+脚本会优先调用本机 `typst` CLI；没有 CLI 时回退到 Python 的 `typst` 包（`pip install typst`）。
+先消灭 error，再处理 warning（字体、未定义引用、布局不收敛）。
+
+### 5. 视觉验收
+
+用 `--png` 导出后逐页看，至少检查：
+
+- 有没有文字/表格溢出到页边距外；
+- 中文有没有变成豆腐块或奇怪的默认字体；
+- 标题编号是否连续、层级是否跳级；
+- 图表编号与题注位置是否正确，正文是否先引用后出现；
+- 公式编号是否连续，变量是否斜体、单位是否正体；
+- 页眉页脚、目录页码是否正确；
+- 有没有孤行（标题在页底、正文在下一页）和难看的断行。
+
+### 6. 交付
+
+交付 PDF + `.typ` 源文件 + 用到的字体清单（或字体文件路径）+ 编译命令。
+如果用了 `@preview` 包，写明包名和版本；换机器时版本漂移会改变排版。
+
+## 报错急救表
+
+| 报错关键词 | 多半是 | 怎么办 |
+|---|---|---|
+| `unknown variable` | 拼写错、没 `import`、标记里漏了 `#` | 查拼写；`#import`；函数调用前加 `#` |
+| `expected content, found string` | 把 `"..."` 当正文传给内容参数 | 改 `[...]`，或 `text("...")` |
+| `unclosed delimiter` | `[` `]`、`{` `}`、`(` `)` 不配对 | 从报错行往前找最近的未闭合符号 |
+| `no such label` | 标签不存在/拼错/被条件分支跳过 | 搜 `<label>`；确认该元素一定被渲染 |
+| `cannot reference equation without numbering` | 公式没编号 | `#set math.equation(numbering: "(1)")` |
+| `unknown font family` | 字体名错/未安装 | `typst fonts` 查名；装字体；加回退列表 |
+| `file not found` | 相对路径基准错 | 路径相对 `.typ` 文件；必要时 `--root` |
+| `package not found` | 包名/版本错/没网 | 查 Universe；用缓存或 `--package-path` |
+| `layout did not converge` | `context`/`measure`/`state` 形成循环 | 去掉自引用；把测量移出被测量内容 |
+| `maximum function call depth` | 无限递归 | 加终止条件；检查函数是否调用自身 |
+| `unexpected argument` | 参数名/参数位置错 | 查该函数的参考页；注意命名参数用 `:` |
+
+更完整的错误清单和调试方法见 [09-编译与排错](references/09-编译与排错.md)。
+
+## 包选型（按需，不要一上来堆包）
+
+| 需求 | 包 | 说明 |
+|---|---|---|
+| 画流程图/几何图 | `@preview/cetz` | 程序化绘图，学习曲线中等 |
+| 复杂表格（合并单元格、跨页表头） | `@preview/tablex` | 内置 `table` 不够用时再用 |
+| 图表按章编号 | `@preview/i-figured` | 图 1.1、表 2.3、公式 (3.1) |
+| 幻灯片 | `@preview/touying` | 功能最全；简单场景也可不用包 |
+| 代码块行号/文件名/高亮 | `@preview/codly` | 2.x 需要 Typst 0.15+ |
+| 定理环境 | `@preview/theorion` | 定理、引理、证明成套 |
+| 算法伪代码 | `@preview/algo` / `@preview/lovelace` | 按语法风格选 |
+| 中文源码换行去空格 | `@preview/cjk-unbreak` | 也可用 show regex 自己写 |
+| 宋体伪粗体 | `@preview/cuti` | 宋体/黑体没有粗体字形时 |
+| 图标 | `@preview/fontawesome` | 常用图标 |
+
+版本会变，引用前先查 [Universe](https://typst.app/universe) 或 [08-包与生态](references/08-包与生态.md)。
+
+## 交付前检查清单
+
+- [ ] `typst compile` 零 error；warning 已逐条判断（字体、引用、收敛）。
+- [ ] 中文字体真实存在，未出现 `unknown font family`；正文不是默认回退字体。
+- [ ] 中文标点全角；破折号 `——`、省略号 `……`、书名号 `《》` 正确。
+- [ ] 每段首行缩进 2 字符（含首段）；行距、段距统一。
+- [ ] 标题编号连续、层级不跳级；目录页码与正文一致。
+- [ ] 图表编号连续；表题在上、图题在下；正文先引用后出现。
+- [ ] 公式编号连续；变量斜体、单位正体；行间公式后没有多余缩进。
+- [ ] 参考文献格式统一（GB/T 7714 或其他指定样式），正文引用无遗漏。
+- [ ] 页眉页脚、封面、目录、页码（罗马/阿拉伯）正确。
+- [ ] 逐页看过 PNG：无溢出、无孤行、无图表错位。
+- [ ] 源文件无 `TODO`、占位文字、注释掉的旧版本。
+- [ ] 交付物包含 PDF、源文件、字体/包版本说明。
+
+## 参考文件
+
+1. [01-语言与语法](references/01-语言与语法.md)：三模式、标记全表、代码模式、数据类型、模块、语法陷阱。
+2. [02-样式与模板](references/02-样式与模板.md)：set/show、选择器、context、counter/state/query、模板函数。
+3. [03-中文排版](references/03-中文排版.md)：字体、字号、缩进、标点、中英混排、标题、三线表、页眉页脚。
+4. [04-数学公式](references/04-数学公式.md)：公式语法、对齐、矩阵、编号、单位、符号。
+5. [05-表格图表](references/05-表格图表.md)：table/grid、三线表、跨页、figure、子图、题注。
+6. [06-页面版式](references/06-页面版式.md)：页面、页眉页脚、封面、目录、分栏、模板结构。
+7. [07-引用与文献](references/07-引用与文献.md)：label/ref、BibLaTeX、Hayagriva、GB/T 7714、多文献表。
+8. [08-包与生态](references/08-包与生态.md)：Universe、包管理、离线、推荐包与版本。
+9. [09-编译与排错](references/09-编译与排错.md)：CLI、错误分类、调试技巧、布局收敛、HTML 导出。
+10. [10-范例库](references/10-范例库.md)：可直接编译的完整范例与拆解。
+11. [11-写作规范](references/11-写作规范.md)：结构、标题、图表、数字、单位、标点、文献、AI 写作注意。
+
+模板：`assets/templates/zh-report.typ`（技术报告）、`zh-gongwen.typ`（党政机关公文）、`zh-paper.typ`（学术论文）、`zh-slides.typ`（幻灯片）。
+脚本：`scripts/typst_build.py`（编译/导出 PNG）、`scripts/typst_lint.py`（中文排版预检）。
+
+**公文模板（`zh-gongwen.typ`）速用**：在文件顶部调用 `#show: gongwen.with(title: ..., issuer: ..., doc-number: ..., recipient: ..., signer: ..., date: ..., footer-style: ...)`，正文直接用 `= / == / === / ====` 写一至四级标题（编号“一、/（一）/1./（1）”由模板生成，不要手打）；**新建文档先问用户页脚样式**：`footer-style: "file"`（小五黑体文档标题 + 小五楷体“第 x 页 共 x 页”）或 `"gb"`（四号书宋“— x —”，单页居右、双页居左）。`title` 含 `#linebreak()` 时必须另给 `doc-title` 传不含换行的纯文本标题。需装方正书宋、方正小标宋、方正兰亭中黑、方正黑体、方正楷体、方正仿宋及 Times New Roman（缺字体自动回退但版式会偏）；依赖 `@preview/pointless-size:0.1.2`。完整说明与参数表见 [10-范例库](references/10-范例库.md) §4。
+
+## 官方与社区资料
+
+- 官方文档：<https://typst.app/docs/>
+- 官方教程：<https://typst.app/docs/tutorial/>
+- 中文教程（小蓝书）：<https://typst.dev/tutorial/>
+- 中文社区导航：<https://typst.dev/guide/>
+- 中文文档：<https://typst.dev/docs/>
+- Universe：<https://typst.app/universe>
+- 源码与变更日志：<https://github.com/typst/typst>
+- Awesome Typst：<https://github.com/qjcg/awesome-typst>
