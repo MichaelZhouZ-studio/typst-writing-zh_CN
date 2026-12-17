@@ -2,8 +2,8 @@
 
 [简体中文](README.md) | **English**
 
-> A skill built on [Typst](https://typst.app): trying to make Typst a document format that works **for both AI and people**.
-> The vision — in some situations, let `.typ` become the `.docx` of the AI era.
+> A skill built on Typst: trying to make Typst a document format that works for both AI and people.
+> The vision: in certain situations, let `.typ` become the `.docx` of the AI era.
 
 `.docx` runs the office world because anyone can open it, edit it, and send it on — but it is not friendly to AI: binary, layout buried in scattered parameters, one style change rippling across the whole file. Typst keeps content as plain text, folds styles into `set`/`show`, and compiles in milliseconds to seconds — **an AI can read it, edit it, and compile to verify it directly; a human can just as easily read it, edit it, and see the result**.
 
@@ -27,7 +27,7 @@ Not a Typst syntax dictionary, but an **executable set of conventions**: semanti
 
 This repository follows the `SKILL.md` skill convention. Once installed, when you ask a compatible AI assistant (opencode, etc.) for anything Typst-related, it loads this skill automatically, follows the **task routing table** inside to read the right reference, and uses the bundled scripts to compile and lint.
 
-Scenarios covered: course papers, academic papers, technical reports, theses, magazine-style long reads, slides, résumés, handouts, book chapters; plus Typst syntax lookup, `set`/`show` styling, Chinese typography (CJK fonts, first-line indent, punctuation, GB/T 7714 bibliography, GB/T 9704 standard-document layout), math, tables and figures, page layout, template authoring, Universe package selection, and compile-time debugging.
+Scenarios covered: course papers, academic papers, technical reports, theses, magazine-style long reads, slides, résumés, handouts, book chapters; plus Typst syntax lookup, `set`/`show` styling, Chinese typography (CJK fonts, first-line indent, punctuation, GB/T 7714 bibliography, standard formal-document layout), math, tables and figures, page layout, template authoring, Universe package selection, and compile-time debugging.
 
 ## What's inside
 
@@ -62,7 +62,7 @@ git clone https://github.com/MichaelZhouZ-studio/typst-writing.git "$env:USERPRO
 Once installed, just describe what you need:
 
 - "Write a Chinese technical report in Typst with a cover, a table of contents, and a GB/T 7714 bibliography."
-- "Typeset this material following the GB/T 9704 layout, with `— x —` style page numbers in the footer."
+- "Typeset this material in the standard national-format layout, with `— x —` style page numbers in the footer."
 - "The table in my paper breaks across pages — I want the header repeated on every page."
 - "This Typst file says `unknown font family`; help me fix it."
 - "Run a pre-compile check on this document."
@@ -104,7 +104,7 @@ Both scripts use the same exit codes: `0` success / pass, `1` compile failure or
 | Template | Type | Usage | Notes & dependencies |
 |---|---|---|---|
 | `zh-report.typ` | Technical report | `#show: report.with(...)` | Cover, abstract, TOC (Roman numerals), running header, GB/T 7714 bibliography; Source Han Serif / SimSun + Times New Roman; needs `refs.bib` |
-| `zh-gongwen.typ` | Standard document | `#show: gongwen.with(...)` | Follows the GB/T 9704—2012 layout convention; level 1–4 heading numbering generated automatically; `footer-style: "file"` (doc title + page X of Y) or `"gb"` (size-four Song, — x —); needs Founder (Fangzheng) fonts and `@preview/pointless-size:0.1.2` |
+| `zh-standard.typ` | Standard document | `#show: standard.with(...)` | Follows the national standard formal-document layout (red-header style cover, 24 mm margins on all sides); level 1–4 heading numbering generated automatically; `footer-style: "file"` (doc title + page X of Y) or `"gb"` (size-four Song, — x —); needs Founder (Fangzheng) fonts and `@preview/pointless-size:0.1.2` |
 | `zh-paper.typ` | Academic paper | `#show: paper.with(...)` | Title, authors and affiliations, abstract, keywords, theorem/proof environments, GB/T 7714 bibliography; SimSun / Source Han Serif + Times New Roman; needs `refs.bib` |
 | `zh-thesis.typ` | Degree thesis | `#show: thesis.with(...)` | Cover, copyright page, Chinese and English abstracts, TOC, body, acknowledgements, bibliography; Founder fonts (Latin letters taken over by Times New Roman); needs `refs.bib` |
 | `zh-magazine.typ` | Magazine-style long read | Edit the document directly | A4 portrait, five pages; 5 built-in theme palettes, switch by changing `THEME`; Founder fonts |

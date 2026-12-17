@@ -2,8 +2,8 @@
 
 **简体中文** | [English](README.en.md)
 
-> 一个基于 [Typst](https://typst.app) 开发的 Skill：试图让 Typst 成为**同时利好 AI 和人**的文档格式。
-> 愿景是——在某些情境下，让 `.typ` 成为 AI 时代的 `.docx`。
+> 基于 Typst 开发的 Skill：试图让 Typst 成为同时利好 AI 和人的文档格式。
+> 愿景是（在某些情境下）让 `.typ` 能够成为 AI 时代的 `.docx`。
 
 `.docx` 统治办公，靠的是“人点开就能改、发出去就能看”，但它对 AI 并不友好：二进制、二分布局参数、改一处版式要动一大片。Typst 把内容写成纯文本、把样式收进 `set`/`show`、编译只需毫秒到秒级——**AI 能直接读、直接改、直接编译验证，人也能直接读、直接改、直接看结果**。
 
@@ -62,7 +62,7 @@ git clone https://github.com/MichaelZhouZ-studio/typst-writing.git "$env:USERPRO
 装上之后，直接用自然语言提需求：
 
 - “用 Typst 写一份中文技术报告，要有封面、目录和 GB/T 7714 参考文献。”
-- “把这份材料按 GB/T 9704 的版式排一下，页脚用 `— x —` 式页码。”
+- “把这份材料按国标规范版式排一下，页脚用 `— x —` 式页码。”
 - “论文里的表格跨页了，表头要每页重复。”
 - “这个 Typst 文件报 `unknown font family`，帮我看看怎么修。”
 - “给这份文档做一遍编译前检查。”
@@ -103,7 +103,7 @@ python scripts/typst_lint.py 文档.typ --no-fonts       # 跳过字体安装检
 | 模板 | 类型 | 用法 | 说明与依赖 |
 |---|---|---|---|
 | `zh-report.typ` | 技术报告 | `#show: report.with(...)` | 封面、摘要、目录（罗马页码）、页眉、GB/T 7714 文献；思源宋体/宋体 + Times New Roman；依赖同目录 `refs.bib` |
-| `zh-gongwen.typ` | 标准文书 | `#show: gongwen.with(...)` | 参照 GB/T 9704—2012 版式规范；一至四级标题编号自动生成，不要手打；`footer-style: "file"`（文档标题 + 第 x 页 共 x 页）或 `"gb"`（四号书宋 — x —）；需方正字族与 `@preview/pointless-size:0.1.2` |
+| `zh-standard.typ` | 标准文书 | `#show: standard.with(...)` | 参照国标规范版式（红色页首标识与红线、四边 24mm 版心）；一至四级标题编号自动生成，不要手打；`footer-style: "file"`（文档标题 + 第 x 页 共 x 页）或 `"gb"`（四号书宋 — x —）；需方正字族与 `@preview/pointless-size:0.1.2` |
 | `zh-paper.typ` | 学术论文 | `#show: paper.with(...)` | 题目、作者与单位、摘要、关键词、定理与证明环境、GB/T 7714 文献；SimSun / 思源宋体 + Times New Roman；依赖同目录 `refs.bib` |
 | `zh-thesis.typ` | 学位论文 | `#show: thesis.with(...)` | 封面、版权声明、中英文摘要、目录、正文、致谢、参考文献；方正字族（拉丁字母由 Times New Roman 接管）；依赖同目录 `refs.bib` |
 | `zh-magazine.typ` | 电子杂志风长文 | 直接改文档内容 | A4 竖版五页；内置 5 套主题色板，改 `THEME` 一处即可换肤；方正字族 |

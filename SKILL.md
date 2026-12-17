@@ -1,6 +1,6 @@
 ---
 name: typst-writing
-description: Typst 写作与排版的完整工作流、规范与范例库。凡是用 Typst 写中文/英文文档（论文、报告、公文、讲义、简历、幻灯片、书籍章节），或需要 Typst 语法速查、set/show 规则、中文排版（CJK 字体、首行缩进、标点、GB/T 7714 文献、党政机关公文 GB/T 9704 版式）、公式、表格图、模板开发、Universe 包选型、编译排错时使用。Covers Typst 0.13–0.15: markup/code/math modes, styling and introspection, Chinese typography, math, tables/figures, page layout, bibliography, packages, and compile-time debugging.
+description: Typst 写作与排版的完整工作流、规范与范例库。凡是用 Typst 写中文/英文文档（论文、报告、标准文书、讲义、简历、幻灯片、书籍章节），或需要 Typst 语法速查、set/show 规则、中文排版（CJK 字体、首行缩进、标点、GB/T 7714 文献、国标规范文书版式）、公式、表格图、模板开发、Universe 包选型、编译排错时使用。Covers Typst 0.13–0.15: markup/code/math modes, styling and introspection, Chinese typography, math, tables/figures, page layout, bibliography, packages, and compile-time debugging.
 agent_created: true
 metadata:
   version: "1.0"
@@ -37,7 +37,7 @@ Typst 把「标记语言 + 脚本语言 + 数学排版」合成一套系统：�
 | 选包、装包、离线 | [08-包与生态](references/08-包与生态.md) | [09-编译与排错](references/09-编译与排错.md) |
 | 报错、字体缺失、布局不收敛 | [09-编译与排错](references/09-编译与排错.md) | [03-中文排版](references/03-中文排版.md) |
 | 要一份能改的成品 | `assets/templates/` | [10-范例库](references/10-范例库.md) |
-| 写党政机关公文（通知、请示、报告、批复、函等） | `assets/templates/zh-gongwen.typ` | [10-范例库](references/10-范例库.md) §4 |
+| 写规范版式的标准文书（通知、申请、说明、函件等） | `assets/templates/zh-standard.typ` | [10-范例库](references/10-范例库.md) §4 |
 
 > 不要一上来通读全部参考。先按上表读一份，写完立刻编译；遇到具体问题再查第二份。
 
@@ -93,7 +93,7 @@ Typst 把「标记语言 + 脚本语言 + 数学排版」合成一套系统：�
 如@tab:demo 所示，数据符合预期。
 ```
 
-这份骨架没有封面、目录和文献；需要完整成品时用 `assets/templates/` 下对应模板：`zh-report.typ`（技术报告）、`zh-gongwen.typ`（党政机关公文）、`zh-paper.typ`（学术论文）、`zh-slides.typ`（幻灯片）。
+这份骨架没有封面、目录和文献；需要完整成品时用 `assets/templates/` 下对应模板：`zh-report.typ`（技术报告）、`zh-standard.typ`（标准文书）、`zh-paper.typ`（学术论文）、`zh-slides.typ`（幻灯片）。
 
 ## 三模式速查
 
@@ -287,10 +287,10 @@ python scripts/typst_build.py 文档.typ --png
 10. [10-范例库](references/10-范例库.md)：可直接编译的完整范例与拆解。
 11. [11-写作规范](references/11-写作规范.md)：结构、标题、图表、数字、单位、标点、文献、AI 写作注意。
 
-模板：`assets/templates/zh-report.typ`（技术报告）、`zh-gongwen.typ`（党政机关公文）、`zh-paper.typ`（学术论文）、`zh-slides.typ`（幻灯片）。
+模板：`assets/templates/zh-report.typ`（技术报告）、`zh-standard.typ`（标准文书）、`zh-paper.typ`（学术论文）、`zh-slides.typ`（幻灯片）。
 脚本：`scripts/typst_build.py`（编译/导出 PNG）、`scripts/typst_lint.py`（中文排版预检）。
 
-**公文模板（`zh-gongwen.typ`）速用**：在文件顶部调用 `#show: gongwen.with(title: ..., issuer: ..., doc-number: ..., recipient: ..., signer: ..., date: ..., footer-style: ...)`，正文直接用 `= / == / === / ====` 写一至四级标题（编号“一、/（一）/1./（1）”由模板生成，不要手打）；**新建文档先问用户页脚样式**：`footer-style: "file"`（小五黑体文档标题 + 小五楷体“第 x 页 共 x 页”）或 `"gb"`（四号书宋“— x —”，单页居右、双页居左）。`title` 含 `#linebreak()` 时必须另给 `doc-title` 传不含换行的纯文本标题。需装方正书宋、方正小标宋、方正兰亭中黑、方正黑体、方正楷体、方正仿宋及 Times New Roman（缺字体自动回退但版式会偏）；依赖 `@preview/pointless-size:0.1.2`。完整说明与参数表见 [10-范例库](references/10-范例库.md) §4。
+**标准文书模板（`zh-standard.typ`）速用**：在文件顶部调用 `#show: standard.with(title: ..., issuer: ..., doc-number: ..., recipient: ..., signer: ..., date: ..., footer-style: ...)`，正文直接用 `= / == / === / ====` 写一至四级标题（编号“一、/（一）/1./（1）”由模板生成，不要手打）；**新建文档先问用户页脚样式**：`footer-style: "file"`（小五黑体文档标题 + 小五楷体“第 x 页 共 x 页”）或 `"gb"`（四号书宋“— x —”，单页居右、双页居左）。`title` 含 `#linebreak()` 时必须另给 `doc-title` 传不含换行的纯文本标题。需装方正书宋、方正小标宋、方正兰亭中黑、方正黑体、方正楷体、方正仿宋及 Times New Roman（缺字体自动回退但版式会偏）；依赖 `@preview/pointless-size:0.1.2`。完整说明与参数表见 [10-范例库](references/10-范例库.md) §4。
 
 ## 官方与社区资料
 
