@@ -9,13 +9,25 @@
 
 `typst-writing` distills "writing, laying out, and verifying a document correctly with Typst" into a workflow an AI assistant can load and follow.
 
+## Origin: why this skill exists
+
+In 2026 I wanted to try writing and typesetting documents together with AI. The requirements were modest, yet nothing on the shelf fit:
+
+- **Word doesn't work.** `.docx` is designed for "open it and edit by hand": a binary package with styles scattered across parameters. AI struggles to read it, struggles more to change it, and the result often drifts.
+- **HTML doesn't either.** Every time AI hands back a web page, fixing one line or moving one paragraph means going back to it — and when I want to tweak a spot myself, there's no way in.
+- **Markdown falls short.** For plain text content it is plenty, but I'm a humanities student: what I actually typeset is course papers, a résumé, and occasionally something a bit more eye-catching — Markdown's expressiveness and styling range can't carry that.
+
+That left LaTeX and Typst. At the end of 2026, I picked Typst: the source is plain text, so AI can read it, edit it, and compile to verify it directly; styles live in the source, so when I want a small tweak I change one line myself instead of going back to AI; its syntax is far gentler than LaTeX and reads close to Markdown, so a non-engineer can pick it up; and CJK line breaking, fonts, math, and tables are supported natively, with compile times in seconds.
+
+So this skill is the result: the pitfalls I hit and the practices that held up, written down once so AI writes by the same workflow, checks against the same standards, and I can take over the editing at any moment. Working for both AI and people — that is what it means.
+
 ## What this is
 
 Not a Typst syntax dictionary, but an **executable set of conventions**: semantics before styling, configure Chinese typography before writing, compile after every edit, and compiling successfully is not the same as typesetting correctly (render to PNG and inspect every page before delivery).
 
 This repository follows the `SKILL.md` skill convention. Once installed, when you ask a compatible AI assistant (opencode, etc.) for anything Typst-related, it loads this skill automatically, follows the **task routing table** inside to read the right reference, and uses the bundled scripts to compile and lint.
 
-Scenarios covered: academic papers, technical reports, Chinese official documents (gongwen), theses, magazine-style long reads, slides, résumés, handouts, book chapters; plus Typst syntax lookup, `set`/`show` styling, Chinese typography (CJK fonts, first-line indent, punctuation, GB/T 7714 bibliography, GB/T 9704 official document layout), math, tables and figures, page layout, template authoring, Universe package selection, and compile-time debugging.
+Scenarios covered: course papers, academic papers, technical reports, theses, magazine-style long reads, slides, résumés, handouts, book chapters; plus Typst syntax lookup, `set`/`show` styling, Chinese typography (CJK fonts, first-line indent, punctuation, GB/T 7714 bibliography, GB/T 9704 standard-document layout), math, tables and figures, page layout, template authoring, Universe package selection, and compile-time debugging.
 
 ## What's inside
 
@@ -50,7 +62,7 @@ git clone https://github.com/MichaelZhouZ-studio/typst-writing.git "$env:USERPRO
 Once installed, just describe what you need:
 
 - "Write a Chinese technical report in Typst with a cover, a table of contents, and a GB/T 7714 bibliography."
-- "Typeset this notice as a Chinese official document, with GB-style page numbers in the footer."
+- "Typeset this material following the GB/T 9704 layout, with `— x —` style page numbers in the footer."
 - "The table in my paper breaks across pages — I want the header repeated on every page."
 - "This Typst file says `unknown font family`; help me fix it."
 - "Run a pre-compile check on this document."
@@ -92,7 +104,7 @@ Both scripts use the same exit codes: `0` success / pass, `1` compile failure or
 | Template | Type | Usage | Notes & dependencies |
 |---|---|---|---|
 | `zh-report.typ` | Technical report | `#show: report.with(...)` | Cover, abstract, TOC (Roman numerals), running header, GB/T 7714 bibliography; Source Han Serif / SimSun + Times New Roman; needs `refs.bib` |
-| `zh-gongwen.typ` | Chinese official document | `#show: gongwen.with(...)` | Follows GB/T 9704—2012; level 1–4 heading numbering generated automatically; `footer-style: "file"` (doc title + page X of Y) or `"gb"` (size-four Song, — x —); needs Founder (Fangzheng) fonts and `@preview/pointless-size:0.1.2` |
+| `zh-gongwen.typ` | Standard document | `#show: gongwen.with(...)` | Follows the GB/T 9704—2012 layout convention; level 1–4 heading numbering generated automatically; `footer-style: "file"` (doc title + page X of Y) or `"gb"` (size-four Song, — x —); needs Founder (Fangzheng) fonts and `@preview/pointless-size:0.1.2` |
 | `zh-paper.typ` | Academic paper | `#show: paper.with(...)` | Title, authors and affiliations, abstract, keywords, theorem/proof environments, GB/T 7714 bibliography; SimSun / Source Han Serif + Times New Roman; needs `refs.bib` |
 | `zh-thesis.typ` | Degree thesis | `#show: thesis.with(...)` | Cover, copyright page, Chinese and English abstracts, TOC, body, acknowledgements, bibliography; Founder fonts (Latin letters taken over by Times New Roman); needs `refs.bib` |
 | `zh-magazine.typ` | Magazine-style long read | Edit the document directly | A4 portrait, five pages; 5 built-in theme palettes, switch by changing `THEME`; Founder fonts |
@@ -140,7 +152,7 @@ typst-writing/
 - **Typst**: 0.13–0.15; examples verified on 0.15.2. Install the `typst` CLI, or use the Python fallback via `pip install typst`.
 - **Python 3.9+**: only needed to run the two scripts in `scripts/`.
 - **Fonts**: the Chinese templates expect specific fonts (Source Han Serif/Sans, Founder/Fangzheng families, etc. — see each template header). Missing fonts fall back automatically, but the layout will drift; install them as noted.
-- **Network**: the first compile that uses a `@preview` package (such as `pointless-size:0.1.2` for the official-document template) downloads it; later compiles use the local cache.
+- **Network**: the first compile that uses a `@preview` package (such as `pointless-size:0.1.2` for the standard-document template) downloads it; later compiles use the local cache.
 
 ## Feedback & contributing
 
