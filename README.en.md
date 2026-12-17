@@ -1,0 +1,149 @@
+# typst-writing
+
+[简体中文](README.md) | **English**
+
+> A skill built on [Typst](https://typst.app): trying to make Typst a document format that works **for both AI and people**.
+> The vision — in some situations, let `.typ` become the `.docx` of the AI era.
+
+`.docx` runs the office world because anyone can open it, edit it, and send it on — but it is not friendly to AI: binary, layout buried in scattered parameters, one style change rippling across the whole file. Typst keeps content as plain text, folds styles into `set`/`show`, and compiles in milliseconds to seconds — **an AI can read it, edit it, and compile to verify it directly; a human can just as easily read it, edit it, and see the result**.
+
+`typst-writing` distills "writing, laying out, and verifying a document correctly with Typst" into a workflow an AI assistant can load and follow.
+
+## What this is
+
+Not a Typst syntax dictionary, but an **executable set of conventions**: semantics before styling, configure Chinese typography before writing, compile after every edit, and compiling successfully is not the same as typesetting correctly (render to PNG and inspect every page before delivery).
+
+This repository follows the `SKILL.md` skill convention. Once installed, when you ask a compatible AI assistant (opencode, etc.) for anything Typst-related, it loads this skill automatically, follows the **task routing table** inside to read the right reference, and uses the bundled scripts to compile and lint.
+
+Scenarios covered: academic papers, technical reports, Chinese official documents (gongwen), theses, magazine-style long reads, slides, résumés, handouts, book chapters; plus Typst syntax lookup, `set`/`show` styling, Chinese typography (CJK fonts, first-line indent, punctuation, GB/T 7714 bibliography, GB/T 9704 official document layout), math, tables and figures, page layout, template authoring, Universe package selection, and compile-time debugging.
+
+## What's inside
+
+| Item | Where | Notes |
+|---|---|---|
+| Main skill file | [`SKILL.md`](SKILL.md) | Five principles, task routing table, minimal starter, three-mode cheat sheet, Chinese typography defaults, ten hard rules, six-step workflow, error first-aid table, package selection, pre-delivery checklist |
+| Topic references (11) | [`references/`](references/) | From syntax to debugging; read on demand, not cover to cover |
+| Chinese templates (6) | [`assets/templates/`](assets/templates/) | All compile as-is; replace the content and go |
+| Helper scripts (2) | [`scripts/`](scripts/) | Build/export and pre-compile typography lint |
+
+## Installation
+
+Drop the whole repository into your AI assistant's skills directory; updates come straight from the repo:
+
+```bash
+# macOS / Linux: user-level install (available to every project)
+git clone https://github.com/MichaelZhouZ-studio/typst-writing.git ~/.config/opencode/skills/typst-writing
+```
+
+```powershell
+# Windows PowerShell
+git clone https://github.com/MichaelZhouZ-studio/typst-writing.git "$env:USERPROFILE\.config\opencode\skills\typst-writing"
+```
+
+- **Single project**: clone into `<project>/.opencode/skills/typst-writing`.
+- **No git**: click `Code → Download ZIP` on the repo page, rename the extracted folder to `typst-writing`, and place it in the directory above — make sure `SKILL.md` sits right inside it.
+- **Update**: `git pull` inside that folder.
+- Other assistants that support the `SKILL.md` convention work too — put it in their skills directory (e.g. `~/.claude/skills/` for Claude Code).
+
+## Quick start
+
+Once installed, just describe what you need:
+
+- "Write a Chinese technical report in Typst with a cover, a table of contents, and a GB/T 7714 bibliography."
+- "Typeset this notice as a Chinese official document, with GB-style page numbers in the footer."
+- "The table in my paper breaks across pages — I want the header repeated on every page."
+- "This Typst file says `unknown font family`; help me fix it."
+- "Run a pre-compile check on this document."
+
+The assistant follows the workflow in `SKILL.md`: set the spec → build the semantic skeleton → configure global styles → fill in content → compile and fix errors → inspect every rendered page → deliver.
+
+### Using the scripts directly (optional)
+
+The scripts work without any AI assistant. They need Python 3.9+ and a local `typst` CLI (if missing, they fall back to the Python package from `pip install typst`).
+
+```bash
+# Compile to PDF (same name, .pdf suffix, by default)
+python scripts/typst_build.py doc.typ
+
+# Export every page to PNG for visual inspection
+python scripts/typst_build.py doc.typ --png --ppi 150
+
+# Export selected pages / custom resolution / recompile on change
+python scripts/typst_build.py doc.typ --png --pages 1-3 --ppi 144
+python scripts/typst_build.py doc.typ --watch
+
+# Extra font and package directories
+python scripts/typst_build.py doc.typ --font-path ./fonts --package-path ./packages
+```
+
+```bash
+# Pre-compile lint: half-width punctuation, hand-typed numbering, undefined refs,
+# backslash paths, unversioned @preview imports, leftover LaTeX/Markdown syntax,
+# missing Chinese fonts ...
+python scripts/typst_lint.py doc.typ
+python scripts/typst_lint.py chapters/*.typ --strict   # treat WARN as failure
+python scripts/typst_lint.py doc.typ --no-fonts        # skip font-installation check
+```
+
+Both scripts use the same exit codes: `0` success / pass, `1` compile failure or ERROR, `2` bad arguments or environment.
+
+## Templates
+
+| Template | Type | Usage | Notes & dependencies |
+|---|---|---|---|
+| `zh-report.typ` | Technical report | `#show: report.with(...)` | Cover, abstract, TOC (Roman numerals), running header, GB/T 7714 bibliography; Source Han Serif / SimSun + Times New Roman; needs `refs.bib` |
+| `zh-gongwen.typ` | Chinese official document | `#show: gongwen.with(...)` | Follows GB/T 9704—2012; level 1–4 heading numbering generated automatically; `footer-style: "file"` (doc title + page X of Y) or `"gb"` (size-four Song, — x —); needs Founder (Fangzheng) fonts and `@preview/pointless-size:0.1.2` |
+| `zh-paper.typ` | Academic paper | `#show: paper.with(...)` | Title, authors and affiliations, abstract, keywords, theorem/proof environments, GB/T 7714 bibliography; SimSun / Source Han Serif + Times New Roman; needs `refs.bib` |
+| `zh-thesis.typ` | Degree thesis | `#show: thesis.with(...)` | Cover, copyright page, Chinese and English abstracts, TOC, body, acknowledgements, bibliography; Founder fonts (Latin letters taken over by Times New Roman); needs `refs.bib` |
+| `zh-magazine.typ` | Magazine-style long read | Edit the document directly | A4 portrait, five pages; 5 built-in theme palettes, switch by changing `THEME`; Founder fonts |
+| `zh-slides.typ` | Slides (16:9) | Edit the document directly | No third-party packages; SimHei / Source Han Sans + Arial |
+| `refs.bib` | Sample bibliography | — | One Chinese journal article, one English conference paper, one book, one thesis |
+
+Each template's header comment documents its parameters and required fonts; field-by-field notes and breakdowns live in [`references/10-范例库.md`](references/10-范例库.md).
+
+## Reference documents
+
+| Document | Contents |
+|---|---|
+| [`01-语言与语法.md`](references/01-语言与语法.md) | Three modes, full markup table, code mode, data types, modules, syntax traps |
+| [`02-样式与模板.md`](references/02-样式与模板.md) | set/show, selectors, context, counter/state/query, template functions |
+| [`03-中文排版.md`](references/03-中文排版.md) | Fonts, sizes, indentation, punctuation, CJK–Latin mixing, headings, three-line tables, headers and footers |
+| [`04-数学公式.md`](references/04-数学公式.md) | Equation syntax, alignment, matrices, numbering, units, symbols |
+| [`05-表格图表.md`](references/05-表格图表.md) | table/grid, three-line tables, page breaks, figure, subfigures, captions |
+| [`06-页面版式.md`](references/06-页面版式.md) | Pages, headers and footers, covers, TOC, columns, template structure |
+| [`07-引用与文献.md`](references/07-引用与文献.md) | label/ref, BibLaTeX, Hayagriva, GB/T 7714, multiple bibliographies |
+| [`08-包与生态.md`](references/08-包与生态.md) | Universe, package management, offline use, recommended packages and versions |
+| [`09-编译与排错.md`](references/09-编译与排错.md) | CLI, error categories, debugging techniques, layout convergence, HTML export |
+| [`10-范例库.md`](references/10-范例库.md) | Complete compilable examples with walkthroughs |
+| [`11-写作规范.md`](references/11-写作规范.md) | Structure, headings, figures and tables, numbers, units, punctuation, citations, AI-writing caveats |
+
+## Repository layout
+
+```text
+typst-writing/
+├── SKILL.md                  # Main skill file: principles, routing, workflow, checklist
+├── README.md                 # Chinese README
+├── README.en.md              # English README (this file)
+├── references/               # 11 topic references
+│   ├── 01-语言与语法.md
+│   ├── ...
+│   └── 11-写作规范.md
+├── assets/
+│   └── templates/            # 6 Chinese templates + refs.bib
+└── scripts/
+    ├── typst_build.py        # Compile to PDF / export PNG
+    └── typst_lint.py         # Chinese typography lint
+```
+
+## Requirements
+
+- **Typst**: 0.13–0.15; examples verified on 0.15.2. Install the `typst` CLI, or use the Python fallback via `pip install typst`.
+- **Python 3.9+**: only needed to run the two scripts in `scripts/`.
+- **Fonts**: the Chinese templates expect specific fonts (Source Han Serif/Sans, Founder/Fangzheng families, etc. — see each template header). Missing fonts fall back automatically, but the layout will drift; install them as noted.
+- **Network**: the first compile that uses a `@preview` package (such as `pointless-size:0.1.2` for the official-document template) downloads it; later compiles use the local cache.
+
+## Feedback & contributing
+
+Issues, PRs, and template contributions are welcome: a missing error case in the debugging table, a template that drifts under some font setup, or a `.typ` template you find useful — send it over.
+
+If it helped you get a document typeset right, a Star is the best support.

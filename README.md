@@ -1,0 +1,148 @@
+# typst-writing
+
+**简体中文** | [English](README.en.md)
+
+> 一个基于 [Typst](https://typst.app) 开发的 Skill：试图让 Typst 成为**同时利好 AI 和人**的文档格式。
+> 愿景是——在某些情境下，让 `.typ` 成为 AI 时代的 `.docx`。
+
+`.docx` 统治办公，靠的是“人点开就能改、发出去就能看”，但它对 AI 并不友好：二进制、二分布局参数、改一处版式要动一大片。Typst 把内容写成纯文本、把样式收进 `set`/`show`、编译只需毫秒到秒级——**AI 能直接读、直接改、直接编译验证，人也能直接读、直接改、直接看结果**。
+
+`typst-writing` 要做的，是把“用 Typst 把文档写对、排好、验过”这件事，沉淀成 AI 助手可以直接加载的一套工作流。
+
+## 这是什么
+
+这不是一份 Typst 语法词典，而是一套**可执行的规范**：先语义后样式、中文先配置再写作、改一次编译一次、编译成功不等于排版正确（交付前必须渲染成 PNG 逐页看）。
+
+本仓库遵循 `SKILL.md` 技能规范。安装后，当你在 opencode 等支持该规范的 AI 助手里提出 Typst 相关需求，助手会自动加载本技能，按里面的**任务路由表**读取对应参考文档，并用附带脚本完成编译与预检。
+
+覆盖场景：学术论文、技术报告、党政机关公文、学位论文、杂志长文、幻灯片、简历、讲义、书籍章节；以及 Typst 语法速查、`set`/`show` 样式规则、中文排版（CJK 字体、首行缩进、标点、GB/T 7714 文献、GB/T 9704 公文版式）、公式、表格图、页面版式、模板开发、Universe 包选型、编译排错。
+
+## 里面有什么
+
+| 内容 | 位置 | 说明 |
+|---|---|---|
+| 主技能文件 | [`SKILL.md`](SKILL.md) | 五条原则、任务路由表、最小可用骨架、三模式速查、中文排版默认值、十条硬规则、六步工作流、报错急救表、包选型、交付前检查清单 |
+| 专题参考（11 份） | [`references/`](references/) | 从语言语法到编译排错，按需查阅，不必通读 |
+| 中文模板（6 套） | [`assets/templates/`](assets/templates/) | 均可直接编译，改内容即用 |
+| 辅助脚本（2 个） | [`scripts/`](scripts/) | 编译导出、中文排版预检 |
+
+## 安装
+
+把整个仓库放进 AI 助手的 skills 目录即可，技能随仓库更新：
+
+```bash
+# macOS / Linux：用户级安装（所有项目可用）
+git clone https://github.com/MichaelZhouZ-studio/typst-writing.git ~/.config/opencode/skills/typst-writing
+```
+
+```powershell
+# Windows PowerShell
+git clone https://github.com/MichaelZhouZ-studio/typst-writing.git "$env:USERPROFILE\.config\opencode\skills\typst-writing"
+```
+
+- **只给某个项目用**：克隆到 `<项目>/.opencode/skills/typst-writing`。
+- **不想用 git**：在仓库页点 `Code → Download ZIP`，解压后把文件夹改名为 `typst-writing` 放进上述目录，确保目录里直接能看到 `SKILL.md`。
+- **更新**：进入该目录执行 `git pull`。
+- 其他支持 `SKILL.md` 规范的助手，放入它们各自的 skills 目录即可（例如 Claude Code 的 `~/.claude/skills/`）。
+
+## 快速开始
+
+装上之后，直接用自然语言提需求：
+
+- “用 Typst 写一份中文技术报告，要有封面、目录和 GB/T 7714 参考文献。”
+- “把下面这篇通知排成党政机关公文格式，页脚用 GB 式页码。”
+- “论文里的表格跨页了，表头要每页重复。”
+- “这个 Typst 文件报 `unknown font family`，帮我看看怎么修。”
+- “给这份文档做一遍编译前检查。”
+
+助手会自己按 `SKILL.md` 的流程走：定规格 → 搭语义骨架 → 配全局样式 → 填内容 → 编译修错 → 逐页视觉验收 → 交付。
+
+### 手动使用脚本（可选）
+
+脚本不依赖 AI 助手，也可以自己跑。需要 Python 3.9+，以及本机的 `typst` CLI（没有时自动回退到 `pip install typst` 的 Python 包）。
+
+```bash
+# 编译成 PDF（默认输出同名 .pdf）
+python scripts/typst_build.py 文档.typ
+
+# 逐页导出 PNG，用于视觉验收
+python scripts/typst_build.py 文档.typ --png --ppi 150
+
+# 只导出部分页 / 指定分辨率 / 监听改动自动重编译
+python scripts/typst_build.py 文档.typ --png --pages 1-3 --ppi 144
+python scripts/typst_build.py 文档.typ --watch
+
+# 追加字体目录与包目录
+python scripts/typst_build.py 文档.typ --font-path ./fonts --package-path ./packages
+```
+
+```bash
+# 编译前中文排版预检：半角标点、手写编号、未定义引用、反斜杠路径、
+# 漏写版本的 @preview 包、LaTeX/Markdown 语法残留、中文字体是否安装……
+python scripts/typst_lint.py 文档.typ
+python scripts/typst_lint.py chapters/*.typ --strict   # WARN 也视为失败
+python scripts/typst_lint.py 文档.typ --no-fonts       # 跳过字体安装检查
+```
+
+两个脚本的退出码一致：`0` 成功 / 通过，`1` 编译失败或有 ERROR，`2` 参数或环境错误。
+
+## 模板一览
+
+| 模板 | 类型 | 用法 | 说明与依赖 |
+|---|---|---|---|
+| `zh-report.typ` | 技术报告 | `#show: report.with(...)` | 封面、摘要、目录（罗马页码）、页眉、GB/T 7714 文献；思源宋体/宋体 + Times New Roman；依赖同目录 `refs.bib` |
+| `zh-gongwen.typ` | 党政机关公文 | `#show: gongwen.with(...)` | 参照 GB/T 9704—2012；一至四级标题编号自动生成，不要手打；`footer-style: "file"`（文档标题 + 第 x 页 共 x 页）或 `"gb"`（四号书宋 — x —）；需方正字族与 `@preview/pointless-size:0.1.2` |
+| `zh-paper.typ` | 学术论文 | `#show: paper.with(...)` | 题目、作者与单位、摘要、关键词、定理与证明环境、GB/T 7714 文献；SimSun / 思源宋体 + Times New Roman；依赖同目录 `refs.bib` |
+| `zh-thesis.typ` | 学位论文 | `#show: thesis.with(...)` | 封面、版权声明、中英文摘要、目录、正文、致谢、参考文献；方正字族（拉丁字母由 Times New Roman 接管）；依赖同目录 `refs.bib` |
+| `zh-magazine.typ` | 电子杂志风长文 | 直接改文档内容 | A4 竖版五页；内置 5 套主题色板，改 `THEME` 一处即可换肤；方正字族 |
+| `zh-slides.typ` | 幻灯片（16:9） | 直接改文档内容 | 不依赖第三方包；SimHei / 思源黑体 + Arial |
+| `refs.bib` | 示例文献库 | — | 中文期刊、英文会议、专著、学位论文各一条，可直接替换 |
+
+每个模板头部注释都写了调用参数与所需字体；各模板的字段说明与拆解见 [`references/10-范例库.md`](references/10-范例库.md)。
+
+## 参考文档
+
+| 文档 | 内容 |
+|---|---|
+| [`01-语言与语法.md`](references/01-语言与语法.md) | 三模式、标记全表、代码模式、数据类型、模块、语法陷阱 |
+| [`02-样式与模板.md`](references/02-样式与模板.md) | set/show、选择器、context、counter/state/query、模板函数 |
+| [`03-中文排版.md`](references/03-中文排版.md) | 字体、字号、缩进、标点、中英混排、标题、三线表、页眉页脚 |
+| [`04-数学公式.md`](references/04-数学公式.md) | 公式语法、对齐、矩阵、编号、单位、符号 |
+| [`05-表格图表.md`](references/05-表格图表.md) | table/grid、三线表、跨页、figure、子图、题注 |
+| [`06-页面版式.md`](references/06-页面版式.md) | 页面、页眉页脚、封面、目录、分栏、模板结构 |
+| [`07-引用与文献.md`](references/07-引用与文献.md) | label/ref、BibLaTeX、Hayagriva、GB/T 7714、多文献表 |
+| [`08-包与生态.md`](references/08-包与生态.md) | Universe、包管理、离线、推荐包与版本 |
+| [`09-编译与排错.md`](references/09-编译与排错.md) | CLI、错误分类、调试技巧、布局收敛、HTML 导出 |
+| [`10-范例库.md`](references/10-范例库.md) | 可直接编译的完整范例与拆解 |
+| [`11-写作规范.md`](references/11-写作规范.md) | 结构、标题、图表、数字、单位、标点、文献、AI 写作注意 |
+
+## 目录结构
+
+```text
+typst-writing/
+├── SKILL.md                  # 主技能文件：原则、路由、工作流、检查清单
+├── README.md                 # 中文说明（本文件）
+├── README.en.md              # English README
+├── references/               # 11 份专题参考
+│   ├── 01-语言与语法.md
+│   ├── …
+│   └── 11-写作规范.md
+├── assets/
+│   └── templates/            # 6 套中文模板 + refs.bib
+└── scripts/
+    ├── typst_build.py        # 编译 PDF / 导出 PNG
+    └── typst_lint.py         # 中文排版预检
+```
+
+## 环境要求
+
+- **Typst**：0.13–0.15，示例按 0.15.2 验证。安装 `typst` CLI，或用 `pip install typst` 走 Python 回退。
+- **Python 3.9+**：仅运行 `scripts/` 下的两个脚本时需要。
+- **字体**：中文模板对字体有明确要求（思源宋体/黑体、方正字族等，见各模板头部）。缺字体会自动回退，但版式会偏，建议按模板注释装齐。
+- **网络**：首次编译使用 `@preview` 包（如公文模板的 `pointless-size:0.1.2`）需要联网拉取，之后走本地缓存。
+
+## 反馈与贡献
+
+Issue、PR、模板投稿都欢迎：发现排错漏了哪类报错、哪个模板在某个字体环境下跑偏，或者你写了一份好用的 `.typ` 模板，都可以直接提。
+
+如果它帮你把一份文档排对了，点个 Star 就是最好的支持。
