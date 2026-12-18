@@ -103,7 +103,7 @@
 #let W-H3    =  600  // 三级：黑 SemiBold
 #let W-H4    =  500  // 四级：黑 Medium（黑体族差异 + 字号区分，Light 太细）
 #let W-FANG  =  400  // 落款/仿宋位：思源宋体 Regular
-#let W-LABEL =  600  // 页脚标题 / 目录一级条目：黑 SemiBold（普通条目宋体 400，不全粗）
+#let W-LABEL =  600  // 目录一级条目：黑 SemiBold（页脚文档标题用 W-BODY regular，普通条目宋体 400，不全粗）
 // 字重层级克制：正文与目录条目 Regular；大标题与一级标题 Medium；
 // 二级 SemiBold、三级 SemiBold、四级 Medium；大标题/一级用 Bold 700，禁止 Heavy 900；目录普通条目保持宋体 Regular。
 
@@ -232,7 +232,7 @@
         }
       } else {
         set text(size: zh(-5))
-        align(center)[#text(font: F-HEI, weight: W-LABEL)[#running-title]#h(1em)#text(font: F-KAI, weight: W-BODY)[第#counter(page).display()页　共#counter(page).final().first()页]]
+        align(center)[#text(font: F-HEI, weight: W-BODY)[#running-title]#h(1em)#text(font: F-KAI, weight: W-BODY)[第#counter(page).display()页　共#counter(page).final().first()页]]
       }
     }
   })
