@@ -34,8 +34,8 @@
 | 内容 | 位置 | 说明 |
 |---|---|---|
 | 主技能文件 | [`SKILL.md`](SKILL.md) | 五条原则、任务路由表、最小可用骨架、三模式速查、中文排版默认值、十条硬规则、六步工作流、报错急救表、包选型、交付前检查清单 |
-| 专题参考（11 份） | [`references/`](references/) | 从语言语法到编译排错，按需查阅，不必通读 |
-| 中文模板（6 套） | [`assets/templates/`](assets/templates/) | 均可直接编译，改内容即用 |
+| 专题参考（12 份） | [`references/`](references/) | 从语言语法到版式设计与编译排错，按需查阅，不必通读 |
+| 中文模板（7 套） | [`assets/templates/`](assets/templates/) | 均可直接编译，改内容即用；含学位论文、电子杂志长文、瑞士风幻灯片 |
 | 辅助脚本（2 个） | [`scripts/`](scripts/) | 编译导出、中文排版预检 |
 
 ## 安装
@@ -106,11 +106,12 @@ python scripts/typst_lint.py 文档.typ --no-fonts       # 跳过字体安装检
 | `zh-standard.typ` | 标准文书 | `#show: standard.with(...)` | 参照国标规范版式（红色页首标识与红线、四边 24mm 版心）；一至四级标题编号自动生成，不要手打；`footer-style: "file"`（文档标题 + 第 x 页 共 x 页）或 `"gb"`（四号书宋 — x —）；需方正字族与 `@preview/pointless-size:0.1.2` |
 | `zh-paper.typ` | 学术论文 | `#show: paper.with(...)` | 题目、作者与单位、摘要、关键词、定理与证明环境、GB/T 7714 文献；SimSun / 思源宋体 + Times New Roman；依赖同目录 `refs.bib` |
 | `zh-thesis.typ` | 学位论文 | `#show: thesis.with(...)` | 封面、版权声明、中英文摘要、目录、正文、致谢、参考文献；方正字族（拉丁字母由 Times New Roman 接管）；依赖同目录 `refs.bib` |
-| `zh-magazine.typ` | 电子杂志风长文 | 直接改文档内容 | A4 竖版五页；内置 5 套主题色板，改 `THEME` 一处即可换肤；方正字族 |
+| `zh-magazine.typ` | 电子杂志风长文 | 直接改文档内容 | A4 竖版五页；内置 5 套主题色板，改 `THEME` 一处即可换肤；方正字族；设计规则见 [12-版式设计](references/12-版式设计.md) |
+| `zh-swiss-slides.typ` | 瑞士风幻灯片（16:9） | 直接改文档内容 | 960×540pt 八页；4 套单锚点色（`ikb` / `lemon` / `lemon-green` / `safety-orange`）；兰亭黑家族、直角纯色、16 列栅格；设计规则与 S01–S21 骨架见 [12-版式设计](references/12-版式设计.md) |
 | `zh-slides.typ` | 幻灯片（16:9） | 直接改文档内容 | 不依赖第三方包；SimHei / 思源黑体 + Arial |
 | `refs.bib` | 示例文献库 | — | 中文期刊、英文会议、专著、学位论文各一条，可直接替换 |
 
-每个模板头部注释都写了调用参数与所需字体；各模板的字段说明与拆解见 [`references/10-范例库.md`](references/10-范例库.md)。
+每个模板头部注释都写了调用参数与所需字体；字段说明与拆解见 [`references/10-范例库.md`](references/10-范例库.md)，版式设计方法与反模式见 [`references/12-版式设计.md`](references/12-版式设计.md)。
 
 ## 参考文档
 
@@ -127,6 +128,7 @@ python scripts/typst_lint.py 文档.typ --no-fonts       # 跳过字体安装检
 | [`09-编译与排错.md`](references/09-编译与排错.md) | CLI、错误分类、调试技巧、布局收敛、HTML 导出 |
 | [`10-范例库.md`](references/10-范例库.md) | 可直接编译的完整范例与拆解 |
 | [`11-写作规范.md`](references/11-写作规范.md) | 结构、标题、图表、数字、单位、标点、文献、AI 写作注意 |
+| [`12-版式设计.md`](references/12-版式设计.md) | 设计五步、杂志/瑞士主题 token、方正字族映射、字号音阶、行长行高、8pt 网格、版式骨架库、反模式、打磨评审与 Typst 版式坑 |
 
 ## 目录结构
 
@@ -135,12 +137,12 @@ typst-writing/
 ├── SKILL.md                  # 主技能文件：原则、路由、工作流、检查清单
 ├── README.md                 # 中文说明（本文件）
 ├── README.en.md              # English README
-├── references/               # 11 份专题参考
+├── references/               # 12 份专题参考
 │   ├── 01-语言与语法.md
 │   ├── …
-│   └── 11-写作规范.md
+│   └── 12-版式设计.md
 ├── assets/
-│   └── templates/            # 6 套中文模板 + refs.bib
+│   └── templates/            # 7 套中文模板 + refs.bib
 └── scripts/
     ├── typst_build.py        # 编译 PDF / 导出 PNG
     └── typst_lint.py         # 中文排版预检

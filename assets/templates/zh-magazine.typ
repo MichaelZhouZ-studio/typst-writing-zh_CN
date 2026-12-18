@@ -154,7 +154,7 @@
     column-gutter: 12pt,
     text(tracking: 0.08em)[#mag-title · #mag-sub],
     [#section],
-    align(right)[#meta[ISSUE #issue]#h(8pt)#numbering("00", cur)#h(2pt)/#h(2pt)#numbering("00", total)],
+    align(right)[#meta[ISSUE #issue]#h(8pt)#numbering("01", cur)#h(2pt)/#h(2pt)#numbering("01", total)],
   )
 }
 
@@ -169,11 +169,11 @@
 // ============================================================
 #page(paper: "a4", margin: (top: 1.7cm, bottom: 1.6cm, left: 1.8cm, right: 1.8cm), fill: T.paper, footer: none)[
   #set par(first-line-indent: 0em, justify: false)
+  #block(width: 100%, height: 100%)[
   #grid(
     columns: (1fr,),
     rows: (auto, 1fr, auto),
     row-gutter: 14pt,
-    height: 100%,
     [
       #grid(columns: (1fr, auto), kicker[FIELD NOTES · 冬季刊], kicker[NO. #issue / 2026])
     ],
@@ -198,7 +198,7 @@
           #hair(color: T.ink, thickness: 0.6pt)
           #v(9pt)
           #grid(
-            columns: (repeat(4, 1fr)),
+            columns: (1fr, 1fr, 1fr, 1fr),
             column-gutter: 10pt,
             [  #kicker[专题] #v(2pt) #meta[版式设计]  ],
             [  #kicker[方法] #v(2pt) #meta[排印推理]  ],
@@ -210,6 +210,7 @@
       )
     ],
   )
+  ]
 ]
 
 // ============================================================
@@ -223,7 +224,7 @@
     [
       #kicker[EDITOR'S NOTE · 卷首语]
       #v(6pt)
-      #text(font: FZ-XBS, size: 28pt, fill: T.ink)[先让内容，找到它的形状]
+      #text(font: FZ-XBS, size: 28pt, fill: T.ink)[先让内容，#linebreak()找到它的形状]
       #v(14pt)
       #p[打开一份文档，读者最先感到的往往不是文采，而是呼吸：行与行之间有没有余地，标题落下时有没有分量，翻到新的一页时视线能不能立刻找到入口。这些感受背后并不神秘，它们由几个可以写下来的数决定——正文字号、行距、行长，以及所有间距共享的那条网格。]
       #p[杂志感的反面不是朴素，而是没有理由的装饰。把标题换成手写体、给每个段落加一条色带、在空白处补一枚图标，看起来热闹，却让内容失去了秩序。真正耐看的版面，通常只在两三个地方用力：一个足够大的字号反差，一条始终对齐的轴线，一种克制的强调色。]
@@ -231,16 +232,16 @@
       #v(12pt)
       #pull-quote([好版面不是装饰出来的，而是从内容的秩序里长出来的。], source: [本期卷首语])
     ],
-    block(width: 100%, fill: T.panel, inset: (x: 16pt, top: 16pt, bottom: 14pt))[
+    block(width: 100%, fill: T.panel, inset: (x: 14pt, top: 16pt, bottom: 14pt))[
       #kicker[CONTENTS · 本期目录]
       #v(10pt)
       #let toc-item(no, title, note) = block(below: 8pt)[
         #grid(
           columns: (auto, 1fr),
-          column-gutter: 9pt,
-          text(font: FZ-LT-EL, size: 18pt, fill: T.accent, no),
+          column-gutter: 7pt,
+          text(font: FZ-LT-EL, size: 15pt, fill: T.accent)[#no],
           [
-            #text(font: FZ-XBS, size: 11.5pt, fill: T.ink)[#title]
+            #text(font: FZ-XBS, size: 10.5pt, fill: T.ink)[#title]
             #v(2pt)
             #meta[#note]
           ],
@@ -299,16 +300,12 @@
       #text(font: FZ-XBS, size: 11.5pt, fill: T.ink)[三个可执行的比例]
       #v(9pt)
       #let stat(n, unit, label, note) = block(below: 7pt)[
-        #grid(
-          columns: (auto, 1fr),
-          column-gutter: 8pt,
-          text(font: FZ-LT-EL, size: 23pt, fill: T.accent, n + unit),
-          [
-            #text(font: FZ-LT-DB, size: 8.4pt, fill: T.ink)[#label]
-            #v(2pt)
-            #text(font: FZ-LT-R, size: 7.8pt, fill: T.muted)[#note]
-          ],
-        )
+        #set par(leading: 0.55em)
+        #text(font: FZ-LT-EL, size: 23pt, fill: T.accent)[#n#unit]
+        #v(3pt)
+        #text(font: FZ-LT-DB, size: 8.4pt, fill: T.ink)[#label]
+        #v(2pt)
+        #text(font: FZ-LT-R, size: 7.8pt, fill: T.muted)[#note]
       ]
       #stat("1.82", "×", "行高 / 字号", "字号加 0.82 em 行距，中文长文的起点。")
       #hair()
@@ -360,7 +357,7 @@
         #grid(
           columns: (auto, 1fr),
           column-gutter: 9pt,
-          text(font: FZ-LT-EL, size: 16pt, fill: T.accent, no),
+          text(font: FZ-LT-EL, size: 16pt, fill: T.accent)[#no],
           [
             #text(font: FZ-XBS, size: 11pt, fill: T.ink)[#title]
             #v(2pt)
@@ -383,7 +380,7 @@
 #pg[
   #section-head("COMPARE · 气质谱系", "同一份内容，三种版面温度")
   #v(6pt)
-  #let tone(hot: false, no, name, en, body, fit) = block(width: 100%, breakable: false)[
+  #let tone(no, name, en, body, fit, hot: false) = block(width: 100%, breakable: false)[
     #line(length: 100%, stroke: (if hot { 1.6pt } else { 0.5pt }) + (if hot { T.accent } else { T.line }))
     #v(8pt)
     #text(font: FZ-LT-EL, size: 21pt, fill: (if hot { T.accent } else { T.muted }))[#no]
@@ -400,15 +397,16 @@
     columns: (1fr, 1fr, 1fr),
     column-gutter: 18pt,
     align: top,
-    tone(hot: true, no: "01", name: "克制", en: "GRID / SWISS",
-      body: [#p[以网格和单色锚点建立秩序，所有元素对齐同一条轴。大字用细字重压场，小字反而更稳。标题越大越细，越小越粗，字号层级靠比例而不是粗体。]],
-      fit: [适用：产品发布、数据汇报、技术分享；关键词：直角、纯色、单一强调色。]),
-    tone(no: "02", name: "叙事", en: "MAGAZINE / FEATURE",
-      body: [#p[衬线标题配书宋正文，元数据用无衬线标签隔开。留白比信息多，允许一页只讲一个故事；引文、旁注与图注承担节奏变化。]],
-      fit: [适用：人文观察、品牌特稿、深度报道；关键词：纸感、细线、楷体导语。]),
-    tone(no: "03", name: "宣言", en: "STATEMENT / POSTER",
-      body: [#p[一页只放一句话，字号做到正文的五到八倍。用整块强调色或满版留白制造停顿，其余信息压到最小的元数据行。多一句都是噪音。]],
-      fit: [适用：开场、转折、收束页；关键词：大字、色块、极致对比。]),
+    tone("01", "克制", "GRID / SWISS",
+      [#p[以网格和单色锚点建立秩序，所有元素对齐同一条轴。大字用细字重压场，小字反而更稳。标题越大越细，越小越粗，字号层级靠比例而不是粗体。]],
+      [适用：产品发布、数据汇报、技术分享；关键词：直角、纯色、单一强调色。],
+      hot: true),
+    tone("02", "叙事", "MAGAZINE / FEATURE",
+      [#p[衬线标题配书宋正文，元数据用无衬线标签隔开。留白比信息多，允许一页只讲一个故事；引文、旁注与图注承担节奏变化。]],
+      [适用：人文观察、品牌特稿、深度报道；关键词：纸感、细线、楷体导语。]),
+    tone("03", "宣言", "STATEMENT / POSTER",
+      [#p[一页只放一句话，字号做到正文的五到八倍。用整块强调色或满版留白制造停顿，其余信息压到最小的元数据行。多一句都是噪音。]],
+      [适用：开场、转折、收束页；关键词：大字、色块、极致对比。]),
   )
   #v(20pt)
   #pull-quote([先决定这一页要解决什么，再决定它长什么样。], source: [版式设计的第一原则])

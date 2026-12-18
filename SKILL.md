@@ -1,9 +1,9 @@
 ---
 name: typst-writing
-description: Typst 写作与排版的完整工作流、规范与范例库。凡是用 Typst 写中文/英文文档（论文、报告、标准文书、讲义、简历、幻灯片、书籍章节），或需要 Typst 语法速查、set/show 规则、中文排版（CJK 字体、首行缩进、标点、GB/T 7714 文献、国标规范文书版式）、公式、表格图、模板开发、Universe 包选型、编译排错时使用。Covers Typst 0.13–0.15: markup/code/math modes, styling and introspection, Chinese typography, math, tables/figures, page layout, bibliography, packages, and compile-time debugging.
+description: Typst 写作与排版的完整工作流、规范与范例库。凡是用 Typst 写中文/英文文档（论文、报告、标准文书、讲义、简历、幻灯片、书籍章节），或需要 Typst 语法速查、set/show 规则、中文排版（CJK 字体、首行缩进、标点、GB/T 7714 文献、国标规范文书版式）、公式、表格图、模板开发、Universe 包选型、编译排错时使用。Covers 版式设计（主题色 token、字号音阶、行长行高、8pt 网格、杂志/瑞士风版式骨架、打磨与评审）与 Typst 0.13–0.15: markup/code/math modes, styling and introspection, Chinese typography, math, tables/figures, page layout, bibliography, packages, and compile-time debugging.
 agent_created: true
 metadata:
-  version: "1.0"
+  version: "1.1"
   targets: "Typst 0.13–0.15（示例按 0.15.2 验证）"
   official: "https://typst.app/docs/"
   chinese: "https://typst.dev/"
@@ -33,11 +33,15 @@ Typst 把「标记语言 + 脚本语言 + 数学排版」合成一套系统：�
 | 公式、符号、单位 | [04-数学公式](references/04-数学公式.md) | [11-写作规范](references/11-写作规范.md) |
 | 表格、图、子图、题注 | [05-表格图表](references/05-表格图表.md) | [01-语言与语法](references/01-语言与语法.md) |
 | 页面、页眉页脚、封面、目录 | [06-页面版式](references/06-页面版式.md) | [02-样式与模板](references/02-样式与模板.md) |
+| **版式设计**：主题色、字号音阶、行长、网格、骨架、打磨与评审 | [12-版式设计](references/12-版式设计.md) | [06-页面版式](references/06-页面版式.md)、[03-中文排版](references/03-中文排版.md) |
 | 参考文献、交叉引用 | [07-引用与文献](references/07-引用与文献.md) | [11-写作规范](references/11-写作规范.md) |
 | 选包、装包、离线 | [08-包与生态](references/08-包与生态.md) | [09-编译与排错](references/09-编译与排错.md) |
 | 报错、字体缺失、布局不收敛 | [09-编译与排错](references/09-编译与排错.md) | [03-中文排版](references/03-中文排版.md) |
 | 要一份能改的成品 | `assets/templates/` | [10-范例库](references/10-范例库.md) |
 | 写规范版式的标准文书（通知、申请、说明、函件等） | `assets/templates/zh-standard.typ` | [10-范例库](references/10-范例库.md) §4 |
+| 电子杂志风长文 / 深度报告（暖纸主题、大引用、数据大字报） | `assets/templates/zh-magazine.typ` | [12-版式设计](references/12-版式设计.md) §2、§6 |
+| 瑞士国际主义风 16:9 幻灯片（单锚点色、直角纯色、16 列栅格） | `assets/templates/zh-swiss-slides.typ` | [12-版式设计](references/12-版式设计.md) §2.2、§6.10 |
+| 学位论文（封面/声明/中英文摘要/目录/章节/三线表/文献） | `assets/templates/zh-thesis.typ` | [10-范例库](references/10-范例库.md) §4、[12-版式设计](references/12-版式设计.md) §6.9 |
 
 > 不要一上来通读全部参考。先按上表读一份，写完立刻编译；遇到具体问题再查第二份。
 
@@ -53,7 +57,7 @@ Typst 把「标记语言 + 脚本语言 + 数学排版」合成一套系统：�
 #set text(
   lang: "zh",
   region: "CN",
-  font: ((name: "Times New Roman", covers: "latin-in-cjk"), "Source Han Serif SC", "SimSun"),
+  font: "FZShuSong-Z01",
   size: 10.5pt,
 )
 #set par(
@@ -63,7 +67,7 @@ Typst 把「标记语言 + 脚本语言 + 数学排版」合成一套系统：�
   spacing: 0.7em,
 )
 #set heading(numbering: "1.1")
-#show heading: set text(font: ("Source Han Sans", "SimHei"), weight: "bold")
+#show heading: set text(font: "FZHei-B01")
 #show heading: set text(cjk-latin-spacing: none)
 
 = 引言
@@ -93,7 +97,7 @@ Typst 把「标记语言 + 脚本语言 + 数学排版」合成一套系统：�
 如@tab:demo 所示，数据符合预期。
 ```
 
-这份骨架没有封面、目录和文献；需要完整成品时用 `assets/templates/` 下对应模板：`zh-report.typ`（技术报告）、`zh-standard.typ`（标准文书）、`zh-paper.typ`（学术论文）、`zh-slides.typ`（幻灯片）。
+这份骨架没有封面、目录和文献；需要完整成品时用 `assets/templates/` 下对应模板：`zh-report.typ`（技术报告）、`zh-standard.typ`（标准文书）、`zh-paper.typ`（学术论文）、`zh-slides.typ`（幻灯片）、`zh-thesis.typ`（学位论文）、`zh-magazine.typ`（电子杂志长文）、`zh-swiss-slides.typ`（瑞士风幻灯片）。其中标准文书、学位论文、杂志长文、瑞士风幻灯片全文使用方正字族，字体硬规则与族名映射见 [03-中文排版](references/03-中文排版.md) §2.1 与 [12-版式设计](references/12-版式设计.md) §3；其余早期模板的字体要求见各自文件头注释。
 
 ## 三模式速查
 
@@ -145,14 +149,14 @@ Typst 把「标记语言 + 脚本语言 + 数学排版」合成一套系统：�
 | 项目 | 推荐值 | 理由 |
 |---|---|---|
 | 语言/地区 | `lang: "zh", region: "CN"` | 启用中文断行、标点压缩、正确引号；繁体用 `"TW"` |
-| 正文字体 | 西文 Times New Roman + 中文思源宋体/宋体 | 用 `covers: "latin-in-cjk"` 防止中西共用标点被西文字体抢走 |
+| 正文字体 | `FZShuSong-Z01`（方正书宋_GBK）；仿宋块用 `((name: "Times New Roman", covers: "latin-in-cjk"), "FZFangSong-Z02")` | 全部使用方正字族；只有方正仿宋块里的英文/数字用 Times New Roman，其余方正字体自带西文字形 |
 | 字号 | 10.5pt（五号）或 12pt（小四） | 中文打印常用字号 |
 | 行距 | `leading: 0.75em–0.85em` | 行高 ≈ 字号 + leading；0.8em 约等于 1.8 倍行距 |
 | 首行缩进 | `(amount: 2em, all: true)` | 中文每段缩进两字，首段也缩进 |
 | 对齐 | `justify: true` | 中文两端对齐；纯英文可改 `false` |
 | 段间距 | `spacing: 0.5em–0.8em` | 书籍可设 0，报告留一点 |
 | 中英间距 | `cjk-latin-spacing: auto`（默认） | 自动加 1/4 空隙，**不要手打空格** |
-| 标题字体 | 黑体/思源黑体，加粗 | 宋体常无粗体字形，见 [03](references/03-中文排版.md) |
+| 标题字体 | `FZHei-B01`（方正黑体_GBK），靠换字族而非 `weight: "bold"` | 方正字体 weight 均为 400；`strong` 换黑体、`emph` 换楷体，见 [03](references/03-中文排版.md) §2.5 |
 | 图表题注 | 表题在上、图题在下 | 用 `figure.caption(position:)` 控制 |
 
 ## 十条硬规则（违反就会返工）
@@ -223,6 +227,26 @@ python scripts/typst_build.py 文档.typ --png
 交付 PDF + `.typ` 源文件 + 用到的字体清单（或字体文件路径）+ 编译命令。
 如果用了 `@preview` 包，写明包名和版本；换机器时版本漂移会改变排版。
 
+## 版式设计：从“排对”到“排好”
+
+内容排对只完成一半。当用户要求“做好看 / 有设计感 / 像杂志或发布会 PPT”时，先按 [12-版式设计](references/12-版式设计.md) 的五步走，**不要先挑字体或堆渐变**：
+
+1. **内容类型** → 长文阅读 / 数据密集 / 营销大字 / 一屏一句，决定比例与骨架（杂志 A4 或瑞士 16:9）。
+2. **语言构成** → 纯中文 / 中西混排，决定方正字族与行高（中文在对应比例上 +0.2）。
+3. **风格温度** → 安静 / 中性 / 大胆；**一份文档只用一套主题与一种高亮色**，不中途换肤、不混搭。
+4. **网格与间距** → 12 列（文档）/ 16 列（幻灯片）+ 一条 8pt 间距阶梯；页面里不写裸 hex，只引用语义 token（`T.paper` / `T.ink` / `T.accent` …）。
+5. **字号与行长** → 从正文按 1.2–1.5 的音阶推标题，层级 ≤ 5 档；中文正文行长 22–38 字/行，行高 1.6–2.0；主标题左对齐、kicker 在标题上方。
+
+| 想做的成品 | 直接改这份模板 | 设计规则 |
+|---|---|---|
+| 电子杂志风长文 / 年度报告 / 深度特稿 | `assets/templates/zh-magazine.typ` | 5 套暖纸主题、大标宋标题 + 书宋正文 + 兰亭黑元数据、数据大字报、大引用、三/四栏栅格、页脚 chrome；见 12 §2.1、§6 |
+| 瑞士国际主义风 16:9 幻灯片 | `assets/templates/zh-swiss-slides.typ` | 960×540pt、单锚点色 4 预设、兰亭纤黑/准黑/中黑、直角纯色、S01–S21 登记骨架、页眉页脚 chrome；见 12 §2.2、§6.10 |
+| 学位论文初稿 | `assets/templates/zh-thesis.typ` | 封面/声明/中英文摘要/目录/章节正文/致谢/GB/T 7714 文献；方正书宋/黑体/楷体/小标宋 + 仿宋块 Times；见 12 §6.9 |
+
+**设计反模式（见到就改）**：顶部中文大标题居中；kicker 与标题左右并排；每一页都是“标题 + 三张圆角卡”；渐变 / 发光 / 投影 / 圆角 / 半透明；一页多种高亮色；`weight: "bold"` 假粗体或机械斜体；正文铺满 A4 版心、行距 1.2 倍。
+
+**打磨与评审**：导出 PNG 逐页看，用“眯眼测试”确认最先跳出的是不是最重要的信息，用“删一件测试”去掉多余装饰；每轮只改最伤的 3 处。评审输出按 **Keep / Fix / Quick Wins** 三段写，禁止只说“高级、大气”。完整规则与 Typst 0.15.2 踩坑表见 [12-版式设计](references/12-版式设计.md) §7–§9。
+
 ## 报错急救表
 
 | 报错关键词 | 多半是 | 怎么办 |
@@ -270,6 +294,8 @@ python scripts/typst_build.py 文档.typ --png
 - [ ] 参考文献格式统一（GB/T 7714 或其他指定样式），正文引用无遗漏。
 - [ ] 页眉页脚、封面、目录、页码（罗马/阿拉伯）正确。
 - [ ] 逐页看过 PNG：无溢出、无孤行、无图表错位。
+- [ ] 版式：只用一个主题/单锚点色；字号层级 ≤ 5 档且眯眼测试主角正确；正文行长 22–38 字、行高与行长匹配；间距落在同一 8pt 阶梯；无渐变/圆角/投影/每页三卡等反模式（见 [12-版式设计](references/12-版式设计.md) §10）。
+- [ ] 字体硬规则：中文、英文、数字全部方正字族；只有方正仿宋_GBK 字块里的英文/字母走 Times New Roman；未出现 `SimSun` / `SimHei` / `SimKai` / `FangSong` 回退；`strong` / `emph` 靠换字族而非假粗斜。
 - [ ] 源文件无 `TODO`、占位文字、注释掉的旧版本。
 - [ ] 交付物包含 PDF、源文件、字体/包版本说明。
 
@@ -286,8 +312,9 @@ python scripts/typst_build.py 文档.typ --png
 9. [09-编译与排错](references/09-编译与排错.md)：CLI、错误分类、调试技巧、布局收敛、HTML 导出。
 10. [10-范例库](references/10-范例库.md)：可直接编译的完整范例与拆解。
 11. [11-写作规范](references/11-写作规范.md)：结构、标题、图表、数字、单位、标点、文献、AI 写作注意。
+12. [12-版式设计](references/12-版式设计.md)：设计五步、杂志/瑞士主题 token、方正字族映射、字号音阶、行长行高、8pt 网格、版式骨架库、反模式、打磨与评审、Typst 版式坑。
 
-模板：`assets/templates/zh-report.typ`（技术报告）、`zh-standard.typ`（标准文书）、`zh-paper.typ`（学术论文）、`zh-slides.typ`（幻灯片）。
+模板：`assets/templates/zh-report.typ`（技术报告）、`zh-standard.typ`（标准文书）、`zh-paper.typ`（学术论文）、`zh-slides.typ`（幻灯片）、`zh-thesis.typ`（学位论文）、`zh-magazine.typ`（电子杂志长文）、`zh-swiss-slides.typ`（瑞士风幻灯片）。
 脚本：`scripts/typst_build.py`（编译/导出 PNG）、`scripts/typst_lint.py`（中文排版预检）。
 
 **标准文书模板（`zh-standard.typ`）速用**：在文件顶部调用 `#show: standard.with(title: ..., issuer: ..., doc-number: ..., recipient: ..., signer: ..., date: ..., footer-style: ...)`，正文直接用 `= / == / === / ====` 写一至四级标题（编号“一、/（一）/1./（1）”由模板生成，不要手打）；**新建文档先问用户页脚样式**：`footer-style: "file"`（小五黑体文档标题 + 小五楷体“第 x 页 共 x 页”）或 `"gb"`（四号书宋“— x —”，单页居右、双页居左）。`title` 含 `#linebreak()` 时必须另给 `doc-title` 传不含换行的纯文本标题。需装方正书宋、方正小标宋、方正兰亭中黑、方正黑体、方正楷体、方正仿宋及 Times New Roman（缺字体自动回退但版式会偏）；依赖 `@preview/pointless-size:0.1.2`。完整说明与参数表见 [10-范例库](references/10-范例库.md) §4。

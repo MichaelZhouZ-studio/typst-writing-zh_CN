@@ -34,8 +34,8 @@ Scenarios covered: course papers, academic papers, technical reports, theses, ma
 | Item | Where | Notes |
 |---|---|---|
 | Main skill file | [`SKILL.md`](SKILL.md) | Five principles, task routing table, minimal starter, three-mode cheat sheet, Chinese typography defaults, ten hard rules, six-step workflow, error first-aid table, package selection, pre-delivery checklist |
-| Topic references (11) | [`references/`](references/) | From syntax to debugging; read on demand, not cover to cover |
-| Chinese templates (6) | [`assets/templates/`](assets/templates/) | All compile as-is; replace the content and go |
+| Topic references (12) | [`references/`](references/) | From syntax to layout design and debugging; read on demand, not cover to cover |
+| Chinese templates (7) | [`assets/templates/`](assets/templates/) | All compile as-is; replace the content and go — including thesis, magazine-style long read, and Swiss-style slides |
 | Helper scripts (2) | [`scripts/`](scripts/) | Build/export and pre-compile typography lint |
 
 ## Installation
@@ -107,11 +107,12 @@ Both scripts use the same exit codes: `0` success / pass, `1` compile failure or
 | `zh-standard.typ` | Standard document | `#show: standard.with(...)` | Follows the national standard formal-document layout (red-header style cover, 24 mm margins on all sides); level 1–4 heading numbering generated automatically; `footer-style: "file"` (doc title + page X of Y) or `"gb"` (size-four Song, — x —); needs Founder (Fangzheng) fonts and `@preview/pointless-size:0.1.2` |
 | `zh-paper.typ` | Academic paper | `#show: paper.with(...)` | Title, authors and affiliations, abstract, keywords, theorem/proof environments, GB/T 7714 bibliography; SimSun / Source Han Serif + Times New Roman; needs `refs.bib` |
 | `zh-thesis.typ` | Degree thesis | `#show: thesis.with(...)` | Cover, copyright page, Chinese and English abstracts, TOC, body, acknowledgements, bibliography; Founder fonts (Latin letters taken over by Times New Roman); needs `refs.bib` |
-| `zh-magazine.typ` | Magazine-style long read | Edit the document directly | A4 portrait, five pages; 5 built-in theme palettes, switch by changing `THEME`; Founder fonts |
+| `zh-magazine.typ` | Magazine-style long read | Edit the document directly | A4 portrait, five pages; 5 built-in theme palettes, switch by changing `THEME`; Founder fonts; design rules in [12-版式设计](references/12-版式设计.md) |
+| `zh-swiss-slides.typ` | Swiss-style slides (16:9) | Edit the document directly | 960×540pt, eight pages; 4 single-accent palettes (`ikb` / `lemon` / `lemon-green` / `safety-orange`); LanTing Hei family, square corners, pure color, 16-column grid; rules and S01–S21 skeletons in [12-版式设计](references/12-版式设计.md) |
 | `zh-slides.typ` | Slides (16:9) | Edit the document directly | No third-party packages; SimHei / Source Han Sans + Arial |
 | `refs.bib` | Sample bibliography | — | One Chinese journal article, one English conference paper, one book, one thesis |
 
-Each template's header comment documents its parameters and required fonts; field-by-field notes and breakdowns live in [`references/10-范例库.md`](references/10-范例库.md).
+Each template's header comment documents its parameters and required fonts; field-by-field notes and breakdowns live in [`references/10-范例库.md`](references/10-范例库.md), and layout design methods and anti-patterns in [`references/12-版式设计.md`](references/12-版式设计.md).
 
 ## Reference documents
 
@@ -128,6 +129,7 @@ Each template's header comment documents its parameters and required fonts; fiel
 | [`09-编译与排错.md`](references/09-编译与排错.md) | CLI, error categories, debugging techniques, layout convergence, HTML export |
 | [`10-范例库.md`](references/10-范例库.md) | Complete compilable examples with walkthroughs |
 | [`11-写作规范.md`](references/11-写作规范.md) | Structure, headings, figures and tables, numbers, units, punctuation, citations, AI-writing caveats |
+| [`12-版式设计.md`](references/12-版式设计.md) | Five-step design process, magazine/Swiss theme tokens, Founder font mapping, type scale, measure and leading, 8pt spacing, layout skeletons, anti-patterns, polish and critique, Typst layout pitfalls |
 
 ## Repository layout
 
@@ -136,12 +138,12 @@ typst-writing/
 ├── SKILL.md                  # Main skill file: principles, routing, workflow, checklist
 ├── README.md                 # Chinese README
 ├── README.en.md              # English README (this file)
-├── references/               # 11 topic references
+├── references/               # 12 topic references
 │   ├── 01-语言与语法.md
 │   ├── ...
-│   └── 11-写作规范.md
+│   └── 12-版式设计.md
 ├── assets/
-│   └── templates/            # 6 Chinese templates + refs.bib
+│   └── templates/            # 7 Chinese templates + refs.bib
 └── scripts/
     ├── typst_build.py        # Compile to PDF / export PNG
     └── typst_lint.py         # Chinese typography lint
