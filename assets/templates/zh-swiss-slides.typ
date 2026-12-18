@@ -1,8 +1,8 @@
 // ============================================================
 // 思源版（默认/商用）：本目录为顶层默认模板，与 classic/ 自用版并存，勿互相覆盖。
-// 字体策略：只用 Source Han Serif SC / Source Han Sans SC（候选列表含无后缀 / CN 写法）。
+// 字体策略：只用本机真实族名 Source Han Sans（黑体，字重齐全）与 Source Han Serif SC（仅 900 Heavy，只用于大标题重字位）。
 // 字族降级：原 FZ 书宋/仿宋/小标宋/楷体 → Source Han Serif SC Regular；
-//   原 FZ 黑体/兰亭黑 EL/R/M/DB → Source Han Sans SC（Light/Regular/Medium/Bold）。
+//   原 FZ 黑体/兰亭黑 EL/R/M/DB → Source Han Sans（Light/Regular/Medium/Bold，本机真实字重）。
 //   思源无楷体/仿宋/小标宋/兰亭黑字族，统一用宋体常规或黑体字重替代，
 //   绝不伪造思源楷体/仿宋族名，也不混入 SimSun / SimHei 等系统字体。
 // 字号：@preview/pointless-size:0.1.2 的 zh(n)，版本不变。
@@ -34,7 +34,7 @@
 
 // 思源族名候选列表（区域子集族名带 SC / CN 后缀，合装版不带）；
 // Noto Sans SC 与思源同源但族名不同，不写进列表、不会被当作思源使用。
-#let S-SANS = ("Source Han Sans", "Source Han Sans SC", "Source Han Sans CN")
+#let S-SANS = ("Source Han Sans",) // 本机实测唯一真实族名，含 100/300/350/400/500/700/900 字重
 
 #let SRC-LT-EL =  S-SANS   // 纤黑（大字 / 巨型数字）
 #let SRC-LT-R  =  S-SANS    // 兰亭黑（正文 / 说明）
@@ -43,7 +43,7 @@
 #let W-EL =  "light"    // 越大越细：纤黑位用 Light
 #let W-M  =  "regular"  // 准黑位用 Regular（避免小字全 Medium）
 #let W-DB =  "medium"   // 中黑位用 Medium（不用 Bold 堆叠）
-#let F-RAW = ("DejaVu Sans Mono", "Consolas", "Source Han Sans SC") // 代码/raw 候选
+#let F-RAW = ("DejaVu Sans Mono", "Consolas", "Source Han Sans") // 等宽优先，中文回退真实思源黑体
 
 #show raw: set text(font: F-RAW) // 代码块统一等宽候选，不混中文字体
 

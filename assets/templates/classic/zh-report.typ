@@ -7,7 +7,7 @@
 
 // ============================================================
 // 中文技术报告模板 · Typst 0.15
-// 用法：复制本文件与 refs.bib，改 template.with(...) 与正文即可。
+// 用法：复制本文件与上一级目录的 refs.bib，改 template.with(...) 与正文即可。
 // 编译：typst compile zh-report.typ
 // ============================================================
 
@@ -230,4 +230,4 @@ $ E = m c^2 $ <eq:energy>
 
 把版式写进模板、把编号交给计数器、把文献交给 `bibliography`，是中文技术文档保持一致性最省力的方式。后续可以把模板拆分为 `template.typ` 与 `chapters/*.typ`，供多人协作使用。
 
-#bibliography("refs.bib", style: "gb-7714-2015-numeric", title: [参考文献], full: true)
+#bibliography("../refs.bib", style: "gb-7714-2015-numeric", title: [参考文献], full: true)

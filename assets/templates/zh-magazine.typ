@@ -1,8 +1,8 @@
 // ============================================================
 // 思源版（默认/商用）：本目录为顶层默认模板，与 classic/ 自用版并存，勿互相覆盖。
-// 字体策略：只用 Source Han Serif SC / Source Han Sans SC（候选列表含无后缀 / CN 写法）。
+// 字体策略：只用本机真实族名 Source Han Sans（黑体，字重齐全）与 Source Han Serif SC（仅 900 Heavy，只用于大标题重字位）。
 // 字族降级：原 FZ 书宋/仿宋/小标宋/楷体 → Source Han Serif SC Regular；
-//   原 FZ 黑体/兰亭黑 EL/R/M/DB → Source Han Sans SC（Light/Regular/Medium/Bold）。
+//   原 FZ 黑体/兰亭黑 EL/R/M/DB → Source Han Sans（Light/Regular/Medium/Bold，本机真实字重）。
 //   思源无楷体/仿宋/小标宋/兰亭黑字族，统一用宋体常规或黑体字重替代，
 //   绝不伪造思源楷体/仿宋族名，也不混入 SimSun / SimHei 等系统字体。
 // 字号：@preview/pointless-size:0.1.2 的 zh(n)，版本不变。
@@ -33,13 +33,13 @@
 
 // 思源族名候选列表（区域子集族名带 SC / CN 后缀，合装版不带）；
 // Noto Sans SC / Noto Serif SC 与思源同源但族名不同，不写进列表、不会被当作思源使用。
-#let S-SERIF = ("Source Han Serif", "Source Han Serif SC", "Source Han Serif CN")
-#let S-SANS  = ("Source Han Sans", "Source Han Sans SC", "Source Han Sans CN")
+#let S-SERIF = ("Source Han Serif SC",) // 本机实测仅此族名，且只有 900 Heavy（仅用于大标题重字位）
+#let S-SANS  = ("Source Han Sans",) // 本机实测唯一真实族名，含 100/300/350/400/500/700/900 字重
 
-#let SRC-DBS   =  S-SERIF    // 方正大标宋_GBK
-#let SRC-XBS   =  S-SERIF  // 方正小标宋_GBK
-#let SRC-SONG  =  S-SERIF       // 方正书宋_GBK
-#let SRC-KAI   =  S-SERIF           // 方正楷体_GBK
+#let SRC-DBS   =  S-SANS    // 大标宋位→思源黑体（本机宋体仅 Heavy）
+#let SRC-XBS   =  S-SANS    // 小标宋位→思源黑体（本机宋体仅 Heavy）
+#let SRC-SONG  =  S-SANS  // 正文书宋位→思源黑体（本机宋体仅 Heavy）       // 方正书宋_GBK
+#let SRC-KAI   =  S-SANS  // 导语/引文楷体位→思源黑体 Regular           // 方正楷体_GBK
 // 黑体位（标签 / 元数据 / 强调 / 巨型数字）；思源分支统一思源黑体、靠字重分层
 #let SRC-HEI   =  S-SANS            // 方正黑体_GBK
 #let SRC-LT-EL =  S-SANS  // 方正兰亭纤黑简体（巨型数字）
@@ -48,11 +48,11 @@
 #let SRC-LT-DB =  S-SANS  // 方正兰亭中黑简体（标签 / 元数据）
 
 // 字重：方正各体只有 400 一档（靠换族分层）；思源分支用真实字重分层
-#let W-DISPLAY =  "medium"  // 大标宋 / 小标宋标题位：思源宋体 Medium
+#let W-DISPLAY =  "medium"  // 大标宋 / 小标宋标题位：思源黑体 Medium（本机宋体仅 Heavy）
 #let W-GIANT   =  "light"   // 兰亭纤黑巨型数字位（越大越细）
 #let W-STRONG  =  "medium"  // 黑体强调位：思源黑体 Medium
 #let W-KAI     =  "regular" // 楷体/仿宋位降级：思源宋体 Regular（无楷体字族）
-#let F-RAW = ("DejaVu Sans Mono", "Consolas", "Source Han Sans SC") // 代码/raw 候选
+#let F-RAW = ("DejaVu Sans Mono", "Consolas", "Source Han Sans") // 等宽优先，中文回退真实思源黑体
 #show raw: set text(font: F-RAW) // 代码/raw 统一等宽候选（须在 F-RAW 定义之后）
 
 // ---------- 杂志主题色板（5 套预设，语义 token） ----------

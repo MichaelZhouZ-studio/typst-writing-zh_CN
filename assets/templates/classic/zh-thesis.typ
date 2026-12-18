@@ -18,7 +18,7 @@
 //   封面大字 方正小标宋_GBK｜仿宋字段 方正仿宋_GBK + Times New Roman（仅拉丁）。
 //
 // 编译：typst compile zh-thesis.typ
-// 依赖：同目录 refs.bib；本机安装 方正书宋_GBK / 方正黑体_GBK / 方正楷体_GBK /
+// 依赖：上级目录 refs.bib（../refs.bib）；本机安装 方正书宋_GBK / 方正黑体_GBK / 方正楷体_GBK /
 //       方正仿宋_GBK / 方正小标宋_GBK 与 Times New Roman。
 // 用法：修改文末 thesis.with(...) 的元数据与示例正文即可。
 // ============================================================
@@ -297,7 +297,7 @@
   // ---------- 参考文献 ----------
   pagebreak(weak: true)
   heading(level: 1, numbering: none, outlined: true)[参考文献]
-  bibliography("refs.bib", style: "gb-7714-2015-numeric", title: none, full: true)
+  bibliography("../refs.bib", style: "gb-7714-2015-numeric", title: none, full: true)
 }
 
 // ============================================================

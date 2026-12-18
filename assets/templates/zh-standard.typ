@@ -1,8 +1,8 @@
 // ============================================================
 // 思源版（默认/商用）：本目录为顶层默认模板，与 classic/ 自用版并存，勿互相覆盖。
-// 字体策略：只用 Source Han Serif SC / Source Han Sans SC（候选列表含无后缀 / CN 写法）。
-// 字族降级：原 FZ 书宋/仿宋/小标宋/楷体 → Source Han Serif SC Regular；
-//   原 FZ 黑体/兰亭黑 EL/R/M/DB → Source Han Sans SC（Light/Regular/Medium/Bold）。
+// 字体策略：只用本机真实存在的 Source Han Sans（思源黑体）。本机思源宋体 Source Han Serif SC 仅有 900 Heavy 一个字重，排正文会整篇发黑，本模板不使用。
+// 字族降级：原 FZ 书宋/仿宋/小标宋/楷体 → Source Han Sans Regular；
+//   原 FZ 黑体/兰亭黑 EL/R/M/DB → Source Han Sans（Light/Regular/Medium/Bold，均为本机真实字重）。
 //   思源无楷体/仿宋/小标宋/兰亭黑字族，统一用宋体常规或黑体字重替代，
 //   绝不伪造思源楷体/仿宋族名，也不混入 SimSun / SimHei 等系统字体。
 // 字号：@preview/pointless-size:0.1.2 的 zh(n)，版本不变。
@@ -10,26 +10,26 @@
 // ============================================================
 // 中文标准文书写作模板（规范版式 · v5 定稿）
 // 版式参照国家标准规范的版心与字号约定（A4、四边 24mm、固定 28pt 行距网格），字号按需求设定：
-//   正文        小四 宋体族（固定行距 28 磅，段间也落在同一网格）
-//   抬头(收文单位) 同正文字号 宋体族（顶格）
-//   大标题      二号 思源宋体 Medium（回行时词意完整，不加标点）
+//   正文        小四 思源黑体 Regular（固定行距 28 磅，段间也落在同一网格）
+//   抬头(收文单位) 同正文字号 思源黑体 Regular（顶格）
+//   大标题      二号 思源黑体 Medium（回行时词意完整，不加标点）
 //   一级标题    三号 思源黑体 Medium  一、
 //   二级标题    四号 思源黑体 Medium  （一）
 //   三级标题    小四 思源黑体 Regular  1.
 //   四级标题    小四 思源黑体 Light  （1）
-//   落款        同正文字号 宋体族细体（拉丁数字用 Times New Roman；正文下空一行，
+//   落款        同正文字号 思源黑体 Regular（拉丁数字用 Times New Roman；正文下空一行，
 //               日期右空四字，署名以日期为准居中）
-//   目录        一级条目 思源黑体 Medium；其余条目思源宋体 Regular（条目不全粗）
+//   目录        一级条目 思源黑体 Medium；其余条目思源黑体 Regular（条目不全粗）
 //   页码        两种样式，见下面的 footer-style 参数
 //
 // 思源版：本目录模板只用思源字族，classic/ 同名模板为自用本地字族版。
-//   "source"  思源字族（思源宋体 + 思源黑体，SIL OFL 1.1 开源可商用）——默认。
+//   "source"  思源字族（本机仅思源黑体可用，SIL OFL 1.1 开源可商用）——默认。
 //             非交互或未指定字族时一律用它，不依赖任何需要授权的字体。
-//   思源分支的对应关系：书宋→思源宋体 Regular；小标宋→思源宋体 Bold；
-//   一级/二级/三级/四级标题→思源黑体 Bold / Medium / Regular / Light；
-//   仿宋（落款等）→思源宋体 Regular（思源无仿宋字族，用宋体常规替代）。
-//   标准文书必须黑体与宋体混排（黑体排各级标题，宋体排正文），所以思源分支同时用到
-//   思源黑体与思源宋体；其他模板按风格只选其中一支。
+//   思源分支的对应关系：书宋/小标宋/楷体/仿宋→思源黑体 Regular/Medium（本机思源宋体仅 Heavy，不用）；
+//   一级/二级/三级/四级标题→思源黑体 Medium / Medium / Regular / Light；
+//   仿宋（落款等）→思源黑体 Regular（思源无仿宋字族，用黑体常规替代）。
+//   标准文书原需黑宋混排，但本机思源宋体仅 Heavy 字重，故统一用思源黑体以字重分层；原设计上
+//   黑体负责标题、宋体负责正文；其他模板按风格只选其中一支。
 //
 // 用法：
 //   #show: standard.with(
@@ -59,8 +59,8 @@
 // 需要的字体（两个分支都只用所选字族，不挂 SimSun / SimHei 等系统字体做回退；
 // 交付前用 python scripts/typst_lint.py 或 typst fonts 确认所选字族已安装，
 // 缺字体时 Typst 会退到默认字体，版式会明显变化）：
-//   思源分支：思源宋体 Source Han Serif（Light / Regular / Bold）+
-//             思源黑体 Source Han Sans（Light / Regular / Medium / Bold）+ Times New Roman
+//   思源分支：思源黑体 Source Han Sans（Light / Regular / Medium / Bold）+
+//             思源黑体 Source Han Sans（Light / Regular / Medium / Bold，本机真实字重）+ Times New Roman
 //             下载：思源黑体 https://github.com/adobe-fonts/source-han-sans
 //                   思源宋体 https://github.com/adobe-fonts/source-han-serif
 //             Noto Sans SC / Noto Serif SC 与思源同源但族名不同，不能代替上面两个族名。
@@ -78,25 +78,28 @@
 // 多语言合装版（SourceHanSerif.ttc）不带后缀，几种写法都属于思源。
 // 用 typst fonts 可以查看本机的实际族名。Noto Sans SC / Noto Serif SC 与思源同源
 // 但族名不同，不写进下面的列表，模板也不会把它们当作思源使用。
-#let S-SERIF = ("Source Han Serif", "Source Han Serif SC", "Source Han Serif CN")
-#let S-SANS  = ("Source Han Sans", "Source Han Sans SC", "Source Han Sans CN")
+// 本机实测（typst.Fonts，2026-12-18）：思源黑体族名是 "Source Han Sans"（有 100/300/350/400/500/700/900 真实字重）；
+// "Source Han Serif SC" 只有 900（Heavy）一个字重——用它排正文会整篇发黑，故本模板正文与标题统一改用思源黑体。
+// 候选列表只写本机真实存在的族名，不写 SC/CN 后缀变体，避免回退到系统书法字体。
+#let S-SANS  = ("Source Han Sans",)
 
 // 族名。两个分支都只列所选字族的字体，不挂 SimSun / SimHei 等系统字体做回退，
 // 否则缺字体时会被悄悄替换；字体缺失检查交给 scripts/typst_lint.py（见下）。
-#let F-BODY  =  S-SERIF 
-#let F-XBS   =  S-SERIF 
+// 正文/标题/落款统一思源黑体：本机思源宋体仅 Heavy(900)，不可用于正文。
+#let F-BODY  =  S-SANS 
+#let F-XBS   =  S-SANS 
 #let F-HEI   =  S-SANS 
-#let F-KAI   =  S-SERIF 
-#let F-FANG  =  S-SERIF 
-#show raw: set text(font: ("DejaVu Sans Mono", "Consolas", "Source Han Sans SC")) // 代码/raw 等宽候选
+#let F-KAI   =  S-SANS 
+#let F-FANG  =  S-SANS 
+#show raw: set text(font: ("DejaVu Sans Mono", "Consolas", "Source Han Sans")) // 代码/raw 等宽候选
 
-#let W-BODY  =  400  // 正文：宋 Regular
-#let W-TITLE =  500  // 大标题：思源宋体 Medium（不用 Bold 堆叠）
+#let W-BODY  =  400  // 正文：思源黑体 Regular（本机真实字重）
+#let W-TITLE =  500  // 大标题：思源黑体 Medium（本机真实字重，不用 Heavy/Bold 堆叠）
 #let W-H1    =  500  // 一级：思源黑体 Medium
 #let W-H2    =  500  // 二级：思源黑体 Medium
 #let W-H3    =  400  // 三级：黑 Regular
 #let W-H4    =  300  // 四级：黑 Light
-#let W-FANG  =  400  // 落款/仿宋位降级：思源宋体 Regular
+#let W-FANG  =  400  // 落款/仿宋位降级：思源黑体 Regular
 #let W-LABEL =  500  // 页脚标题 / 目录一级：黑 Medium
 // 字重层级克制：正文与目录条目 Regular；大标题与一级标题 Medium；
 // 二级 Medium、三级 Regular、四级 Light；不使用 Heavy/Bold，也不让目录全粗。
@@ -153,7 +156,7 @@
   let running-title = if doc-title != none { doc-title } else { title }
   set document(title: running-title, author: signer)
 
-  // 行高系数（一行文字高度 ÷ 字号，实测）：方正各字体不同；思源宋体 0.7288、思源黑体 0.7331
+  // 行高系数（一行文字高度 ÷ 字号，实测）：思源黑体 0.7331
   let serif-r =  0.7288 
   let sans-r  = 0.7331
   let hb = serif-r * body-size  // 正文行高
@@ -211,8 +214,8 @@
   }
 
   // ---------- 页脚 ----------
-  // footer-style: "file" → 小五思源黑体文档标题 + 小五思源宋体“第 x 页 共 x 页”
-  //               "gb"   → 国标式：四号思源宋体“— x —”，单页居右、双页居左
+  // footer-style: "file" → 小五思源黑体文档标题 + 小五思源黑体“第 x 页 共 x 页”
+  //               "gb"   → 国标式：四号思源黑体“— x —”，单页居右、双页居左
   set page(footer: context {
     let hide = toc and here().page() == 1 // 有封面时首页不排页码
     if not hide {
@@ -274,7 +277,7 @@
     show outline.entry: set block(above: 13.6pt, below: 13.6pt)
     show outline.entry.where(level: 1): set block(above: 24pt, below: 13.6pt)
     show outline.entry: it => {
-      // 一级条目 黑体族中粗；三级条目 宋体族中粗；其余 宋体族常规
+      // 一级条目 思源黑体 Medium；三级条目 思源黑体 Regular；其余 思源黑体 Regular
       let f = if it.level == 1 { F-HEI } else { F-BODY }
       let w = if it.level == 1 { W-LABEL } else { W-BODY }
       link(it.element.location(), text(font: f, weight: w, it.indented(it.prefix(), it.inner(), gap: 0pt)))
@@ -354,7 +357,7 @@
 === 统一字体字号
 
 
-正文统一使用小四号思源宋体，大标题使用二号思源宋体加粗；一至四级标题均使用思源黑体，依次为三号加粗、四号中粗、小四常规、小四细体。标题中的数字和字母使用 Times New Roman。
+正文统一使用小四号思源黑体 Regular，大标题使用二号思源黑体 Medium；一至四级标题均使用思源黑体，依次为三号 Medium、四号 Medium、小四 Regular、小四 Light。标题中的数字和字母使用 Times New Roman。
 
 
 ==== 正文排版

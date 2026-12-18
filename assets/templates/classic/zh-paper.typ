@@ -202,4 +202,4 @@ $ bold(A) bold(x) <= bold(b) $ <eq:constraint>
 
 本文把中文文档排版表述为约束求解问题，并在真实文档上验证了有效性。未来工作包括：支持双栏与横排混排、把约束模型扩展到幻灯片、以及提供可解释的失败诊断。
 
-#bibliography("refs.bib", style: "gb-7714-2015-numeric", title: [参考文献], full: true)
+#bibliography("../refs.bib", style: "gb-7714-2015-numeric", title: [参考文献], full: true)

@@ -14,10 +14,13 @@
 
 // 幻灯片属现代风：思源版只用思源黑体；拉丁字母由 Arial 接管，不挂 SimHei 等系统字体。
 #let FONTSET = "source" // 思源版标记：供 typst_lint.py 按 source 分支校验
-#let S-SANS = ("Source Han Sans SC", "Source Han Sans", "Source Han Sans CN")
+// 本机实测（typst.Fonts）：思源黑体族名只有 "Source Han Sans"，无 SC/CN 后缀变体。
+// raw 代码块内含中文注释，等宽候选不含中文；第 3 项必须是真实存在的中文字体，
+// 否则回退到系统隶书（LiSu）出现书法观感。
+#let S-SANS = ("Source Han Sans",)
 #let F-BODY = ((name: "Arial", covers: "latin-in-cjk"), ..S-SANS)
 #let F-HEAD = F-BODY
-#let F-RAW = ("DejaVu Sans Mono", "Consolas", "Source Han Sans SC") // 代码/raw 统一等宽候选
+#let F-RAW = ("DejaVu Sans Mono", "Consolas", "Source Han Sans") // 等宽优先，中文回退到真实思源黑体（避免 LiSu）
 
 
 #set page(
