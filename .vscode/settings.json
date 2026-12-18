@@ -1,0 +1,5 @@
+{
+	"tinymist.fontPaths": [
+		"${env:LOCALAPPDATA}/typst-fonts/source-han-serif-sc/OTF/SimplifiedChinese"
+	]
+}
