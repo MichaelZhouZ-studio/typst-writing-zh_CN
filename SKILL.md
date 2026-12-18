@@ -57,7 +57,7 @@ Typst 把「标记语言 + 脚本语言 + 数学排版」合成一套系统：�
 #set text(
   lang: "zh",
   region: "CN",
-  font: "FZShuSong-Z01",
+  font: ("Source Han Serif", "Source Han Serif SC"),  // 思源宋体（可商用，默认）；方正自用可换 "FZShuSong-Z01"
   size: 10.5pt,
 )
 #set par(
@@ -67,7 +67,7 @@ Typst 把「标记语言 + 脚本语言 + 数学排版」合成一套系统：�
   spacing: 0.7em,
 )
 #set heading(numbering: "1.1")
-#show heading: set text(font: "FZHei-B01")
+#show heading: set text(font: ("Source Han Sans", "Source Han Sans SC"))  // 思源黑体；方正自用可换 "FZHei-B01"
 #show heading: set text(cjk-latin-spacing: none)
 
 = 引言
@@ -97,7 +97,7 @@ Typst 把「标记语言 + 脚本语言 + 数学排版」合成一套系统：�
 如@tab:demo 所示，数据符合预期。
 ```
 
-这份骨架没有封面、目录和文献；需要完整成品时用 `assets/templates/` 下对应模板：`zh-report.typ`（技术报告）、`zh-standard.typ`（标准文书）、`zh-paper.typ`（学术论文）、`zh-slides.typ`（幻灯片）、`zh-thesis.typ`（学位论文）、`zh-magazine.typ`（电子杂志长文）、`zh-swiss-slides.typ`（瑞士风幻灯片）。其中标准文书、学位论文、杂志长文、瑞士风幻灯片全文使用方正字族，字体硬规则与族名映射见 [03-中文排版](references/03-中文排版.md) §2.1 与 [12-版式设计](references/12-版式设计.md) §3；其余早期模板的字体要求见各自文件头注释。
+这份骨架没有封面、目录和文献；需要完整成品时用 `assets/templates/` 下对应模板：`zh-report.typ`（技术报告）、`zh-standard.typ`（标准文书）、`zh-paper.typ`（学术论文）、`zh-slides.typ`（幻灯片）、`zh-thesis.typ`（学位论文）、`zh-magazine.typ`（电子杂志长文）、`zh-swiss-slides.typ`（瑞士风幻灯片）。7 套模板统一 `FONTSET` 双字族分支：默认 `"source"` 思源（可商用），`"founder"` 切方正（个人自用），切换方式见工作流第 0 步；字族映射见 [03-中文排版](references/03-中文排版.md) §2.1 与 [12-版式设计](references/12-版式设计.md) §3。
 
 ## 三模式速查
 
@@ -149,14 +149,14 @@ Typst 把「标记语言 + 脚本语言 + 数学排版」合成一套系统：�
 | 项目 | 推荐值 | 理由 |
 |---|---|---|
 | 语言/地区 | `lang: "zh", region: "CN"` | 启用中文断行、标点压缩、正确引号；繁体用 `"TW"` |
-| 正文字体 | `FZShuSong-Z01`（方正书宋_GBK）；仿宋块用 `((name: "Times New Roman", covers: "latin-in-cjk"), "FZFangSong-Z02")` | 全部使用方正字族；只有方正仿宋块里的英文/数字用 Times New Roman，其余方正字体自带西文字形 |
+| 正文字体 | 默认思源：`("Source Han Serif", "Source Han Serif SC")`（可商用）；自用切方正：`FZShuSong-Z01`（方正书宋_GBK）。仿宋块（founder）用 `((name: "Times New Roman", covers: "latin-in-cjk"), "FZFangSong-Z02")` | 模板统一 FONTSET 双分支（切换见工作流第 0 步）；只有仿宋块里的英文/数字用 Times New Roman，其余字体自带西文字形 |
 | 字号 | 10.5pt（五号）或 12pt（小四） | 中文打印常用字号 |
 | 行距 | `leading: 0.75em–0.85em` | 行高 ≈ 字号 + leading；0.8em 约等于 1.8 倍行距 |
 | 首行缩进 | `(amount: 2em, all: true)` | 中文每段缩进两字，首段也缩进 |
 | 对齐 | `justify: true` | 中文两端对齐；纯英文可改 `false` |
 | 段间距 | `spacing: 0.5em–0.8em` | 书籍可设 0，报告留一点 |
 | 中英间距 | `cjk-latin-spacing: auto`（默认） | 自动加 1/4 空隙，**不要手打空格** |
-| 标题字体 | `FZHei-B01`（方正黑体_GBK），靠换字族而非 `weight: "bold"` | 方正字体 weight 均为 400；`strong` 换黑体、`emph` 换楷体，见 [03](references/03-中文排版.md) §2.5 |
+| 标题字体 | 默认思源：`("Source Han Sans", "Source Han Sans SC")`；自用切方正：`FZHei-B01`（方正黑体_GBK） | founder 分支靠换字族（方正 weight 均 400）；source 分支思源有真实字重，可加 `weight: "bold"`；见 [03](references/03-中文排版.md) §2.5 |
 | 图表题注 | 表题在上、图题在下 | 用 `figure.caption(position:)` 控制 |
 
 ## 十条硬规则（违反就会返工）
@@ -174,12 +174,22 @@ Typst 把「标记语言 + 脚本语言 + 数学排版」合成一套系统：�
 
 ## 工作流（照做，不要跳步）
 
-### 0. 先定规格
+### 0. 首次调用：先问「自用」还是「可能商用」（定字族分支）
+
+所有模板统一 `FONTSET` 双字族分支，改各模板文件顶部的 `#let FONTSET = "..."` 一处即可切换：
+
+- **可能商用 → `"source"`**（思源字族，SIL OFL 1.1 开源可商用）——**默认**。
+- **日常自用 → `"founder"`**（方正字族，仅限个人非商业自用，商用需另行取得方正授权）。
+- **无法询问或用户未回答 → 一律用默认 `"source"`**，不要自行改用方正。
+- 缺思源字体时引导安装：思源黑体 <https://github.com/adobe-fonts/source-han-sans>、思源宋体 <https://github.com/adobe-fonts/source-han-serif>（Noto Sans SC / Noto Serif SC 与思源同源但族名不同，不能顶替）。
+- 切换后跑一次字体检查：`python scripts/typst_lint.py assets/templates/<模板>.typ`（lint 会按所选分支校验字体）。
+
+### 1. 先定规格
 
 写之前先回答：文档类型（论文/报告/讲义/简历/幻灯片）、纸张与版心、字号行距、单双栏、是否中文、是否需要目录/页眉/文献。
 规格不清就先看 `assets/templates/` 里最接近的一份，改它比从零写快。
 
-### 1. 搭语义骨架
+### 2. 搭语义骨架
 
 先只写标题层级、图表占位、公式编号、文献引用键，**不写样式**：
 
@@ -193,15 +203,15 @@ Typst 把「标记语言 + 脚本语言 + 数学排版」合成一套系统：�
 = 结论
 ```
 
-### 2. 配全局样式
+### 3. 配全局样式
 
 把字体、页面、段落、标题、图表题注一次性配好，再填内容。中文务必先配 [03](references/03-中文排版.md) 的四件套。
 
-### 3. 填内容
+### 4. 填内容
 
 按 [11-写作规范](references/11-写作规范.md) 写：一段一意、标题平行、图表先引用后出现、数字单位统一、术语一致。
 
-### 4. 编译并修错
+### 5. 编译并修错
 
 ```bash
 python scripts/typst_build.py 文档.typ --png
@@ -210,7 +220,7 @@ python scripts/typst_build.py 文档.typ --png
 脚本会优先调用本机 `typst` CLI；没有 CLI 时回退到 Python 的 `typst` 包（`pip install typst`）。
 先消灭 error，再处理 warning（字体、未定义引用、布局不收敛）。
 
-### 5. 视觉验收
+### 6. 视觉验收
 
 用 `--png` 导出后逐页看，至少检查：
 
@@ -222,7 +232,7 @@ python scripts/typst_build.py 文档.typ --png
 - 页眉页脚、目录页码是否正确；
 - 有没有孤行（标题在页底、正文在下一页）和难看的断行。
 
-### 6. 交付
+### 7. 交付
 
 交付 PDF + `.typ` 源文件 + 用到的字体清单（或字体文件路径）+ 编译命令。
 如果用了 `@preview` 包，写明包名和版本；换机器时版本漂移会改变排版。
@@ -232,16 +242,16 @@ python scripts/typst_build.py 文档.typ --png
 内容排对只完成一半。当用户要求“做好看 / 有设计感 / 像杂志或发布会 PPT”时，先按 [12-版式设计](references/12-版式设计.md) 的五步走，**不要先挑字体或堆渐变**：
 
 1. **内容类型** → 长文阅读 / 数据密集 / 营销大字 / 一屏一句，决定比例与骨架（杂志 A4 或瑞士 16:9）。
-2. **语言构成** → 纯中文 / 中西混排，决定方正字族与行高（中文在对应比例上 +0.2）。
+2. **语言构成** → 纯中文 / 中西混排，决定字族分支与行高（中文在对应比例上 +0.2）。
 3. **风格温度** → 安静 / 中性 / 大胆；**一份文档只用一套主题与一种高亮色**，不中途换肤、不混搭。
 4. **网格与间距** → 12 列（文档）/ 16 列（幻灯片）+ 一条 8pt 间距阶梯；页面里不写裸 hex，只引用语义 token（`T.paper` / `T.ink` / `T.accent` …）。
 5. **字号与行长** → 从正文按 1.2–1.5 的音阶推标题，层级 ≤ 5 档；中文正文行长 22–38 字/行，行高 1.6–2.0；主标题左对齐、kicker 在标题上方。
 
 | 想做的成品 | 直接改这份模板 | 设计规则 |
 |---|---|---|
-| 电子杂志风长文 / 年度报告 / 深度特稿 | `assets/templates/zh-magazine.typ` | 5 套暖纸主题、大标宋标题 + 书宋正文 + 兰亭黑元数据、数据大字报、大引用、三/四栏栅格、页脚 chrome；见 12 §2.1、§6 |
-| 瑞士国际主义风 16:9 幻灯片 | `assets/templates/zh-swiss-slides.typ` | 960×540pt、单锚点色 4 预设、兰亭纤黑/准黑/中黑、直角纯色、S01–S21 登记骨架、页眉页脚 chrome；见 12 §2.2、§6.10 |
-| 学位论文初稿 | `assets/templates/zh-thesis.typ` | 封面/声明/中英文摘要/目录/章节正文/致谢/GB/T 7714 文献；方正书宋/黑体/楷体/小标宋 + 仿宋块 Times；见 12 §6.9 |
+| 电子杂志风长文 / 年度报告 / 深度特稿 | `assets/templates/zh-magazine.typ` | 5 套暖纸主题、宋体位标题与正文 + 黑体位标签（FONTSET 双分支，默认思源）、数据大字报、大引用、三/四栏栅格、页脚 chrome；见 12 §2.1、§6 |
+| 瑞士国际主义风 16:9 幻灯片 | `assets/templates/zh-swiss-slides.typ` | 960×540pt、单锚点色 4 预设、黑体单族双分支（默认思源黑体，可切兰亭黑家族）、直角纯色、S01–S21 登记骨架、页眉页脚 chrome；见 12 §2.2、§6.10 |
+| 学位论文初稿 | `assets/templates/zh-thesis.typ` | 封面/声明/中英文摘要/目录/章节正文/致谢/GB/T 7714 文献；黑宋混排 FONTSET 双分支（默认思源宋体/黑体，可切方正）+ 仿宋块 Times；见 12 §6.9 |
 
 **设计反模式（见到就改）**：顶部中文大标题居中；kicker 与标题左右并排；每一页都是“标题 + 三张圆角卡”；渐变 / 发光 / 投影 / 圆角 / 半透明；一页多种高亮色；`weight: "bold"` 假粗体或机械斜体；正文铺满 A4 版心、行距 1.2 倍。
 
@@ -295,7 +305,7 @@ python scripts/typst_build.py 文档.typ --png
 - [ ] 页眉页脚、封面、目录、页码（罗马/阿拉伯）正确。
 - [ ] 逐页看过 PNG：无溢出、无孤行、无图表错位。
 - [ ] 版式：只用一个主题/单锚点色；字号层级 ≤ 5 档且眯眼测试主角正确；正文行长 22–38 字、行高与行长匹配；间距落在同一 8pt 阶梯；无渐变/圆角/投影/每页三卡等反模式（见 [12-版式设计](references/12-版式设计.md) §10）。
-- [ ] 字体硬规则：中文、英文、数字全部方正字族；只有方正仿宋_GBK 字块里的英文/字母走 Times New Roman；未出现 `SimSun` / `SimHei` / `SimKai` / `FangSong` 回退；`strong` / `emph` 靠换字族而非假粗斜。
+- [ ] 字体双分支：`FONTSET` 与用户需求一致（默认 `source` 思源，明确自用才 `founder` 方正）；分支内族名纯净——source 分支不混方正族名，founder 分支不混 `SimSun` / `SimHei` / `SimKai` / `FangSong` 等系统回退（`zh-report` / `zh-paper` / `zh-slides` 的 source 分支自带的系统回退除外）；方正仿宋_GBK 字块里的英文/字母走 Times New Roman；`strong` / `emph` 在 founder 分支靠换字族、在 source 分支可用真实字重，不用假粗斜。
 - [ ] 源文件无 `TODO`、占位文字、注释掉的旧版本。
 - [ ] 交付物包含 PDF、源文件、字体/包版本说明。
 
@@ -312,12 +322,12 @@ python scripts/typst_build.py 文档.typ --png
 9. [09-编译与排错](references/09-编译与排错.md)：CLI、错误分类、调试技巧、布局收敛、HTML 导出。
 10. [10-范例库](references/10-范例库.md)：可直接编译的完整范例与拆解。
 11. [11-写作规范](references/11-写作规范.md)：结构、标题、图表、数字、单位、标点、文献、AI 写作注意。
-12. [12-版式设计](references/12-版式设计.md)：设计五步、杂志/瑞士主题 token、方正字族映射、字号音阶、行长行高、8pt 网格、版式骨架库、反模式、打磨与评审、Typst 版式坑。
+12. [12-版式设计](references/12-版式设计.md)：设计五步、杂志/瑞士主题 token、字族双分支映射（source 默认 / founder 自用）、字号音阶、行长行高、8pt 网格、版式骨架库、反模式、打磨与评审、Typst 版式坑。
 
 模板：`assets/templates/zh-report.typ`（技术报告）、`zh-standard.typ`（标准文书）、`zh-paper.typ`（学术论文）、`zh-slides.typ`（幻灯片）、`zh-thesis.typ`（学位论文）、`zh-magazine.typ`（电子杂志长文）、`zh-swiss-slides.typ`（瑞士风幻灯片）。
 脚本：`scripts/typst_build.py`（编译/导出 PNG）、`scripts/typst_lint.py`（中文排版预检）。
 
-**标准文书模板（`zh-standard.typ`）速用**：在文件顶部调用 `#show: standard.with(title: ..., issuer: ..., doc-number: ..., recipient: ..., signer: ..., date: ..., footer-style: ...)`，正文直接用 `= / == / === / ====` 写一至四级标题（编号“一、/（一）/1./（1）”由模板生成，不要手打）；**新建文档先问用户页脚样式**：`footer-style: "file"`（小五黑体文档标题 + 小五楷体“第 x 页 共 x 页”）或 `"gb"`（四号书宋“— x —”，单页居右、双页居左）。`title` 含 `#linebreak()` 时必须另给 `doc-title` 传不含换行的纯文本标题。需装方正书宋、方正小标宋、方正兰亭中黑、方正黑体、方正楷体、方正仿宋及 Times New Roman（缺字体自动回退但版式会偏）；依赖 `@preview/pointless-size:0.1.2`。完整说明与参数表见 [10-范例库](references/10-范例库.md) §4。
+**标准文书模板（`zh-standard.typ`）速用**：在文件顶部调用 `#show: standard.with(title: ..., issuer: ..., doc-number: ..., recipient: ..., signer: ..., date: ..., footer-style: ...)`，正文直接用 `= / == / === / ====` 写一至四级标题（编号“一、/（一）/1./（1）”由模板生成，不要手打）；**新建文档先问用户页脚样式**：`footer-style: "file"`（小五黑体文档标题 + 小五楷体“第 x 页 共 x 页”）或 `"gb"`（四号宋体“— x —”，单页居右、双页居左）。`title` 含 `#linebreak()` 时必须另给 `doc-title` 传不含换行的纯文本标题。字族分支：模板顶部 `#let FONTSET` 默认 `"source"`（思源宋体 + 思源黑体，可商用），`"founder"` 切方正书宋/小标宋/兰亭中黑/黑体/楷体/仿宋（个人自用）；两个分支都需 Times New Roman；缺字体版式会偏，交付前用 `python scripts/typst_lint.py assets/templates/zh-standard.typ` 按所选分支检查；依赖 `@preview/pointless-size:0.1.2`（字号用 `zh(n)` 映射，见 [03](references/03-中文排版.md) §2.7）。完整说明与参数表见 [10-范例库](references/10-范例库.md) §4。
 
 ## 官方与社区资料
 

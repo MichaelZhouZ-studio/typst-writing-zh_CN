@@ -102,13 +102,13 @@ python scripts/typst_lint.py 文档.typ --no-fonts       # 跳过字体安装检
 
 | 模板 | 类型 | 用法 | 说明与依赖 |
 |---|---|---|---|
-| `zh-report.typ` | 技术报告 | `#show: report.with(...)` | 封面、摘要、目录（罗马页码）、页眉、GB/T 7714 文献；思源宋体/宋体 + Times New Roman；依赖同目录 `refs.bib` |
-| `zh-standard.typ` | 标准文书 | `#show: standard.with(...)` | 参照国标规范版式（红色页首标识与红线、四边 24mm 版心）；一至四级标题编号自动生成，不要手打；`footer-style: "file"`（文档标题 + 第 x 页 共 x 页）或 `"gb"`（四号书宋 — x —）；需方正字族与 `@preview/pointless-size:0.1.2` |
-| `zh-paper.typ` | 学术论文 | `#show: paper.with(...)` | 题目、作者与单位、摘要、关键词、定理与证明环境、GB/T 7714 文献；SimSun / 思源宋体 + Times New Roman；依赖同目录 `refs.bib` |
-| `zh-thesis.typ` | 学位论文 | `#show: thesis.with(...)` | 封面、版权声明、中英文摘要、目录、正文、致谢、参考文献；方正字族（拉丁字母由 Times New Roman 接管）；依赖同目录 `refs.bib` |
-| `zh-magazine.typ` | 电子杂志风长文 | 直接改文档内容 | A4 竖版五页；内置 5 套主题色板，改 `THEME` 一处即可换肤；方正字族；设计规则见 [12-版式设计](references/12-版式设计.md) |
-| `zh-swiss-slides.typ` | 瑞士风幻灯片（16:9） | 直接改文档内容 | 960×540pt 八页；4 套单锚点色（`ikb` / `lemon` / `lemon-green` / `safety-orange`）；兰亭黑家族、直角纯色、16 列栅格；设计规则与 S01–S21 骨架见 [12-版式设计](references/12-版式设计.md) |
-| `zh-slides.typ` | 幻灯片（16:9） | 直接改文档内容 | 不依赖第三方包；SimHei / 思源黑体 + Arial |
+| `zh-report.typ` | 技术报告 | `#show: report.with(...)` | 封面、摘要、目录（罗马页码）、页眉、GB/T 7714 文献；FONTSET 双分支：默认 Times New Roman + SimSun/思源宋体回退，可切方正书宋；依赖同目录 `refs.bib` |
+| `zh-standard.typ` | 标准文书 | `#show: standard.with(...)` | 参照国标规范版式（红色页首标识与红线、四边 24mm 版心）；一至四级标题编号自动生成，不要手打；`footer-style: "file"`（文档标题 + 第 x 页 共 x 页）或 `"gb"`（四号宋体 — x —）；FONTSET 双分支：默认思源（宋体 + 黑体），可切方正（个人自用）；依赖 `@preview/pointless-size:0.1.2`（字号 `zh(n)` 映射见 [03-中文排版](references/03-中文排版.md) §2.7） |
+| `zh-paper.typ` | 学术论文 | `#show: paper.with(...)` | 题目、作者与单位、摘要、关键词、定理与证明环境、GB/T 7714 文献；FONTSET 双分支：默认 Times New Roman + SimSun/思源宋体回退，可切方正书宋；依赖同目录 `refs.bib` |
+| `zh-thesis.typ` | 学位论文 | `#show: thesis.with(...)` | 封面、版权声明、中英文摘要、目录、正文、致谢、参考文献；FONTSET 双分支（默认思源宋体/黑体混排，可切方正；拉丁字母由 Times New Roman 接管）；依赖同目录 `refs.bib` |
+| `zh-magazine.typ` | 电子杂志风长文 | 直接改文档内容 | A4 竖版五页；内置 5 套主题色板，改 `THEME` 一处即可换肤；FONTSET 双分支（默认思源，可切方正）；设计规则见 [12-版式设计](references/12-版式设计.md) |
+| `zh-swiss-slides.typ` | 瑞士风幻灯片（16:9） | 直接改文档内容 | 960×540pt 八页；4 套单锚点色（`ikb` / `lemon` / `lemon-green` / `safety-orange`）；黑体单族双分支（默认思源黑体，可切兰亭黑家族）、直角纯色、16 列栅格；设计规则与 S01–S21 骨架见 [12-版式设计](references/12-版式设计.md) |
+| `zh-slides.typ` | 幻灯片（16:9） | 直接改文档内容 | 不依赖第三方包；FONTSET 双分支：默认 SimHei/思源黑体 + Arial，可切方正兰亭黑 |
 | `refs.bib` | 示例文献库 | — | 中文期刊、英文会议、专著、学位论文各一条，可直接替换 |
 
 每个模板头部注释都写了调用参数与所需字体；字段说明与拆解见 [`references/10-范例库.md`](references/10-范例库.md)，版式设计方法与反模式见 [`references/12-版式设计.md`](references/12-版式设计.md)。
@@ -128,7 +128,7 @@ python scripts/typst_lint.py 文档.typ --no-fonts       # 跳过字体安装检
 | [`09-编译与排错.md`](references/09-编译与排错.md) | CLI、错误分类、调试技巧、布局收敛、HTML 导出 |
 | [`10-范例库.md`](references/10-范例库.md) | 可直接编译的完整范例与拆解 |
 | [`11-写作规范.md`](references/11-写作规范.md) | 结构、标题、图表、数字、单位、标点、文献、AI 写作注意 |
-| [`12-版式设计.md`](references/12-版式设计.md) | 设计五步、杂志/瑞士主题 token、方正字族映射、字号音阶、行长行高、8pt 网格、版式骨架库、反模式、打磨评审与 Typst 版式坑 |
+| [`12-版式设计.md`](references/12-版式设计.md) | 设计五步、杂志/瑞士主题 token、字族双分支映射（source 默认 / founder 自用）、字号音阶、行长行高、8pt 网格、版式骨架库、反模式、打磨评审与 Typst 版式坑 |
 
 ## 目录结构
 
@@ -153,7 +153,7 @@ typst-writing/
 
 - **Typst**：0.13–0.15，示例按 0.15.2 验证。安装 `typst` CLI，或用 `pip install typst` 走 Python 回退。
 - **Python 3.9+**：仅运行 `scripts/` 下的两个脚本时需要。
-- **字体**：中文模板对字体有明确要求（思源宋体/黑体、方正字族等，见各模板头部）。缺字体会自动回退，但版式会偏，建议按模板注释装齐。
+- **字体**：模板统一 `FONTSET` 双字族分支——默认 `"source"` 思源（思源宋体/黑体，可商用；缺失时安装：思源黑体 https://github.com/adobe-fonts/source-han-sans 、思源宋体 https://github.com/adobe-fonts/source-han-serif ，Noto Sans SC / Noto Serif SC 族名不同、不能顶替思源），`"founder"` 切方正字族（仅个人自用，商用需另行授权）。详见各模板头部注释与 [03-中文排版](references/03-中文排版.md) §2.1。
 - **网络**：首次编译使用 `@preview` 包（如标准文书模板的 `pointless-size:0.1.2`）需要联网拉取，之后走本地缓存。
 
 ## 反馈与贡献

@@ -103,13 +103,13 @@ Both scripts use the same exit codes: `0` success / pass, `1` compile failure or
 
 | Template | Type | Usage | Notes & dependencies |
 |---|---|---|---|
-| `zh-report.typ` | Technical report | `#show: report.with(...)` | Cover, abstract, TOC (Roman numerals), running header, GB/T 7714 bibliography; Source Han Serif / SimSun + Times New Roman; needs `refs.bib` |
-| `zh-standard.typ` | Standard document | `#show: standard.with(...)` | Follows the national standard formal-document layout (red-header style cover, 24 mm margins on all sides); level 1–4 heading numbering generated automatically; `footer-style: "file"` (doc title + page X of Y) or `"gb"` (size-four Song, — x —); needs Founder (Fangzheng) fonts and `@preview/pointless-size:0.1.2` |
-| `zh-paper.typ` | Academic paper | `#show: paper.with(...)` | Title, authors and affiliations, abstract, keywords, theorem/proof environments, GB/T 7714 bibliography; SimSun / Source Han Serif + Times New Roman; needs `refs.bib` |
-| `zh-thesis.typ` | Degree thesis | `#show: thesis.with(...)` | Cover, copyright page, Chinese and English abstracts, TOC, body, acknowledgements, bibliography; Founder fonts (Latin letters taken over by Times New Roman); needs `refs.bib` |
-| `zh-magazine.typ` | Magazine-style long read | Edit the document directly | A4 portrait, five pages; 5 built-in theme palettes, switch by changing `THEME`; Founder fonts; design rules in [12-版式设计](references/12-版式设计.md) |
-| `zh-swiss-slides.typ` | Swiss-style slides (16:9) | Edit the document directly | 960×540pt, eight pages; 4 single-accent palettes (`ikb` / `lemon` / `lemon-green` / `safety-orange`); LanTing Hei family, square corners, pure color, 16-column grid; rules and S01–S21 skeletons in [12-版式设计](references/12-版式设计.md) |
-| `zh-slides.typ` | Slides (16:9) | Edit the document directly | No third-party packages; SimHei / Source Han Sans + Arial |
+| `zh-report.typ` | Technical report | `#show: report.with(...)` | Cover, abstract, TOC (Roman numerals), running header, GB/T 7714 bibliography; dual `FONTSET` branch: default Times New Roman + SimSun/Source Han Serif fallback, switchable to Founder (FZShuSong); needs `refs.bib` |
+| `zh-standard.typ` | Standard document | `#show: standard.with(...)` | Follows the national standard formal-document layout (red-header style cover, 24 mm margins on all sides); level 1–4 heading numbering generated automatically; `footer-style: "file"` (doc title + page X of Y) or `"gb"` (size-four Song, — x —); dual `FONTSET` branch: default Source Han (Serif + Sans, commercial-OK), switchable to Founder (personal use only); needs `@preview/pointless-size:0.1.2` |
+| `zh-paper.typ` | Academic paper | `#show: paper.with(...)` | Title, authors and affiliations, abstract, keywords, theorem/proof environments, GB/T 7714 bibliography; dual `FONTSET` branch: default Times New Roman + SimSun/Source Han Serif fallback, switchable to Founder (FZShuSong); needs `refs.bib` |
+| `zh-thesis.typ` | Degree thesis | `#show: thesis.with(...)` | Cover, copyright page, Chinese and English abstracts, TOC, body, acknowledgements, bibliography; dual `FONTSET` branch (default Source Han Serif/Sans mix, switchable to Founder; Latin letters taken over by Times New Roman); needs `refs.bib` |
+| `zh-magazine.typ` | Magazine-style long read | Edit the document directly | A4 portrait, five pages; 5 built-in theme palettes, switch by changing `THEME`; dual `FONTSET` branch (default Source Han, switchable to Founder); design rules in [12-版式设计](references/12-版式设计.md) |
+| `zh-swiss-slides.typ` | Swiss-style slides (16:9) | Edit the document directly | 960×540pt, eight pages; 4 single-accent palettes (`ikb` / `lemon` / `lemon-green` / `safety-orange`); single sans-serif family via dual `FONTSET` branch (default Source Han Sans, switchable to LanTing Hei), square corners, pure color, 16-column grid; rules and S01–S21 skeletons in [12-版式设计](references/12-版式设计.md) |
+| `zh-slides.typ` | Slides (16:9) | Edit the document directly | No third-party packages; dual `FONTSET` branch: default SimHei/Source Han Sans + Arial, switchable to Founder LanTing Hei |
 | `refs.bib` | Sample bibliography | — | One Chinese journal article, one English conference paper, one book, one thesis |
 
 Each template's header comment documents its parameters and required fonts; field-by-field notes and breakdowns live in [`references/10-范例库.md`](references/10-范例库.md), and layout design methods and anti-patterns in [`references/12-版式设计.md`](references/12-版式设计.md).
@@ -129,7 +129,7 @@ Each template's header comment documents its parameters and required fonts; fiel
 | [`09-编译与排错.md`](references/09-编译与排错.md) | CLI, error categories, debugging techniques, layout convergence, HTML export |
 | [`10-范例库.md`](references/10-范例库.md) | Complete compilable examples with walkthroughs |
 | [`11-写作规范.md`](references/11-写作规范.md) | Structure, headings, figures and tables, numbers, units, punctuation, citations, AI-writing caveats |
-| [`12-版式设计.md`](references/12-版式设计.md) | Five-step design process, magazine/Swiss theme tokens, Founder font mapping, type scale, measure and leading, 8pt spacing, layout skeletons, anti-patterns, polish and critique, Typst layout pitfalls |
+| [`12-版式设计.md`](references/12-版式设计.md) | Five-step design process, magazine/Swiss theme tokens, dual-branch font mapping (default Source Han / optional Founder), type scale, measure and leading, 8pt spacing, layout skeletons, anti-patterns, polish and critique, Typst layout pitfalls |
 
 ## Repository layout
 
@@ -154,7 +154,7 @@ typst-writing/
 
 - **Typst**: 0.13–0.15; examples verified on 0.15.2. Install the `typst` CLI, or use the Python fallback via `pip install typst`.
 - **Python 3.9+**: only needed to run the two scripts in `scripts/`.
-- **Fonts**: the Chinese templates expect specific fonts (Source Han Serif/Sans, Founder/Fangzheng families, etc. — see each template header). Missing fonts fall back automatically, but the layout will drift; install them as noted.
+- **Fonts**: the templates use a unified dual `FONTSET` branch — default `"source"` (Source Han Serif/Sans, SIL OFL 1.1, commercial-OK; if missing, install from https://github.com/adobe-fonts/source-han-sans and https://github.com/adobe-fonts/source-han-serif — Noto Sans SC / Noto Serif SC have different family names and cannot substitute), optional `"founder"` (Founder/Fangzheng families, personal use only). See each template header and [03-中文排版](references/03-中文排版.md) §2.1.
 - **Network**: the first compile that uses a `@preview` package (such as `pointless-size:0.1.2` for the standard-document template) downloads it; later compiles use the local cache.
 
 ## Feedback & contributing
