@@ -3,6 +3,19 @@
 // 编译：typst compile zh-paper.typ
 // ============================================================
 
+// ---------- 字族分支："source" 思源（可商用，默认）｜"founder" 方正（个人自用） ----------
+// 学术论文属黑宋混排场景：正文宋体位、标题与强调黑体位。
+// source 分支保留原 SimSun / SimHei 系统回退；founder 分支只用方正书宋 / 黑体（无系统回退，
+// 缺字体时先安装再编译，或改回 source，不要静默替换成别的字体）。
+#let FONTSET = "source"
+#let USE-FZ = FONTSET == "founder"
+#let F-BODY = if USE-FZ {
+  ((name: "Times New Roman", covers: "latin-in-cjk"), "FZShuSong-Z01")
+} else {
+  ((name: "Times New Roman", covers: "latin-in-cjk"), "SimSun", "Source Han Serif SC")
+}
+#let F-HEI = if USE-FZ { ("FZHei-B01",) } else { ("SimHei", "Source Han Sans") }
+
 #let paper(
   title: "论文题目",
   authors: ("作者一", "作者二"),
@@ -21,11 +34,7 @@
   set text(
     lang: "zh",
     region: "CN",
-    font: (
-      (name: "Times New Roman", covers: "latin-in-cjk"),
-      "SimSun",
-      "Source Han Serif SC",
-    ),
+    font: F-BODY,
     size: 10.5pt,
   )
   set par(
@@ -37,17 +46,13 @@
 
   set heading(numbering: "1.1")
   set math.equation(numbering: "(1)")
-  show heading: set text(font: ("SimHei", "Source Han Sans"), weight: "bold")
+  show heading: set text(font: F-HEI, weight: "bold")
   show heading: set text(cjk-latin-spacing: none)
   show heading.where(level: 1): set text(size: 13pt)
   show heading.where(level: 2): set text(size: 11.5pt)
   show heading.where(level: 3): set text(size: 10.5pt)
 
-  show strong: set text(font: (
-    (name: "Times New Roman", covers: "latin-in-cjk"),
-    "SimHei",
-    "Source Han Sans",
-  ))
+  show strong: set text(font: F-HEI)
 
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.caption: set text(size: 9pt)

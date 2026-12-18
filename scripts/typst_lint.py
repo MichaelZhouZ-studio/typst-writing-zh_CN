@@ -8,7 +8,8 @@
     python typst_lint.py doc.typ --no-fonts
 
 检查项:
-    - 中文字体是否真实安装（需要 Python 包 typst）
+    - 中文字体是否真实安装（需要 Python 包 typst；
+      含 FONTSET 双字族分支的模板只校验所选 source / founder 字族）
     - 中文文档是否设置 lang/region
     - 反斜杠路径（Typst 0.15 起禁止）
     - @preview 包是否漏写版本
@@ -60,6 +61,16 @@ SPACE_BEFORE_REF = re.compile(r"[\u4e00-\u9fff][ \t]+@[A-Za-z]")
 LABEL = re.compile(r"<([A-Za-z][\w:.-]*)>")
 REF = re.compile(r"@([A-Za-z][\w:.-]*)")
 FONT_BLOCK = re.compile(r"font\s*:\s*")
+FONTSET_DECL = re.compile(r'#let\s+FONTSET\s*=\s*"(source|founder)"')
+QUOTED = re.compile(r'"([^"\n]+)"')
+FOUNDER_FONT = re.compile(r"^(FZ[A-Za-z0-9_-]*|方正[\u4e00-\u9fffa-zA-Z0-9（）_]+)$")
+SOURCE_FONT = re.compile(r"Source Han|思源", re.IGNORECASE)
+# 系统字体与 Noto 不参与双分支判定：Noto 与思源同源但族名不同，不能当作思源通过
+SYSTEM_FONT = re.compile(
+    r"SimSun|SimHei|KaiTi|FangSong|Times New Roman|Arial|Microsoft YaHei|Noto",
+    re.IGNORECASE,
+)
+SOURCE_SUFFIX = re.compile(r"\s*(SC|CN)$", re.IGNORECASE)
 
 
 class Report:
@@ -141,6 +152,11 @@ def installed_fonts() -> set[str] | None:
         return {f.family.lower() for f in typst.Fonts().fonts()}
     except Exception:  # noqa: BLE001
         return None
+
+
+def _source_base(name: str) -> str:
+    """思源族名归一化：去掉区域子集后缀 SC / CN（不同发行包写法不同，任一已装即可）。"""
+    return SOURCE_SUFFIX.sub("", name.strip())
 
 
 def lint_text(path: Path, text: str, fonts: set[str] | None) -> Report:
@@ -231,7 +247,33 @@ def lint_text(path: Path, text: str, fonts: set[str] | None) -> Report:
         if key not in labelled:
             report.add("ERROR", lineno, f"引用 @{key} 找不到对应标签 <{key}>")
 
-    if fonts is not None:
+    fontset = FONTSET_DECL.search(text)
+    if fontset is not None and fonts is not None:
+        # 双字族分支模板：按 FONTSET 只校验所选字族，另一分支的族名一律不查，
+        # 避免把思源族名误报为缺失（反之亦然）；系统字体与 Noto 也不参与判定。
+        selected = fontset.group(1)
+        installed_bases = {_source_base(f) for f in fonts}
+        seen: set[str] = set()
+        for q in QUOTED.finditer(text):
+            name = q.group(1)
+            low = name.lower()
+            if low in seen or SYSTEM_FONT.search(name):
+                continue
+            if selected == "founder" and FOUNDER_FONT.match(name):
+                pass
+            elif selected == "source" and SOURCE_FONT.search(name):
+                pass
+            else:
+                continue
+            seen.add(low)
+            ok = low in fonts or _source_base(name).lower() in installed_bases
+            if not ok:
+                report.add(
+                    "WARN",
+                    line_of(text, q.start()),
+                    f"字体未安装或名称不符（FONTSET = {selected} 分支）：{name}",
+                )
+    elif fonts is not None:
         seen: set[str] = set()
         for name, lineno in extract_fonts(text):
             low = name.lower()

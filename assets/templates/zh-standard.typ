@@ -1,18 +1,28 @@
 // ============================================================
 // 中文标准文书写作模板（规范版式 · v5 定稿）
 // 版式参照国家标准规范的版心与字号约定（A4、四边 24mm、固定 28pt 行距网格），字号按需求设定：
-//   正文        小四 方正书宋（固定行距 28 磅，段间也落在同一网格）
-//   抬头(收文单位) 同正文字号 方正书宋（顶格）
-//   大标题      二号 方正小标宋（回行时词意完整，不加标点）
-//   一级标题    三号 方正兰亭中黑简体  一、
-//   二级标题    四号 方正黑体          （一）
-//   三级标题    小四 方正楷体          1.      （数字用 Times New Roman）
-//   四级标题    小四 方正仿宋          （1）   （数字用 Times New Roman）
-//   落款        同正文字号 方正仿宋（数字用 Times New Roman；正文下空一行，
+//   正文        小四 宋体族（固定行距 28 磅，段间也落在同一网格）
+//   抬头(收文单位) 同正文字号 宋体族（顶格）
+//   大标题      二号 加粗宋体（回行时词意完整，不加标点）
+//   一级标题    三号 黑体族加粗  一、
+//   二级标题    四号 黑体族中粗  （一）
+//   三级标题    小四 黑体族常规  1.
+//   四级标题    小四 黑体族细体  （1）
+//   落款        同正文字号 宋体族细体（拉丁数字用 Times New Roman；正文下空一行，
 //               日期右空四字，署名以日期为准居中）
-//   页首标识中的数字（文号、日期）同样使用 Times New Roman
-//   目录        一级条目 方正黑体；三级条目 方正楷体；其余 方正书宋
+//   目录        一级条目 黑体族中粗；三级条目 宋体中粗；其余 宋体常规
 //   页码        两种样式，见下面的 footer-style 参数
+//
+// 字族分支（换字体只改文件顶部的 FONTSET 一处；7 套模板的写法相同）：
+//   "source"  思源字族（思源宋体 + 思源黑体，SIL OFL 1.1 开源可商用）——默认。
+//             非交互或未指定字族时一律用它，不依赖任何需要授权的字体。
+//   "founder" 方正字族（方正书宋/小标宋/黑体/楷体/仿宋，仅限个人非商业自用，
+//             商用需另行取得方正授权）。
+//   思源分支的对应关系：书宋→思源宋体 Regular；小标宋→思源宋体 Bold；
+//   一级/二级/三级/四级标题→思源黑体 Bold / Medium / Regular / Light；
+//   仿宋（落款等）→思源宋体 Light。
+//   标准文书必须黑体与宋体混排（黑体排各级标题，宋体排正文），所以思源分支同时用到
+//   思源黑体与思源宋体；其他模板按风格只选其中一支。
 //
 // 用法：
 //   #show: standard.with(
@@ -36,19 +46,65 @@
 //
 // 页面：A4，上下左右页边距均为 24mm（2.4cm，参考 Word 默认版式）。
 // 已知偏差：两级标题直接相邻（中间没有正文）时，基线间距取决于后一个标题：
-//   后一个为一级（三号）31.72pt、二级（四号）30.22pt、四级（小四仿宋）28.23pt，
-//   后一个为三级（小四楷体）时 28.00pt。其余所有行（正文、标题、段落、落款）基线间距均为 28pt。
+//   后一个为一级（三号）31.72pt、二级（四号）30.22pt、四级（小四）28.23pt，
+//   后一个为三级（小四）28.00pt。其余所有行（正文、标题、段落、落款）基线间距均为 28pt。
 //
-// 需要的字体（缺字体会自动回退到系统字体，版式会略有偏移）：
-//   方正书宋 FZShuSong-Z01、方正小标宋 FZXiaoBiaoSong-B05、
-//   方正兰亭中黑 FZLanTingHeiS-DB-GB、方正黑体 FZHei-B01、
-//   方正楷体 FZKai-Z03、方正仿宋 FZFangSong-Z02、Times New Roman
+// 需要的字体（两个分支都只用所选字族，不挂 SimSun / SimHei 等系统字体做回退；
+// 交付前用 python scripts/typst_lint.py 或 typst fonts 确认所选字族已安装，
+// 缺字体时 Typst 会退到默认字体，版式会明显变化）：
+//   思源分支：思源宋体 Source Han Serif（Light / Regular / Bold）+
+//             思源黑体 Source Han Sans（Light / Regular / Medium / Bold）+ Times New Roman
+//             下载：思源黑体 https://github.com/adobe-fonts/source-han-sans
+//                   思源宋体 https://github.com/adobe-fonts/source-han-serif
+//             Noto Sans SC / Noto Serif SC 与思源同源但族名不同，不能代替上面两个族名。
+//   方正分支：方正书宋 FZShuSong-Z01、方正小标宋 FZXiaoBiaoSong-B05、
+//             方正黑体 FZHei-B01、方正楷体 FZKai-Z03、方正仿宋 FZFangSong-Z02 + Times New Roman
 //
 // 编译：typst compile zh-standard.typ
 // 依赖：@preview/pointless-size:0.1.2
 // ============================================================
 
 #import "@preview/pointless-size:0.1.2": zh
+
+// ---------- 字体分支："source" 思源（可商用，默认）｜"founder" 方正（个人自用） ----------
+#let FONTSET = "source"
+#let USE-FZ = FONTSET == "founder"
+
+// 思源族名写成候选列表，按顺序取第一个已安装的。不同发行包的族名后缀不一样：
+// 区域子集（SourceHanSerifSC-Regular.otf）的族名带 SC / CN 后缀，
+// 多语言合装版（SourceHanSerif.ttc）不带后缀，几种写法都属于思源。
+// 用 typst fonts 可以查看本机的实际族名。Noto Sans SC / Noto Serif SC 与思源同源
+// 但族名不同，不写进下面的列表，模板也不会把它们当作思源使用。
+#let S-SERIF = ("Source Han Serif", "Source Han Serif SC", "Source Han Serif CN")
+#let S-SANS  = ("Source Han Sans", "Source Han Sans SC", "Source Han Sans CN")
+
+// 族名。两个分支都只列所选字族的字体，不挂 SimSun / SimHei 等系统字体做回退，
+// 否则缺字体时会被悄悄替换；字体缺失检查交给 scripts/typst_lint.py（见下）。
+#let F-BODY  = if USE-FZ { ("FZShuSong-Z01",) } else { S-SERIF }
+#let F-XBS   = if USE-FZ { ("FZXiaoBiaoSong-B05",) } else { S-SERIF }
+#let F-HEI   = if USE-FZ { ("FZHei-B01",) } else { S-SANS }
+#let F-KAI   = if USE-FZ { ("FZKai-Z03",) } else { S-SERIF }
+#let F-FANG  = if USE-FZ { ("FZFangSong-Z02",) } else { S-SERIF }
+
+// 字重（方正字族只有一个字重 400，靠换族区分；思源用真实字重分层级）
+#let W-BODY  = if USE-FZ { 400 } else { 400 } // 正文：宋 Regular
+#let W-TITLE = if USE-FZ { 400 } else { 700 } // 大标题：宋 Bold
+#let W-H1    = if USE-FZ { 400 } else { 700 } // 一级：黑 Bold
+#let W-H2    = if USE-FZ { 400 } else { 500 } // 二级：黑 Medium
+#let W-H3    = if USE-FZ { 400 } else { 400 } // 三级：黑 Regular
+#let W-H4    = if USE-FZ { 400 } else { 300 } // 四级：黑 Light
+#let W-FANG  = if USE-FZ { 400 } else { 300 } // 落款等仿宋位：宋 Light
+#let W-LABEL = if USE-FZ { 400 } else { 500 } // 页脚标题 / 目录一级：黑 Medium
+#let W-HEAVY = if USE-FZ { 400 } else { 700 } // 页脚/目录强调：黑 Bold
+
+// ---------- 字体缺失检测 ----------
+// Typst 语言层没有枚举本机字体的 API（0.15 的 text 下没有 fonts 字段），模板内无法自检；
+// 检测交给 scripts/typst_lint.py：它会按文件顶部的 FONTSET 只校验所选字族：
+//   python scripts/typst_lint.py assets/templates/zh-standard.typ
+// 缺思源字族时安装（SIL OFL 1.1，可免费商用）：
+//   思源黑体 https://github.com/adobe-fonts/source-han-sans
+//   思源宋体 https://github.com/adobe-fonts/source-han-serif
+// Noto Sans SC / Noto Serif SC 与思源同源但族名不同，不会被模板当作思源使用。
 
 // ---------- 层次序数：一、/（一）/1./（1） ----------
 #let std-numbering(..nums) = {
@@ -96,21 +152,30 @@
   let running-title = if doc-title != none { doc-title } else { title }
   set document(title: running-title, author: signer)
 
-  let hb = ss-ratio * body-size  // 正文行高
-  let fs = ("FZFangSong-Z02", "FangSong")
+  // 行高系数（一行文字高度 ÷ 字号，实测）：方正各字体不同；思源宋体 0.7288、思源黑体 0.7331
+  let serif-r = if USE-FZ { ss-ratio } else { 0.7288 }
+  let sans-r  = 0.7331
+  let hb = serif-r * body-size  // 正文行高
   let latin = (name: "Times New Roman", covers: "latin-in-cjk")
-  let fs-latin = (latin, "FZFangSong-Z02", "FangSong") // 仿宋汉字 + Times New Roman 数字/字母
-  let kai-latin = (latin, "FZKai-Z03", "KaiTi")        // 楷体汉字 + Times New Roman 数字/字母
-  let lt-latin = (latin, "FZLanTingHeiS-DB-GB", "FZHei-B01", "SimHei") // 兰亭中黑汉字 + TNR
-  let hei-latin = (latin, "FZHei-B01", "SimHei")       // 黑体汉字 + Times New Roman 数字/字母
+  // 落款/文号字块：汉字走仿宋位（思源分支为宋体 Light，方正分支为方正仿宋），拉丁字母与数字交给 Times New Roman
+  let fs-latin = (latin, ..F-FANG)
 
-  // 各级标题：字体、字号、行高系数（一级三号、二级四号、三级和四级小四；数字与字母均用 TNR）
-  let heading-defs = (
-    (font: lt-latin, size: zh(3), ratio: lt-ratio),      // 一级 三号 方正兰亭中黑
-    (font: hei-latin, size: zh(4), ratio: hei-ratio),    // 二级 四号 方正黑体
-    (font: kai-latin, size: zh(-4), ratio: kai-ratio),   // 三级 小四 方正楷体
-    (font: fs-latin, size: zh(-4), ratio: fs-ratio),     // 四级 小四 方正仿宋
-  )
+  // 各级标题：字体、字号、字重、行高系数（一级三号、二级四号、三级和四级小四）
+  let heading-defs = if USE-FZ {
+    (
+      (font: F-HEI, size: zh(3), weight: W-H1, ratio: lt-ratio),
+      (font: F-HEI, size: zh(4), weight: W-H2, ratio: hei-ratio),
+      (font: F-HEI, size: zh(-4), weight: W-H3, ratio: kai-ratio),
+      (font: F-HEI, size: zh(-4), weight: W-H4, ratio: fs-ratio),
+    )
+  } else {
+    (
+      (font: F-HEI, size: zh(3), weight: W-H1, ratio: sans-r),
+      (font: F-HEI, size: zh(4), weight: W-H2, ratio: sans-r),
+      (font: F-HEI, size: zh(-4), weight: W-H3, ratio: sans-r),
+      (font: F-HEI, size: zh(-4), weight: W-H4, ratio: sans-r),
+    )
+  }
 
   // ---------- 页面 ----------
   // A4，上下左右页边距 24mm（2.4cm，参考 Word 默认版式）。
@@ -124,7 +189,7 @@
   set text(
     lang: "zh",
     region: "CN",
-    font: ("FZShuSong-Z01", "SimSun"),
+    font: F-BODY,
     size: body-size,
     cjk-latin-spacing: none,
   )
@@ -149,7 +214,7 @@
     )[
       #set par(leading: line-height - hh, first-line-indent: 0pt, justify: false)
       #h(2 * body-size) // 方案 A：各标题统一左空二字
-      #text(font: d.font, size: d.size, weight: "regular")[#num#it.body]
+      #text(font: d.font, size: d.size, weight: d.weight)[#num#it.body]
     ]
   }
 
@@ -160,7 +225,7 @@
     let hide = toc and here().page() == 1 // 有封面时首页不排页码
     if not hide {
       if footer-style == "gb" {
-        set text(font: ("FZShuSong-Z01", "SimSun"), size: zh(4))
+        set text(font: F-BODY, weight: W-BODY, size: zh(4))
         let num = [—#counter(page).display()—]
         if calc.odd(here().page()) {
           align(right)[#num#h(1em)]
@@ -169,7 +234,7 @@
         }
       } else {
         set text(size: zh(-5))
-        align(center)[#text(font: ("FZHei-B01", "SimHei"))[#running-title]#h(1em)#text(font: ("FZKai-Z03", "KaiTi"))[第#counter(page).display()页　共#counter(page).final().first()页]]
+        align(center)[#text(font: F-HEI, weight: W-LABEL)[#running-title]#h(1em)#text(font: F-KAI, weight: W-BODY)[第#counter(page).display()页　共#counter(page).final().first()页]]
       }
     }
   })
@@ -178,13 +243,13 @@
   v(18mm)
   if issuer != none {
     align(center)[
-      #text(font: ("FZXiaoBiaoSong-B05", "SimSun"), size: zh(0), fill: rgb("#d40000"))[#issuer]
+      #text(font: F-XBS, weight: W-TITLE, size: zh(0), fill: rgb("#d40000"))[#issuer]
     ]
     v(6mm)
   }
   if doc-number != none {
     align(center)[
-      #text(font: fs-latin, size: zh(3))[#doc-number]
+      #text(font: fs-latin, weight: W-FANG, size: zh(3))[#doc-number]
     ]
     v(3mm)
     line(length: 100%, stroke: 1pt + rgb("#d40000"))
@@ -194,38 +259,33 @@
   align(center)[
     // 大标题两行之间拉开：基线间距约为字号的 1.87 倍（≈ Word 1.5 倍行距）
     #set par(leading: 0.97em, first-line-indent: 0pt)
-    #text(font: ("FZXiaoBiaoSong-B05", "SimSun"), size: zh(2), weight: "regular")[#title]
+    #text(font: F-XBS, size: zh(2), weight: W-TITLE)[#title]
   ]
   v(line-height)
 
   if toc {
     v(1fr)
     align(center)[
-      #text(font: fs-latin, size: zh(3))[#signer]
+      #text(font: fs-latin, weight: W-FANG, size: zh(3))[#signer]
       #linebreak()
-      #text(font: fs-latin, size: zh(3))[#date]
+      #text(font: fs-latin, weight: W-FANG, size: zh(3))[#date]
     ]
     v(6mm)
 
     // ---------- 目录 ----------
     pagebreak()
     align(center)[
-      #text(font: ("FZXiaoBiaoSong-B05", "SimSun"), size: zh(2))[目　录]
+      #text(font: F-XBS, size: zh(2), weight: W-TITLE)[目　录]
     ]
     v(4mm)
     // 目录行距：正文小四时取 24pt 基线间距（约 1.5 倍），一级条目上下再多留一点
     show outline.entry: set block(above: 13.6pt, below: 13.6pt)
     show outline.entry.where(level: 1): set block(above: 24pt, below: 13.6pt)
     show outline.entry: it => {
-      // 一级条目 方正黑体；三级条目 方正楷体；其余 方正书宋
-      let f = if it.level == 1 {
-        ("FZHei-B01", "SimHei")
-      } else if it.level == 3 {
-        ("FZKai-Z03", "KaiTi")
-      } else {
-        ("FZShuSong-Z01", "SimSun")
-      }
-      link(it.element.location(), text(font: f, it.indented(it.prefix(), it.inner(), gap: 0pt)))
+      // 一级条目 黑体族中粗；三级条目 宋体族中粗；其余 宋体族常规
+      let f = if it.level == 1 { F-HEI } else { F-BODY }
+      let w = if it.level == 1 { W-HEAVY } else if it.level == 3 { W-LABEL } else { W-BODY }
+      link(it.element.location(), text(font: f, weight: w, it.indented(it.prefix(), it.inner(), gap: 0pt)))
     }
     outline(title: none, depth: 3)
     pagebreak()
@@ -244,12 +304,12 @@
 
   // ---------- 落款 ----------
   // 规范版式：正文下空一行，日期右空四字，署名以日期为准居中。
-  // 字号随正文字号，改用仿宋（数字用 Times New Roman），以便与书宋正文区分。
-  let hl = fs-ratio * body-size
+  // 字号随正文字号，改用仿宋字位（思源分支为宋体细体，数字用 Times New Roman），以便与正文区分。
+  let hl = serif-r * body-size
   block(above: 2 * line-height - hl, breakable: false, width: 100%)[
     #context {
-      let sg = text(font: fs-latin, size: body-size)[#signer]
-      let dt = text(font: fs-latin, size: body-size)[#date]
+      let sg = text(font: fs-latin, weight: W-FANG, size: body-size)[#signer]
+      let dt = text(font: fs-latin, weight: W-FANG, size: body-size)[#date]
       let w = calc.max(measure(sg).width, measure(dt).width)
       let inset-r = 4 * body-size // 日期右空四字（按正文字号）
       align(right)[
@@ -301,7 +361,11 @@
 
 === 统一字体字号
 
+#if USE-FZ [
 正文统一使用小四号方正书宋，大标题使用二号方正小标宋，一级标题使用三号方正兰亭中黑，二级标题使用四号方正黑体，三级标题使用小四号方正楷体，四级标题使用小四号方正仿宋。三级、四级标题中的数字和字母使用 Times New Roman，正文中的数字统一使用方正书宋。
+] else [
+正文统一使用小四号思源宋体，大标题使用二号思源宋体加粗；一至四级标题均使用思源黑体，依次为三号加粗、四号中粗、小四常规、小四细体。标题中的数字和字母使用 Times New Roman。
+]
 
 ==== 正文排版
 
