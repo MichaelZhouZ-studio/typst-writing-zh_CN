@@ -1,0 +1,117 @@
+MIT License
+
+Copyright (c) 2026 Zhou Michael (MichaelZhouZ-studio)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+第三方来源与授权边界（Third-Party Notices）
+================================================================================
+
+上面这段 MIT 许可只覆盖本仓库的原创内容：SKILL.md、references/ 下的全部
+中文文档、scripts/ 下的 Python 脚本、assets/templates/ 下的 Typst 模板代码，
+以及 README。以下内容不属于本仓库的授权范围，或需同时遵守其原始许可。
+本节是来源说明，不是许可条款的扩张或限制。
+
+--------------------------------------------------------------------------------
+1. 技能是怎么来的
+--------------------------------------------------------------------------------
+
+本技能由作者与 AI 编程助手协作完成：规范与工作流由作者按实际排版需求整理，
+语法细节、包版本、报错对照表等事实性内容来自 Typst 官方文档、Typst 中文社区
+导航与公开的排版实践，逐条在 Typst 0.15.2 + 本机字体环境下编译验证。仓库中的
+中文表述、模板代码、脚本与检查清单为原创，不是任何第三方文档的翻译或摘抄。
+
+--------------------------------------------------------------------------------
+2. 外部项目与文档
+--------------------------------------------------------------------------------
+
+| 来源 | 地址 | 许可 | 在本仓库中的体现 |
+|---|---|---|---|
+| Typst 官方文档 | https://typst.app/docs/ | © Typst GmbH，按官网条款使用 | 语法、函数、CLI 的事实性引用与链接 |
+| Typst 编译器 | https://github.com/typst/typst | Apache-2.0 | 仅作为运行环境依赖，仓库不含其代码 |
+| Typst 中文社区导航（小蓝书） | https://typst.dev/ · https://github.com/typst-doc-cn/guide | MIT | 中文术语、常见问题结论与教程链接（`/guide/quick-start.html`、`/guide/word.html`） |
+| Typst Universe | https://typst.app/universe | 各包各自许可 | 包选型建议与版本号 |
+| pointless-size | https://github.com/YDX-2147483647/typst-pointless-size | MIT | `zh-standard.typ` 以 `@preview/pointless-size:0.1.2` 引用，编译时由包管理器下载，不随本仓库分发 |
+| pkuthss-typst | https://github.com/pku-typst/pkuthss-typst | MIT | `zh-thesis.typ` 参考其学位论文结构（封面 / 版权声明 / 中英文摘要 / 目录 / 章节 / 致谢 / 文献的顺序），Typst 代码为独立编写，未复制其源码 |
+| guizang-ppt-skill | https://github.com/op7418/guizang-ppt-skill | AGPL-3.0 | `references/12-版式设计.md`、`zh-magazine.typ`、`zh-swiss-slides.typ` 参考其版式方法论（杂志 5 主题 / 瑞士 4 主题的划分、S01–S22 版式编号、版式锁与校验思路）；未复制其源代码或文档原文 |
+| huashu-design | https://github.com/alchaincyf/huashu-design | MIT | `references/12-版式设计.md` 参考其排印推理、字号音阶、行长行高联动与评审清单等方法；未复制其源代码 |
+| GB/T 7714 等信息与文献标准 | — | 标准文本本身受版权保护，不随本仓库分发 | 仅引用标准编号与格式要求 |
+
+关于 guizang-ppt-skill（AGPL-3.0）的特别说明：本仓库对它的使用限于方法论层面的
+参考，并用 Typst 重新实现，没有包含其 HTML/CSS/JS 代码，也没有摘录其文档段落。
+主题名、色值与版式编号属于思想、方法与事实性信息，不构成对其作品的复制。因此本
+仓库整体采用 MIT。如果你要把 guizang-ppt-skill 的代码或文档原文引入本仓库，相应
+文件必须改为 AGPL-3.0 并保留其版权声明。
+
+--------------------------------------------------------------------------------
+3. 字体：只写字体名，不分发字体文件
+--------------------------------------------------------------------------------
+
+本仓库不包含任何字体文件（.ttf/.otf/.ttc），也不通过任何方式分发字体。模板中
+出现的字体名只是排版指令：**要编译出与示例一致的版面，需你自行安装字体，并自行
+确保拥有相应授权**。缺字体时 Typst 会自动回退，版式会偏，但不会报错。
+
+方正字族（Founder Type，北京北大方正电子有限公司）
+
+| 字体 | Typst 族名 | 使用模板 |
+|---|---|---|
+| 方正书宋_GBK | `FZShuSong-Z01` | zh-thesis / zh-magazine / zh-standard |
+| 方正黑体_GBK | `FZHei-B01` | zh-thesis / zh-magazine / zh-standard |
+| 方正楷体_GBK | `FZKai-Z03` | zh-thesis / zh-magazine / zh-standard |
+| 方正仿宋_GBK | `FZFangSong-Z02` | zh-thesis / zh-standard |
+| 方正小标宋_GBK | `FZXiaoBiaoSong-B05` | zh-thesis / zh-magazine / zh-standard |
+| 方正大标宋_GBK | `FZDaBiaoSong-B06` | zh-magazine |
+| 方正兰亭纤黑 / 黑 / 准黑 / 中黑简体 | `FZLanTingHeiS-EL-GB` / `-R-GB` / `-M-GB` / `-DB-GB` | zh-magazine / zh-swiss-slides / zh-standard |
+
+授权状态（据方正字库官网，2026 年 12 月核对，最终以方正官方答复为准）：
+
+- **个人非商业使用**：按《方正字库家庭版用户许可协议》，可免费安装并在个人、
+  非商业目的下使用与打印输出。
+- **商业使用**：需购买授权。方正官网设有「免费商用字体」合集，收录方正书宋简体、
+  方正楷体简体、方正仿宋简体、方正黑体简体 4 款；本仓库使用的是它们的 GBK 版本，
+  GBK 版本是否同属免费范围、以及对外发布（含 PDF 嵌入、印刷、网站、期刊）是否
+  需另行授权，请直接向方正字库确认，不要默认免费。
+- **方正小标宋、方正大标宋、方正兰亭系列**不在上述免费合集内，商用需购买授权。
+  公文、学位论文等场景对这几款字体有硬性要求时，授权责任在使用者一方。
+- 字体属于美术作品与计算机软件，受《著作权法》《计算机软件保护条例》保护；
+  未经授权的商业使用可能构成侵权，与本仓库的 MIT 许可无关。
+
+其他字体
+
+| 字体 | 许可 | 说明 |
+|---|---|---|
+| 思源宋体 / 思源黑体（Source Han Serif / Sans SC） | SIL Open Font License 1.1 | 可自由使用、修改、再分发；再分发时保留 OFL 声明。`zh-paper.typ`、`zh-report.typ`、`zh-slides.typ` 使用 |
+| Times New Roman | Monotype 商业字体 | 随 Windows / macOS / Office 授权提供；本仓库不分发，使用者需自行具备合法来源 |
+| SimHei / FangSong / KaiTi（中易系列） | Windows 系统字体 | 仅在字体链中作为缺字体时的回退名出现，不可再分发 |
+
+示例 PDF 说明：`assets/templates/` 下的 PDF 是本地编译产物，已通过 `.gitignore`
+排除，不随仓库分发。你若自行编译并对外发布含方正字体的 PDF，请确认所持授权是否
+覆盖字体嵌入与发布场景。
+
+--------------------------------------------------------------------------------
+4. 免责
+--------------------------------------------------------------------------------
+
+本仓库按 MIT 许可「现状」提供，不含任何明示或默示担保。上述来源与授权说明是
+基于公开信息的整理，不构成法律意见；商用、出版、参赛等场景请在使用前自行核实
+字体与第三方内容的授权，并咨询专业人士。
+
+如果你认为本仓库的某处内容侵犯了你的权利，请通过仓库 Issue 联系，我们会核实
+并删除或调整相应内容。

@@ -137,6 +137,7 @@ typst-writing/
 ├── SKILL.md                  # 主技能文件：原则、路由、工作流、检查清单
 ├── README.md                 # 中文说明（本文件）
 ├── README.en.md              # English README
+├── LICENSE                   # MIT 许可 + 第三方来源与字体授权说明
 ├── references/               # 12 份专题参考
 │   ├── 01-语言与语法.md
 │   ├── …
@@ -160,3 +161,15 @@ typst-writing/
 Issue、PR、模板投稿都欢迎：发现排错漏了哪类报错、哪个模板在某个字体环境下跑偏，或者你写了一份好用的 `.typ` 模板，都可以直接提。
 
 如果它帮你把一份文档排对了，点个 Star 就是最好的支持。
+
+## 协议
+
+本仓库的原创内容（`SKILL.md`、`references/`、`scripts/`、`assets/templates/` 下的 Typst 代码与说明、README）采用 [MIT 许可](LICENSE)：可以自由使用、修改、分发与商用，保留版权声明即可。
+
+几条边界写在 [LICENSE](LICENSE) 的「第三方来源与授权边界」里，这里先说清楚：
+
+- **字体不随仓库分发**。模板只写字体名，编译前需自行安装并确认授权。方正字族中，个人非商业使用可按《方正字库家庭版用户许可协议》免费；商用需购买授权——方正官网的「免费商用字体」合集只收录方正书宋简体、方正楷体简体、方正仿宋简体、方正黑体简体 4 款，本仓库用的是它们的 GBK 版本，是否同样免费请向方正字库确认；方正小标宋、方正大标宋、方正兰亭系列不在免费范围内。思源宋体/黑体为 SIL OFL 1.1，可自由使用。
+- **方法论有出处**。版式设计部分参考了 [guizang-ppt-skill](https://github.com/op7418/guizang-ppt-skill)（AGPL-3.0）与 [huashu-design](https://github.com/alchaincyf/huashu-design)（MIT）的方法，学位论文模板参考了 [pkuthss-typst](https://github.com/pku-typst/pkuthss-typst)（MIT）的结构；都是方法论与结构层面的参考，代码用 Typst 独立重写，未复制其源码或文档原文。中文教程与术语参考 [Typst 中文社区导航](https://typst.dev/)（MIT）。
+- **依赖不打包**。`@preview` 包（如 `pointless-size:0.1.2`，MIT）在首次编译时由 Typst 包管理器下载，各自遵循原许可。
+
+本仓库按 MIT「现状」提供，不构成法律意见；商用、出版前请自行核实字体与第三方内容的授权。

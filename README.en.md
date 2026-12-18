@@ -138,6 +138,7 @@ typst-writing/
 ├── SKILL.md                  # Main skill file: principles, routing, workflow, checklist
 ├── README.md                 # Chinese README
 ├── README.en.md              # English README (this file)
+├── LICENSE                   # MIT license + third-party and font notices
 ├── references/               # 12 topic references
 │   ├── 01-语言与语法.md
 │   ├── ...
@@ -161,3 +162,15 @@ typst-writing/
 Issues, PRs, and template contributions are welcome: a missing error case in the debugging table, a template that drifts under some font setup, or a `.typ` template you find useful — send it over.
 
 If it helped you get a document typeset right, a Star is the best support.
+
+## License
+
+Original content in this repository (`SKILL.md`, `references/`, the Python scripts, the Typst code in `assets/templates/`, and both READMEs) is released under the [MIT License](LICENSE). Use it, change it, ship it — just keep the copyright notice.
+
+Three boundaries, spelled out in the third-party notices inside [LICENSE](LICENSE):
+
+- **No fonts are bundled.** Templates only name fonts; install them yourself and make sure your license covers your use. Founder (Fangzheng) families are free for personal, non-commercial use under the Founder Home Edition EULA; commercial use needs a purchased license. Founder's official free-for-commercial set covers only the Simplified Chinese 书宋 / 楷体 / 仿宋 / 黑体, while these templates use their GBK variants — confirm with Founder before assuming they are free. 小标宋, 大标宋 and the 兰亭 families are not in that free set. Source Han Serif/Sans are SIL OFL 1.1.
+- **Methodology is attributed.** The layout-design reference draws on [guizang-ppt-skill](https://github.com/op7418/guizang-ppt-skill) (AGPL-3.0) and [huashu-design](https://github.com/alchaincyf/huashu-design) (MIT); the thesis template follows the structure of [pkuthss-typst](https://github.com/pku-typst/pkuthss-typst) (MIT). These are methodology- and structure-level references; all code was rewritten in Typst, with no source or prose copied. Chinese terminology follows the [Typst Chinese guide](https://typst.dev/) (MIT).
+- **Packages are fetched, not vendored.** `@preview` packages such as `pointless-size:0.1.2` (MIT) are downloaded by Typst's package manager on first compile and keep their own licenses.
+
+Provided "as is" under MIT, with no legal advice implied; verify font and third-party licensing before commercial or published use.
