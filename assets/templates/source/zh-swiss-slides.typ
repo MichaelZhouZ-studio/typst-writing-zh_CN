@@ -17,14 +17,14 @@
 //   1. 一份 deck 只用一套主题、一种高亮色；灰阶跨主题不变；
 //   2. 强调色只做纯色块、细线、方点，不加阴影 / 圆角 / 渐变 / 半透明；
 //   3. 中文大标题左对齐，kicker 永远在标题上方，不左右并排；
-//   4. 越大越细、越小越粗：大字兰亭纤黑、正文兰亭黑、小标签兰亭中黑；
+//   4. 越大越细、越小越粗：大字 Light、正文 Regular、小标签 Medium；
 //   5. 所有元素吸附 16 列栅格与 8 pt 间距，标题与正文共用同一条左边线；
 //   6. 正文不小于 12.5 pt，角标不小于 10 pt，不靠缩字解决拥挤。
 //
 // 思源版：本目录模板只用思源字族，顶层同名模板为方正原版。
 //   "source"  思源黑体（Source Han Sans，SIL OFL 1.1 开源可商用）——默认；
 //   瑞士风属现代风，只用一族黑体：思源分支统一 Source Han Sans，
-//   层级靠字重（纤黑→Light、兰亭黑→Regular、准黑→Medium、中黑→Bold）；
+//   层级靠字重（纤黑→Light、正文→Regular、标签→Medium），不用 Bold/Heavy 堆叠；
 //   无 SimSun / SimHei / Arial，无衬线之外的混搭。
 //
 // 编译：typst compile zh-swiss-slides.typ
@@ -41,8 +41,11 @@
 #let SRC-LT-M  =  S-SANS    // 准黑（中标题 / 标签）
 #let SRC-LT-DB =  S-SANS   // 中黑（角标 / 小强调）
 #let W-EL =  "light"    // 越大越细：纤黑位用 Light
-#let W-M  =  "medium"   // 准黑位用 Medium
-#let W-DB =  "bold"     // 中黑位用 Bold
+#let W-M  =  "regular"  // 准黑位用 Regular（避免小字全 Medium）
+#let W-DB =  "medium"   // 中黑位用 Medium（不用 Bold 堆叠）
+#let F-RAW = ("DejaVu Sans Mono", "Consolas", "Source Han Sans SC") // 代码/raw 候选
+
+#show raw: set text(font: F-RAW) // 代码块统一等宽候选，不混中文字体
 
 // ---------- 瑞士主题色板（单一锚点色；灰阶四套共用） ----------
 #let SWISS-THEMES = (
@@ -183,7 +186,7 @@
             columns: (1fr, 1fr, 1fr),
             column-gutter: 24pt,
             [#text(font: SRC-LT-DB, weight: W-DB, size: 9.5pt, fill: T.grey3, tracking: 0.1em)[主题]#v(2pt)#text(font: SRC-LT-M, weight: W-M, size: 10.5pt)[网格系统与版式克制]],
-            [#text(font: SRC-LT-DB, weight: W-DB, size: 9.5pt, fill: T.grey3, tracking: 0.1em)[字体]#v(2pt)#text(font: SRC-LT-M, weight: W-M, size: 10.5pt)[兰亭黑 / 思源黑体（FONTSET）]],
+            [#text(font: SRC-LT-DB, weight: W-DB, size: 9.5pt, fill: T.grey3, tracking: 0.1em)[字体]#v(2pt)#text(font: SRC-LT-M, weight: W-M, size: 10.5pt)[思源黑体 SC]],
             [#text(font: SRC-LT-DB, weight: W-DB, size: 9.5pt, fill: T.grey3, tracking: 0.1em)[日期]#v(2pt)#text(font: SRC-LT-M, weight: W-M, size: 10.5pt)[2026.12]],
           )
         ],

@@ -15,9 +15,9 @@
 // 思源版：本目录模板只用思源字族，顶层同名模板为方正原版。
 //   "source"  思源字族（SIL OFL 1.1 开源可商用）——默认，非交互或未指定时用它；
 //   杂志风固定以宋体位承担正文与标题（衬线叙事气质），黑体位只承担标签 / 元数据 / 强调，
-//   字位分工（方正 → 思源映射）：封面大字 大标宋→思源宋体加粗｜文章标题 小标宋→思源宋体加粗｜
-//   正文 书宋→思源宋体｜导语 / 引文 楷体→思源宋体细体｜强调 黑体→思源黑体加粗｜
-//   栏目标签 / 元数据 兰亭中黑→思源黑体中粗｜辅助说明 兰亭准黑 / 兰亭黑→思源黑体｜
+//   字位分工（方正 → 思源映射）：封面大字 大标宋→思源宋体 Medium｜文章标题 小标宋→思源宋体 Medium｜
+//   正文 书宋→思源宋体 Regular｜导语 / 引文 楷体→思源宋体 Regular（无楷体字族）｜强调 黑体→思源黑体 Medium｜
+//   栏目标签 / 元数据 兰亭中黑→思源黑体 Medium｜辅助说明 兰亭准黑 / 兰亭黑→思源黑体 Regular｜
 //   巨型数字 兰亭纤黑→思源黑体 Light（越大越细）。
 //
 // 主题 token：MAG-THEMES 内置 5 套杂志色板，改 THEME 一处即可换肤。
@@ -26,8 +26,7 @@
 //
 // 编译：typst compile zh-magazine.typ
 // source 分支需思源宋体 / 思源黑体（下载：https://github.com/adobe-fonts/source-han-serif
-//   FZDaBiaoSong-B06 / FZXiaoBiaoSong-B05 / FZShuSong-Z01 /
-//   FZKai-Z03 / FZHei-B01 / FZLanTingHeiS-EL-GB / -R-GB / -M-GB / -DB-GB
+//   （思源版不再列方正族名；字族降级见文件头说明。）
 // ============================================================
 
 #let FONTSET = "source" // 思源版标记：供 typst_lint.py 按 source 分支校验
@@ -49,10 +48,12 @@
 #let SRC-LT-DB =  S-SANS  // 方正兰亭中黑简体（标签 / 元数据）
 
 // 字重：方正各体只有 400 一档（靠换族分层）；思源分支用真实字重分层
-#let W-DISPLAY =  "bold"    // 大标宋 / 小标宋标题位
+#let W-DISPLAY =  "medium"  // 大标宋 / 小标宋标题位：思源宋体 Medium
 #let W-GIANT   =  "light"   // 兰亭纤黑巨型数字位（越大越细）
-#let W-STRONG  =  "bold"    // 黑体强调位
-#let W-KAI     =  "light"   // 楷体导语 / 引文位
+#let W-STRONG  =  "medium"  // 黑体强调位：思源黑体 Medium
+#let W-KAI     =  "regular" // 楷体/仿宋位降级：思源宋体 Regular（无楷体字族）
+#let F-RAW = ("DejaVu Sans Mono", "Consolas", "Source Han Sans SC") // 代码/raw 候选
+#show raw: set text(font: F-RAW) // 代码/raw 统一等宽候选（须在 F-RAW 定义之后）
 
 // ---------- 杂志主题色板（5 套预设，语义 token） ----------
 #let MAG-THEMES = (

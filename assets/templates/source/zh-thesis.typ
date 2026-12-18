@@ -37,7 +37,7 @@
 #let SRC-XBS  =  S-SERIF  // 方正小标宋_GBK
 
 // 加粗位：方正各体只有 400 一档（靠换黑体区分）；思源分支用真实 bold 字重
-#let W-EMPH =  "bold" 
+#let W-EMPH =  "medium" // 思源黑体 Medium，避免各级标题全 Bold
 
 // 仿宋字段块：拉丁字母与数字交给 Times New Roman
 #let TNR = (name: "Times New Roman", covers: "latin-in-cjk")
@@ -182,7 +182,7 @@
   show figure.caption: set par(first-line-indent: 0em)
   show table: set text(size: SZ.wu)
   show table: set par(first-line-indent: 0em)
-  show raw: set text(font: SRC-HEI, size: SZ.wu)
+  show raw: set text(font: ("DejaVu Sans Mono", "Consolas", "Source Han Sans SC"), size: SZ.wu)
 
   // ---------- 标题样式 ----------
   show heading: it => {

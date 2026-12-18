@@ -12,23 +12,22 @@
 // 版式参照国家标准规范的版心与字号约定（A4、四边 24mm、固定 28pt 行距网格），字号按需求设定：
 //   正文        小四 宋体族（固定行距 28 磅，段间也落在同一网格）
 //   抬头(收文单位) 同正文字号 宋体族（顶格）
-//   大标题      二号 加粗宋体（回行时词意完整，不加标点）
-//   一级标题    三号 黑体族加粗  一、
-//   二级标题    四号 黑体族中粗  （一）
-//   三级标题    小四 黑体族常规  1.
-//   四级标题    小四 黑体族细体  （1）
+//   大标题      二号 思源宋体 Medium（回行时词意完整，不加标点）
+//   一级标题    三号 思源黑体 Medium  一、
+//   二级标题    四号 思源黑体 Medium  （一）
+//   三级标题    小四 思源黑体 Regular  1.
+//   四级标题    小四 思源黑体 Light  （1）
 //   落款        同正文字号 宋体族细体（拉丁数字用 Times New Roman；正文下空一行，
 //               日期右空四字，署名以日期为准居中）
-//   目录        一级条目 黑体族中粗；三级条目 宋体中粗；其余 宋体常规
+//   目录        一级条目 思源黑体 Medium；其余条目思源宋体 Regular（条目不全粗）
 //   页码        两种样式，见下面的 footer-style 参数
 //
 // 思源版：本目录模板只用思源字族，顶层同名模板为方正原版。
 //   "source"  思源字族（思源宋体 + 思源黑体，SIL OFL 1.1 开源可商用）——默认。
 //             非交互或未指定字族时一律用它，不依赖任何需要授权的字体。
-//             商用需另行取得方正授权）。
 //   思源分支的对应关系：书宋→思源宋体 Regular；小标宋→思源宋体 Bold；
 //   一级/二级/三级/四级标题→思源黑体 Bold / Medium / Regular / Light；
-//   仿宋（落款等）→思源宋体 Light。
+//   仿宋（落款等）→思源宋体 Regular（思源无仿宋字族，用宋体常规替代）。
 //   标准文书必须黑体与宋体混排（黑体排各级标题，宋体排正文），所以思源分支同时用到
 //   思源黑体与思源宋体；其他模板按风格只选其中一支。
 //
@@ -89,21 +88,23 @@
 #let F-HEI   =  S-SANS 
 #let F-KAI   =  S-SERIF 
 #let F-FANG  =  S-SERIF 
+#show raw: set text(font: ("DejaVu Sans Mono", "Consolas", "Source Han Sans SC")) // 代码/raw 等宽候选
 
 #let W-BODY  =  400  // 正文：宋 Regular
-#let W-TITLE =  700  // 大标题：宋 Bold
-#let W-H1    =  700  // 一级：黑 Bold
-#let W-H2    =  500  // 二级：黑 Medium
+#let W-TITLE =  500  // 大标题：思源宋体 Medium（不用 Bold 堆叠）
+#let W-H1    =  500  // 一级：思源黑体 Medium
+#let W-H2    =  500  // 二级：思源黑体 Medium
 #let W-H3    =  400  // 三级：黑 Regular
 #let W-H4    =  300  // 四级：黑 Light
-#let W-FANG  =  300  // 落款等仿宋位：宋 Light
+#let W-FANG  =  400  // 落款/仿宋位降级：思源宋体 Regular
 #let W-LABEL =  500  // 页脚标题 / 目录一级：黑 Medium
-#let W-HEAVY =  700  // 页脚/目录强调：黑 Bold
+// 字重层级克制：正文与目录条目 Regular；大标题与一级标题 Medium；
+// 二级 Medium、三级 Regular、四级 Light；不使用 Heavy/Bold，也不让目录全粗。
 
 // ---------- 字体缺失检测 ----------
 // Typst 语言层没有枚举本机字体的 API（0.15 的 text 下没有 fonts 字段），模板内无法自检；
 // 检测交给 scripts/typst_lint.py：它会按文件顶部的 FONTSET 只校验所选字族：
-//   python scripts/typst_lint.py assets/templates/zh-standard.typ
+//   python scripts/typst_lint.py assets/templates/source/zh-standard.typ
 // 缺思源字族时安装（SIL OFL 1.1，可免费商用）：
 //   思源黑体 https://github.com/adobe-fonts/source-han-sans
 //   思源宋体 https://github.com/adobe-fonts/source-han-serif
@@ -211,8 +212,8 @@
   }
 
   // ---------- 页脚 ----------
-  // footer-style: "file" → 小五黑体文档标题 + 小五楷体“第 x 页 共 x 页”
-  //               "gb"   → 国标式：四号半角书宋“— x —”，单页居右、双页居左
+  // footer-style: "file" → 小五思源黑体文档标题 + 小五思源宋体“第 x 页 共 x 页”
+  //               "gb"   → 国标式：四号思源宋体“— x —”，单页居右、双页居左
   set page(footer: context {
     let hide = toc and here().page() == 1 // 有封面时首页不排页码
     if not hide {
@@ -276,7 +277,7 @@
     show outline.entry: it => {
       // 一级条目 黑体族中粗；三级条目 宋体族中粗；其余 宋体族常规
       let f = if it.level == 1 { F-HEI } else { F-BODY }
-      let w = if it.level == 1 { W-HEAVY } else if it.level == 3 { W-LABEL } else { W-BODY }
+      let w = if it.level == 1 { W-LABEL } else { W-BODY }
       link(it.element.location(), text(font: f, weight: w, it.indented(it.prefix(), it.inner(), gap: 0pt)))
     }
     outline(title: none, depth: 3)

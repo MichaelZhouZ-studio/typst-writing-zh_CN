@@ -16,10 +16,11 @@
 // 技术报告属黑宋混排文书：正文宋体位、标题与强调黑体位。
 // 缺字体时先安装再编译，或改回 source，不要静默替换成别的字体）。
 #let FONTSET = "source" // 思源版标记：供 typst_lint.py 按 source 分支校验
-#let F-BODY = 
-  ((name: "Times New Roman", covers: "latin-in-cjk"), "SimSun", "Source Han Serif SC")
-
-#let F-HEI =  ("SimHei", "Source Han Sans") 
+#let S-SERIF = ("Source Han Serif", "Source Han Serif SC", "Source Han Serif CN")
+#let S-SANS = ("Source Han Sans", "Source Han Sans SC", "Source Han Sans CN")
+#let F-BODY = ((name: "Times New Roman", covers: "latin-in-cjk"), ..S-SERIF)
+#let F-HEI = S-SANS
+#show raw: set text(font: ("DejaVu Sans Mono", "Consolas", "Source Han Sans SC")) // 代码/raw 等宽候选
 
 #let report(
   title: "文档标题",
@@ -56,7 +57,7 @@
   // ---------- 标题 ----------
   set heading(numbering: "1.1")
   set math.equation(numbering: "(1)")
-  show heading: set text(font: F-HEI, weight: "bold")
+  show heading: set text(font: F-HEI, weight: "medium")
   show heading: set text(cjk-latin-spacing: none)
   // 需要“每章另起一页”时取消下一行注释：
   // show heading.where(level: 1): it => { pagebreak(weak: true); it }
@@ -102,7 +103,7 @@
     #align(center)[
       #text(size: 12pt, fill: luma(80))[#org]
       #v(1.2cm)
-      #text(size: 26pt, weight: "bold")[#title]
+      #text(size: 26pt, weight: "medium")[#title]
       #if subtitle != none {
         v(0.6em)
         text(size: 15pt, fill: luma(60))[#subtitle]
@@ -120,7 +121,7 @@
   // ---------- 摘要 ----------
   if abstract != none {
     page(header: none, numbering: none)[
-      #align(center)[#text(size: 16pt, weight: "bold")[摘　要]]
+      #align(center)[#text(size: 16pt, weight: "medium")[摘　要]]
       #v(0.8em)
       #abstract
       #if keywords.len() > 0 {
@@ -137,7 +138,7 @@
   // ---------- 目录（罗马数字，无页眉） ----------
   set page(numbering: "i")
   counter(page).update(1)
-  align(center)[#text(size: 16pt, weight: "bold")[目　录]]
+  align(center)[#text(size: 16pt, weight: "medium")[目　录]]
   v(0.6em)
   outline(title: none, depth: 2)
   pagebreak()
