@@ -33,13 +33,13 @@
 
 // 思源族名候选列表（区域子集族名带 SC / CN 后缀，合装版不带）；
 // Noto Sans SC / Noto Serif SC 与思源同源但族名不同，不写进列表、不会被当作思源使用。
-#let S-SERIF = ("Source Han Serif SC",) // 本机实测仅此族名，且只有 900 Heavy（仅用于大标题重字位）
-#let S-SANS  = ("Source Han Sans",) // 本机实测唯一真实族名，含 100/300/350/400/500/700/900 字重
+#let S-SERIF = ("Source Han Serif SC",) // 思源宋体：大标宋/小标宋/正文/导语用 Bold/Medium/Regular（本机已补齐全字重）
+#let S-SANS  = ("Source Han Sans",) // 思源黑体：标签/元数据/巨型数字用 Light/Medium/Bold
 
-#let SRC-DBS   =  S-SANS    // 大标宋位→思源黑体（本机宋体仅 Heavy）
-#let SRC-XBS   =  S-SANS    // 小标宋位→思源黑体（本机宋体仅 Heavy）
-#let SRC-SONG  =  S-SANS  // 正文书宋位→思源黑体（本机宋体仅 Heavy）       // 方正书宋_GBK
-#let SRC-KAI   =  S-SANS  // 导语/引文楷体位→思源黑体 Regular           // 方正楷体_GBK
+#let SRC-DBS   =  S-SERIF    // 大标宋位→思源宋体 Bold
+#let SRC-XBS   =  S-SERIF    // 小标宋位→思源宋体 Medium
+#let SRC-SONG  =  S-SERIF    // 正文书宋位→思源宋体 Regular
+#let SRC-KAI   =  S-SERIF    // 导语/引文楷体位→思源宋体 Regular
 // 黑体位（标签 / 元数据 / 强调 / 巨型数字）；思源分支统一思源黑体、靠字重分层
 #let SRC-HEI   =  S-SANS            // 方正黑体_GBK
 #let SRC-LT-EL =  S-SANS  // 方正兰亭纤黑简体（巨型数字）
@@ -48,10 +48,10 @@
 #let SRC-LT-DB =  S-SANS  // 方正兰亭中黑简体（标签 / 元数据）
 
 // 字重：方正各体只有 400 一档（靠换族分层）；思源分支用真实字重分层
-#let W-DISPLAY =  "medium"  // 大标宋 / 小标宋标题位：思源黑体 Medium（本机宋体仅 Heavy）
+#let W-DISPLAY =  "medium"  // 大标宋 / 小标宋标题位：思源宋体 Medium/Bold
 #let W-GIANT   =  "light"   // 兰亭纤黑巨型数字位（越大越细）
 #let W-STRONG  =  "medium"  // 黑体强调位：思源黑体 Medium
-#let W-KAI     =  "regular" // 楷体/仿宋位降级：思源宋体 Regular（无楷体字族）
+#let W-KAI     =  "regular" // 楷体位：思源宋体 Regular（思源无楷体字族）
 #let F-RAW = ("DejaVu Sans Mono", "Consolas", "Source Han Sans") // 等宽优先，中文回退真实思源黑体
 #show raw: set text(font: F-RAW) // 代码/raw 统一等宽候选（须在 F-RAW 定义之后）
 

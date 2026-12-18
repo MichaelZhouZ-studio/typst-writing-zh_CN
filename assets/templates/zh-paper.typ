@@ -15,9 +15,9 @@
 // 学术论文属黑宋混排场景：正文宋体位、标题与强调黑体位。
 // 缺字体时先安装再编译，或改回 source，不要静默替换成别的字体）。
 #let FONTSET = "source" // 思源版标记：供 typst_lint.py 按 source 分支校验
-#let S-SERIF = ("Source Han Serif SC",) // 本机实测仅此族名，且只有 900 Heavy（仅用于大标题重字位）
-#let S-SANS = ("Source Han Sans",) // 本机实测唯一真实族名，含 100/300/350/400/500/700/900 字重
-#let F-BODY = ((name: "Times New Roman", covers: "latin-in-cjk"), ..S-SANS) // 正文用黑体 Regular：本机思源宋体仅 Heavy
+#let S-SERIF = ("Source Han Serif SC",) // 思源宋体：正文用 Regular，标题/小标宋用 Medium/Bold（本机已补齐全字重）
+#let S-SANS = ("Source Han Sans",) // 思源黑体：标题/强调用 Medium（本机真实字重齐全）
+#let F-BODY = ((name: "Times New Roman", covers: "latin-in-cjk"), ..S-SERIF) // 正文恢复思源宋体 Regular
 #let F-HEI = S-SANS
 #show raw: set text(font: ("DejaVu Sans Mono", "Consolas", "Source Han Sans")) // 等宽优先，中文回退真实思源黑体
 

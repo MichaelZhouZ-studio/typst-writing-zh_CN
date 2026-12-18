@@ -27,21 +27,21 @@
 // 思源族名写成候选列表，按顺序取第一个已安装的（区域子集族名带 SC / CN 后缀，
 // 多语言合装版不带）；用 typst fonts 可查看本机实际族名。
 // Noto Sans SC / Noto Serif SC 与思源同源但族名不同，不写进列表、不会被当作思源使用。
-#let S-SERIF = ("Source Han Serif SC",) // 本机实测仅此族名，且只有 900 Heavy（仅用于大标题重字位）
-#let S-SANS  = ("Source Han Sans",) // 本机实测唯一真实族名，含 100/300/350/400/500/700/900 字重
+#let S-SERIF = ("Source Han Serif SC",) // 思源宋体：书宋/楷体/仿宋/小标宋位用 Regular/Medium（本机已补齐全字重）
+#let S-SANS  = ("Source Han Sans",) // 思源黑体：标题/强调用 Medium
 
-#let SRC-SONG =  S-SANS  // 正文书宋位→思源黑体（本机宋体仅 Heavy）       // 方正书宋_GBK
+#let SRC-SONG =  S-SERIF      // 正文书宋位→思源宋体 Regular
 #let SRC-HEI  =  S-SANS            // 方正黑体_GBK
-#let SRC-KAI  =  S-SANS  // 楷体位→思源黑体 Regular           // 方正楷体_GBK
-#let SRC-FANG =  S-SANS  // 仿宋位→思源黑体 Regular      // 方正仿宋_GBK
-#let SRC-XBS  =  S-SANS    // 封面小标宋位→思源黑体 Medium（本机宋体仅 Heavy）
+#let SRC-KAI  =  S-SERIF      // 楷体位→思源宋体 Regular
+#let SRC-FANG =  S-SERIF      // 仿宋位→思源宋体 Regular
+#let SRC-XBS  =  S-SERIF      // 封面小标宋位→思源宋体 Medium
 
 // 加粗位：方正各体只有 400 一档（靠换黑体区分）；思源分支用真实 bold 字重
 #let W-EMPH =  "medium" // 思源黑体 Medium，避免各级标题全 Bold
 
 // 仿宋字段块：拉丁字母与数字交给 Times New Roman
 #let TNR = (name: "Times New Roman", covers: "latin-in-cjk")
-#let FANGSONG = (TNR, .. S-SANS )
+#let FANGSONG = (TNR, .. S-SERIF )
 
 // ---------- 字号表（中文字号 → pt） ----------
 #let SZ = (

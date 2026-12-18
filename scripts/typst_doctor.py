@@ -76,23 +76,83 @@ def find_compilers() -> list[tuple[str, str]]:
     return found
 
 
+def _normalize_family(name: str) -> str:
+    """把 Adobe CJK 的“每字重一族”命名归一到基础族名（与 Typst 归并行为一致）。
+
+    'Source Han Serif SC Medium' -> 'Source Han Serif SC'；'Source Han Sans' 不变。
+    """
+    suffixes = (" ExtraLight", " Light", " SemiLight", " Normal", " Medium",
+                " SemiBold", " Bold", " Heavy", " Black")
+    for s in suffixes:
+        if name.endswith(s):
+            return name[: -len(s)]
+    return name
+
+
 def load_fonts():
-    """返回 (families: dict[str, set[str]], Fonts 对象) 或 (None, None)。"""
+    """返回 (families: dict[str, set[str]], sources: list[str])。
+
+    合并两类来源：
+      1. Python typst 的系统字体簿（不读 TYPST_FONT_PATHS）；
+      2. TYPST_FONT_PATHS 指向的目录（用 fontTools 读 OTF/TTF，按字重归并族名）。
+    """
+    fam: dict[str, set[str]] = {}
+    sources: list[str] = []
     try:
         import typst  # type: ignore
+        for f in typst.Fonts().fonts():
+            name = f.family
+            name = name if isinstance(name, str) else ",".join(name)
+            fam.setdefault(name, set()).add(str(f.weight))
+        sources.append("typst.Fonts() 系统字体簿")
     except ImportError:
-        return None, None
-    fonts = typst.Fonts()
-    fam: dict[str, set[str]] = {}
-    for f in fonts.fonts():
-        name = f.family
-        name = name if isinstance(name, str) else ",".join(name)
-        fam.setdefault(name, set()).add(str(f.weight))
-    return fam, fonts
+        pass
+    # TYPST_FONT_PATHS 目录（tinymist/typst 编译时的额外字体路径）
+    env_paths = __import__("os").environ.get("TYPST_FONT_PATHS", "")
+    if env_paths:
+        try:
+            from fontTools.ttLib import TTFont  # type: ignore
+            for seg in env_paths.split(__import__("os").pathsep):
+                seg = seg.strip()
+                if not seg or not Path(seg).exists():
+                    continue
+                for p in Path(seg).rglob("*"):
+                    if p.suffix.lower() not in (".otf", ".ttf", ".ttc"):
+                        continue
+                    try:
+                        ft = TTFont(str(p), fontNumber=0, lazy=True)
+                        name = ft["name"].getDebugName(1)
+                        weight = ft["OS/2"].usWeightClass if "OS/2" in ft else 400
+                        if name:
+                            fam.setdefault(_normalize_family(name), set()).add(str(weight))
+                    except Exception:  # noqa: BLE001
+                        continue
+            sources.append(f"TYPST_FONT_PATHS={env_paths}")
+        except ImportError:
+            pass
+    return fam, sources
 
 
-def show_relevant_fonts(fam: dict[str, set[str]]) -> None:
-    print("\n=== 本机相关字体族与真实字重（来源：typst.Fonts）===")
+def check_serif_weights(fam: dict[str, set[str]]) -> None:
+    """思源宋体需 Regular/Medium/Bold 三档；仅 Heavy 会让正文发黑，给出 WARN 与安装引导。"""
+    print("\n=== 思源宋体字重完备性 ===")
+    serif = next((n for n in fam if n.lower() == "source han serif sc"), None)
+    weights = fam.get(serif, set()) if serif else set()
+    need = {"400": "Regular", "500": "Medium", "700": "Bold"}
+    missing = [label for w, label in need.items() if w not in weights]
+    if not serif:
+        print("  [WARN] 未检测到 Source Han Serif SC 族。")
+    elif missing:
+        print(f"  [WARN] Source Han Serif SC 当前字重: {sorted(weights)}；缺 {', '.join(missing)}。")
+        print("         仅有 Heavy(900) 会让正文整篇发黑并回退到文楷。安装完整字重：")
+        print("         https://github.com/adobe-fonts/source-han-serif/releases （09_SourceHanSerifSC.zip）")
+        print("         解压后设置 TYPST_FONT_PATHS=<字体目录> 再编译；或用 typst_doctor.py 自检。")
+    else:
+        print(f"  [OK] Source Han Serif SC 字重齐全: {sorted(weights)}（含 400/500/700）。")
+
+
+def show_relevant_fonts(fam: dict[str, set[str]], sources: list[str]) -> None:
+    print("\n=== 本机相关字体族与真实字重（来源：" + " + ".join(sources) + "）===")
     groups = {
         "思源/Source Han": lambda n: "source han" in n.lower() or "思源" in n,
         "魏碑/楷/隶书类": lambda n: any(k in n.lower() for k in
@@ -151,11 +211,12 @@ def main() -> int:
     else:
         print("   未找到 typst / tinymist 编译器；只能用 typst_lint.py 做静态检查。")
 
-    fam, _ = load_fonts()
-    if fam is None:
-        print("\n提示：未安装 Python 包 typst，跳过字体查询与模板族名检查（pip install typst）。")
+    fam, sources = load_fonts()
+    if not fam:
+        print("\n提示：未检测到字体（未装 Python typst 包且无 TYPST_FONT_PATHS），跳过字体查询。")
         return 0
-    show_relevant_fonts(fam)
+    show_relevant_fonts(fam, sources)
+    check_serif_weights(fam)
 
     if not args.no_templates:
         paths = args.templates

@@ -160,7 +160,7 @@ typst-writing/
 
 - **Typst**：0.13–0.15，示例按 0.15.2 验证。安装 `typst` CLI，或用 `pip install typst` 走 Python 回退。
 - **Python 3.9+**：仅运行 `scripts/` 下的两个脚本时需要。
-- **字体**：模板双版本并存——顶层 `assets/templates/` 是思源字族版（思源宋体/黑体，SIL OFL 1.1 可商用；可能商用或无法询问时默认用它），`assets/templates/classic/` 是同名的原方正字族版（仅个人自用，商用需另行授权；不得删除或覆盖）。思源缺失时安装：思源黑体 https://github.com/adobe-fonts/source-han-sans 、思源宋体 https://github.com/adobe-fonts/source-han-serif ；Noto Sans SC / Noto Serif SC 族名不同、不能顶替思源。详见各模板头部注释与 [03-中文排版](references/03-中文排版.md) §2.1。
+- **字体**：模板双版本并存——顶层 `assets/templates/` 是思源字族版（思源宋体/黑体，SIL OFL 1.1 可商用；可能商用或无法询问时默认用它），`assets/templates/classic/` 是同名的原方正字族版（仅个人自用，商用需另行授权；不得删除或覆盖）。思源缺失时安装：思源黑体 https://github.com/adobe-fonts/source-han-sans 、思源宋体 https://github.com/adobe-fonts/source-han-serif ；Noto Sans SC / Noto Serif SC 族名不同、不能顶替思源。**建议安装完整思源宋体字重（Regular/Medium/Bold）：系统常只带 Heavy(900)，会使正文整篇发黑并回退文楷；可解压 [09_SourceHanSerifSC.zip](https://github.com/adobe-fonts/source-han-serif/releases) 后设 `TYPST_FONT_PATHS=<字体目录>` 再编译，用 `python scripts/typst_doctor.py` 自检字重。**详见各模板头部注释与 [03-中文排版](references/03-中文排版.md) §2.1。
 - **网络**：首次编译使用 `@preview` 包（如标准文书模板的 `pointless-size:0.1.2`）需要联网拉取，之后走本地缓存。
 
 ## 反馈与贡献
