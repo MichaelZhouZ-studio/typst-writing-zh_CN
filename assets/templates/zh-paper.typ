@@ -1,7 +1,25 @@
 // ============================================================
+// 思源版（默认/商用）：本目录为顶层默认模板，与 classic/ 自用版并存，勿互相覆盖。
+// 字体策略：只用 Source Han Serif SC / Source Han Sans SC（候选列表含无后缀 / CN 写法）。
+// 字族降级：原 FZ 书宋/仿宋/小标宋/楷体 → Source Han Serif SC Regular；
+//   原 FZ 黑体/兰亭黑 EL/R/M/DB → Source Han Sans SC（Light/Regular/Medium/Bold）。
+//   思源无楷体/仿宋/小标宋/兰亭黑字族，统一用宋体常规或黑体字重替代，
+//   绝不伪造思源楷体/仿宋族名，也不混入 SimSun / SimHei 等系统字体。
+// 字号：@preview/pointless-size:0.1.2 的 zh(n)，版本不变。
+// assets/templates/classic/ 是个人自用版（本地字族，可能不适用于商用）；本目录为默认可商用版。
+// ============================================================
 // 中文学术论文模板 · Typst 0.15
 // 编译：typst compile zh-paper.typ
 // ============================================================
+
+// 学术论文属黑宋混排场景：正文宋体位、标题与强调黑体位。
+// 缺字体时先安装再编译，或改回 source，不要静默替换成别的字体）。
+#let FONTSET = "source" // 思源版标记：供 typst_lint.py 按 source 分支校验
+#let S-SERIF = ("Source Han Serif", "Source Han Serif SC", "Source Han Serif CN")
+#let S-SANS = ("Source Han Sans", "Source Han Sans SC", "Source Han Sans CN")
+#let F-BODY = ((name: "Times New Roman", covers: "latin-in-cjk"), ..S-SERIF)
+#let F-HEI = S-SANS
+#show raw: set text(font: ("DejaVu Sans Mono", "Consolas", "Source Han Sans SC")) // 代码/raw 等宽候选
 
 #let paper(
   title: "论文题目",
@@ -21,11 +39,7 @@
   set text(
     lang: "zh",
     region: "CN",
-    font: (
-      (name: "Times New Roman", covers: "latin-in-cjk"),
-      "SimSun",
-      "Source Han Serif SC",
-    ),
+    font: F-BODY,
     size: 10.5pt,
   )
   set par(
@@ -37,17 +51,13 @@
 
   set heading(numbering: "1.1")
   set math.equation(numbering: "(1)")
-  show heading: set text(font: ("SimHei", "Source Han Sans"), weight: "bold")
+  show heading: set text(font: F-HEI, weight: "medium")
   show heading: set text(cjk-latin-spacing: none)
   show heading.where(level: 1): set text(size: 13pt)
   show heading.where(level: 2): set text(size: 11.5pt)
   show heading.where(level: 3): set text(size: 10.5pt)
 
-  show strong: set text(font: (
-    (name: "Times New Roman", covers: "latin-in-cjk"),
-    "SimHei",
-    "Source Han Sans",
-  ))
+  show strong: set text(font: F-HEI)
 
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.caption: set text(size: 9pt)
@@ -57,7 +67,7 @@
 
   // ---------- 标题区 ----------
   align(center)[
-    #text(size: 18pt, weight: "bold")[#title]
+    #text(size: 18pt, weight: "medium")[#title]
   ]
   v(0.8em)
   align(center)[
@@ -98,7 +108,7 @@
 )[
   #thm-counter.step()
   #set par(first-line-indent: 0em)
-  #text(weight: "bold")[定理 #context thm-counter.display()：] #body
+  #text(weight: "medium")[定理 #context thm-counter.display()：] #body
 ]
 
 #let proof(body) = block(

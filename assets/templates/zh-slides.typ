@@ -1,7 +1,24 @@
 // ============================================================
+// 思源版（默认/商用）：本目录为顶层默认模板，与 classic/ 自用版并存，勿互相覆盖。
+// 字体策略：只用 Source Han Serif SC / Source Han Sans SC（候选列表含无后缀 / CN 写法）。
+// 字族降级：原 FZ 书宋/仿宋/小标宋/楷体 → Source Han Serif SC Regular；
+//   原 FZ 黑体/兰亭黑 EL/R/M/DB → Source Han Sans SC（Light/Regular/Medium/Bold）。
+//   思源无楷体/仿宋/小标宋/兰亭黑字族，统一用宋体常规或黑体字重替代，
+//   绝不伪造思源楷体/仿宋族名，也不混入 SimSun / SimHei 等系统字体。
+// 字号：@preview/pointless-size:0.1.2 的 zh(n)，版本不变。
+// assets/templates/classic/ 是个人自用版（本地字族，可能不适用于商用）；本目录为默认可商用版。
+// ============================================================
 // 中文幻灯片模板 · Typst 0.15（不依赖第三方包）
 // 编译：typst compile zh-slides.typ
 // ============================================================
+
+// 幻灯片属现代风：思源版只用思源黑体；拉丁字母由 Arial 接管，不挂 SimHei 等系统字体。
+#let FONTSET = "source" // 思源版标记：供 typst_lint.py 按 source 分支校验
+#let S-SANS = ("Source Han Sans SC", "Source Han Sans", "Source Han Sans CN")
+#let F-BODY = ((name: "Arial", covers: "latin-in-cjk"), ..S-SANS)
+#let F-HEAD = F-BODY
+#let F-RAW = ("DejaVu Sans Mono", "Consolas", "Source Han Sans SC") // 代码/raw 统一等宽候选
+
 
 #set page(
   paper: "presentation-16-9",
@@ -15,14 +32,16 @@
 #set text(
   lang: "zh",
   region: "CN",
-  font: ((name: "Arial", covers: "latin-in-cjk"), "SimHei", "Source Han Sans"),
+  font: F-BODY,
   size: 20pt,
   fill: rgb("#1f2937"),
 )
 #set par(leading: 0.9em, spacing: 0.8em, first-line-indent: 0em)
+#show raw: set text(font: F-RAW) // 行内 raw 与代码块不混进楷/仿宋/粗黑
 #set heading(numbering: none)
+#show heading: set text(font: F-HEAD)
 #show heading: it => block(above: 0em, below: 0.9em)[
-  #text(size: 30pt, weight: "bold", fill: rgb("#0f4c81"))[#it.body]
+  #text(size: 30pt, weight: "medium", fill: rgb("#0f4c81"))[#it.body]
   #v(0.35em)
   #line(length: 100%, stroke: 2pt + rgb("#0f4c81"))
 ]
@@ -45,7 +64,7 @@
 // ============================================================
 #page(margin: (x: 2.4cm, y: 2cm), footer: none)[
   #v(2.2cm)
-  #text(size: 42pt, weight: "bold", fill: accent)[中文幻灯片模板]
+  #text(size: 42pt, weight: "medium", fill: accent)[中文幻灯片模板]
   #v(0.4em)
   #text(size: 22pt, fill: luma(90))[Typst 0.15 排版示例]
   #v(0.8em)
@@ -190,5 +209,5 @@
   - 交付时锁定包版本与字体
 
   #v(1.2em)
-  #text(size: 26pt, weight: "bold", fill: accent)[谢谢！]
+  #text(size: 26pt, weight: "medium", fill: accent)[谢谢！]
 ]

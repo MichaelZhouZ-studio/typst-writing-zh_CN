@@ -9,7 +9,8 @@
 
 检查项:
     - 中文字体是否真实安装（需要 Python 包 typst；
-      含 FONTSET 双字族分支的模板只校验所选 source / founder 字族）
+      顶层思源模板带 FONTSET="source" 只校验思源族名，classic/ 自用模板带
+      FONTSET="founder" 只校验方正族名；无标记的旧文件按原逻辑校验）
     - 中文文档是否设置 lang/region
     - 反斜杠路径（Typst 0.15 起禁止）
     - @preview 包是否漏写版本
@@ -249,8 +250,8 @@ def lint_text(path: Path, text: str, fonts: set[str] | None) -> Report:
 
     fontset = FONTSET_DECL.search(text)
     if fonts is not None:
-        # 双版本并存：顶层 founder 模板无 FONTSET 声明，source/ 下模板带 "source" 标记。
-        # 有标记时只校验该字族；无标记时同时校验顶层可能出现的 FZ 与 Source Han 族名。
+        # 双版本并存：顶层思源模板带 FONTSET="source"，classic/ 自用模板带 "founder"。
+        # 有标记时只校验该字族；无标记的旧文件同时校验 FZ 与 Source Han 族名。
         # 系统字体与 Noto 不参与判定；若没识别到任何字族名，退回原 font: 块检查。
         selected = fontset.group(1) if fontset else "founder"
         installed_bases = {_source_base(f) for f in fonts}

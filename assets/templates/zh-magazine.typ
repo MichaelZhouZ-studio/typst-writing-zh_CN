@@ -1,34 +1,59 @@
 // ============================================================
+// 思源版（默认/商用）：本目录为顶层默认模板，与 classic/ 自用版并存，勿互相覆盖。
+// 字体策略：只用 Source Han Serif SC / Source Han Sans SC（候选列表含无后缀 / CN 写法）。
+// 字族降级：原 FZ 书宋/仿宋/小标宋/楷体 → Source Han Serif SC Regular；
+//   原 FZ 黑体/兰亭黑 EL/R/M/DB → Source Han Sans SC（Light/Regular/Medium/Bold）。
+//   思源无楷体/仿宋/小标宋/兰亭黑字族，统一用宋体常规或黑体字重替代，
+//   绝不伪造思源楷体/仿宋族名，也不混入 SimSun / SimHei 等系统字体。
+// 字号：@preview/pointless-size:0.1.2 的 zh(n)，版本不变。
+// assets/templates/classic/ 是个人自用版（本地字族，可能不适用于商用）；本目录为默认可商用版。
+// ============================================================
 // 中文电子杂志风长文模板（A4 竖版）· Typst 0.15
 // 风格来源：guizang-ppt-skill 风格 A「电子杂志 × 电子墨水」
 //   + huashu-design 排印推理（字号音阶 / 行长 / 8pt 间距 / 打磨环）
 //
-// 字体硬规则（本模板全程遵守）：
-//   · 中文、英文、数字全部使用方正字族，无 SimSun / SimHei / Arial；
-//   · 封面大字 方正大标宋_GBK｜文章标题 方正小标宋_GBK｜正文 方正书宋_GBK
-//   · 导语 / 引文 方正楷体_GBK｜强调 方正黑体_GBK
-//   · 栏目标签 / 元数据 方正兰亭中黑简体
-//   · 辅助说明 方正兰亭准黑简体 / 兰亭黑简体｜巨型数字 方正兰亭纤黑简体
+// 思源版：本目录模板只用思源字族，classic/ 同名模板为自用本地字族版。
+//   "source"  思源字族（SIL OFL 1.1 开源可商用）——默认，非交互或未指定时用它；
+//   杂志风固定以宋体位承担正文与标题（衬线叙事气质），黑体位只承担标签 / 元数据 / 强调，
+//   字位分工（方正 → 思源映射）：封面大字 大标宋→思源宋体 Medium｜文章标题 小标宋→思源宋体 Medium｜
+//   正文 书宋→思源宋体 Regular｜导语 / 引文 楷体→思源宋体 Regular（无楷体字族）｜强调 黑体→思源黑体 Medium｜
+//   栏目标签 / 元数据 兰亭中黑→思源黑体 Medium｜辅助说明 兰亭准黑 / 兰亭黑→思源黑体 Regular｜
+//   巨型数字 兰亭纤黑→思源黑体 Light（越大越细）。
 //
 // 主题 token：MAG-THEMES 内置 5 套杂志色板，改 THEME 一处即可换肤。
 //   一份文档只用一个主题，不中途换色；版面内只引用 T.paper / T.ink /
 //   T.accent / T.accent-ink / T.panel / T.muted / T.line 等语义色。
 //
 // 编译：typst compile zh-magazine.typ
-// 本机需安装：FZDaBiaoSong-B06 / FZXiaoBiaoSong-B05 / FZShuSong-Z01 /
-//   FZKai-Z03 / FZHei-B01 / FZLanTingHeiS-EL-GB / -R-GB / -M-GB / -DB-GB
+// source 分支需思源宋体 / 思源黑体（下载：https://github.com/adobe-fonts/source-han-serif
+//   （思源版不再列方正族名；字族降级见文件头说明。）
 // ============================================================
 
-// ---------- 方正字族（Typst 只认字体内部族名） ----------
-#let FZ-DBS   = "FZDaBiaoSong-B06"      // 方正大标宋_GBK
-#let FZ-XBS   = "FZXiaoBiaoSong-B05"    // 方正小标宋_GBK
-#let FZ-SONG  = "FZShuSong-Z01"         // 方正书宋_GBK
-#let FZ-HEI   = "FZHei-B01"             // 方正黑体_GBK
-#let FZ-KAI   = "FZKai-Z03"             // 方正楷体_GBK
-#let FZ-LT-EL = "FZLanTingHeiS-EL-GB"   // 方正兰亭纤黑简体（巨型数字）
-#let FZ-LT-R  = "FZLanTingHeiS-R-GB"    // 方正兰亭黑简体（图注 / 说明）
-#let FZ-LT-M  = "FZLanTingHeiS-M-GB"    // 方正兰亭准黑简体（页脚 / 辅助）
-#let FZ-LT-DB = "FZLanTingHeiS-DB-GB"   // 方正兰亭中黑简体（标签 / 元数据）
+#let FONTSET = "source" // 思源版标记：供 typst_lint.py 按 source 分支校验
+
+// 思源族名候选列表（区域子集族名带 SC / CN 后缀，合装版不带）；
+// Noto Sans SC / Noto Serif SC 与思源同源但族名不同，不写进列表、不会被当作思源使用。
+#let S-SERIF = ("Source Han Serif", "Source Han Serif SC", "Source Han Serif CN")
+#let S-SANS  = ("Source Han Sans", "Source Han Sans SC", "Source Han Sans CN")
+
+#let SRC-DBS   =  S-SERIF    // 方正大标宋_GBK
+#let SRC-XBS   =  S-SERIF  // 方正小标宋_GBK
+#let SRC-SONG  =  S-SERIF       // 方正书宋_GBK
+#let SRC-KAI   =  S-SERIF           // 方正楷体_GBK
+// 黑体位（标签 / 元数据 / 强调 / 巨型数字）；思源分支统一思源黑体、靠字重分层
+#let SRC-HEI   =  S-SANS            // 方正黑体_GBK
+#let SRC-LT-EL =  S-SANS  // 方正兰亭纤黑简体（巨型数字）
+#let SRC-LT-R  =  S-SANS   // 方正兰亭黑简体（图注 / 说明）
+#let SRC-LT-M  =  S-SANS   // 方正兰亭准黑简体（页脚 / 辅助）
+#let SRC-LT-DB =  S-SANS  // 方正兰亭中黑简体（标签 / 元数据）
+
+// 字重：方正各体只有 400 一档（靠换族分层）；思源分支用真实字重分层
+#let W-DISPLAY =  "medium"  // 大标宋 / 小标宋标题位：思源宋体 Medium
+#let W-GIANT   =  "light"   // 兰亭纤黑巨型数字位（越大越细）
+#let W-STRONG  =  "medium"  // 黑体强调位：思源黑体 Medium
+#let W-KAI     =  "regular" // 楷体/仿宋位降级：思源宋体 Regular（无楷体字族）
+#let F-RAW = ("DejaVu Sans Mono", "Consolas", "Source Han Sans SC") // 代码/raw 候选
+#show raw: set text(font: F-RAW) // 代码/raw 统一等宽候选（须在 F-RAW 定义之后）
 
 // ---------- 杂志主题色板（5 套预设，语义 token） ----------
 #let MAG-THEMES = (
@@ -72,21 +97,20 @@
 
 // ---------- 全局排版：中文长文默认值 ----------
 #set document(title: mag-title + " · " + mag-sub, author: "编辑部")
-#set text(lang: "zh", region: "CN", font: FZ-SONG, size: 10.5pt, fill: T.ink)
+#set text(lang: "zh", region: "CN", font: SRC-SONG, size: 10.5pt, fill: T.ink)
 #set par(
   justify: true,
   leading: 0.82em,
   spacing: 0.5em,
   first-line-indent: (amount: 2em, all: true),
 )
-// 方正字族无真实粗体 / 斜体：加粗换黑体，强调换楷体（不做机械倾斜）
-#show strong: set text(font: FZ-HEI)
-#show emph: set text(font: FZ-KAI)
-#show footnote.entry: set text(size: 7.5pt, font: FZ-LT-R)
+#show strong: set text(font: SRC-HEI, weight: W-STRONG)
+#show emph: set text(font: SRC-KAI, weight: W-KAI)
+#show footnote.entry: set text(size: 7.5pt, font: SRC-LT-R)
 
 // ---------- 语义化小组件 ----------
-#let kicker(it) = text(font: FZ-LT-DB, size: 7.5pt, fill: T.accent-ink, tracking: 0.14em, [#it])
-#let meta(it) = text(font: FZ-LT-M, size: 7.8pt, fill: T.muted, tracking: 0.04em, [#it])
+#let kicker(it) = text(font: SRC-LT-DB, size: 7.5pt, fill: T.accent-ink, tracking: 0.14em, [#it])
+#let meta(it) = text(font: SRC-LT-M, size: 7.8pt, fill: T.muted, tracking: 0.04em, [#it])
 #let hair(color: T.line, thickness: 0.5pt) = line(length: 100%, stroke: thickness + color)
 
 // 正文段落：首行缩进 2 字、两端对齐、行距约 1.82 倍
@@ -102,7 +126,7 @@
 #let section-head(k, title) = block(below: 10pt)[
   #kicker(k)
   #v(5pt)
-  #text(font: FZ-XBS, size: 28pt, fill: T.ink)[#title]
+  #text(font: SRC-XBS, weight: W-DISPLAY, size: 28pt, fill: T.ink)[#title]
 ]
 
 // 数据大字报：细强调线 + 巨型数字 + 标签 + 一句注
@@ -111,9 +135,9 @@
   #v(9pt)
   #kicker(label)
   #v(5pt)
-  #text(font: FZ-LT-EL, size: 40pt, fill: T.accent)[#number#text(size: 14pt, font: FZ-LT-M)[#unit]]
+  #text(font: SRC-LT-EL, weight: W-GIANT, size: 40pt, fill: T.accent)[#number#text(size: 14pt, font: SRC-LT-M)[#unit]]
   #v(3pt)
-  #text(font: FZ-LT-R, size: 8.2pt, fill: T.muted)[#note]
+  #text(font: SRC-LT-R, size: 8.2pt, fill: T.muted)[#note]
 ]
 
 // 大引用：左强调竖线 + 小标宋引文 + 楷体出处
@@ -122,10 +146,10 @@
   inset: (left: 14pt, y: 2pt),
   stroke: (left: 1.8pt + T.accent),
 )[
-  #text(font: FZ-XBS, size: 18pt, fill: T.ink, q)
+  #text(font: SRC-XBS, weight: W-DISPLAY, size: 18pt, fill: T.ink, q)
   #if source != none [
     #v(6pt)
-    #text(font: FZ-KAI, size: 9pt, fill: T.muted)[—— #source]
+    #text(font: SRC-KAI, size: 9pt, fill: T.muted)[—— #source]
   ]
 ]
 
@@ -133,16 +157,16 @@
 #let figure-box(height: 104pt, tag: "GRID 12", cap: "") = block(width: 100%, breakable: false)[
   #rect(width: 100%, height: height, fill: T.panel, stroke: none)[
     #align(center + horizon)[
-      #text(font: FZ-LT-EL, size: 34pt, fill: T.accent, tracking: 0.06em)[#tag]
+      #text(font: SRC-LT-EL, weight: W-GIANT, size: 34pt, fill: T.accent, tracking: 0.06em)[#tag]
     ]
   ]
   #v(5pt)
-  #text(font: FZ-LT-R, size: 8pt, fill: T.muted)[#cap]
+  #text(font: SRC-LT-R, size: 8pt, fill: T.muted)[#cap]
 ]
 
 // 页脚 chrome：一根发丝线 + 左刊名 / 中栏目 / 右页码
 #let footer() = context {
-  set text(font: FZ-LT-M, size: 7.2pt, fill: T.muted)
+  set text(font: SRC-LT-M, size: 7.2pt, fill: T.muted)
   set par(first-line-indent: 0em)
   let cur = counter(page).get().first()
   let total = counter(page).final().first()
@@ -180,13 +204,13 @@
     align(left + horizon)[
       #kicker[本期专题 · #mag-sub]
       #v(14pt)
-      #block[#set par(leading: 0.3em); #text(font: FZ-DBS, size: 62pt, fill: T.ink, tracking: 0.01em)[慢下来的#linebreak()#text(fill: T.accent)[版面]]]
+      #block[#set par(leading: 0.3em); #text(font: SRC-DBS, weight: W-DISPLAY, size: 62pt, fill: T.ink, tracking: 0.01em)[慢下来的#linebreak()#text(fill: T.accent)[版面]]]
       #v(20pt)
       #grid(
         columns: (1.1fr, 1fr),
         column-gutter: 28pt,
-        block[#set par(leading: 0.62em); #text(font: FZ-KAI, size: 13pt, fill: T.ink)[版面的克制，不是留白很多，而是每一条线、每一个字号都有理由。]],
-        block[#set par(leading: 0.82em); #text(font: FZ-LT-M, size: 8.6pt, fill: T.muted, tracking: 0.03em)[从栅格、音阶到呼吸感，本期用一份可执行的设计规则，讨论中文长文怎样排得安静、准确、有节奏。]],
+        block[#set par(leading: 0.62em); #text(font: SRC-KAI, size: 13pt, fill: T.ink)[版面的克制，不是留白很多，而是每一条线、每一个字号都有理由。]],
+        block[#set par(leading: 0.82em); #text(font: SRC-LT-M, size: 8.6pt, fill: T.muted, tracking: 0.03em)[从栅格、音阶到呼吸感，本期用一份可执行的设计规则，讨论中文长文怎样排得安静、准确、有节奏。]],
       )
     ],
     align(bottom)[
@@ -206,7 +230,7 @@
             [  #kicker[日期] #v(2pt) #meta[2026.12]  ],
           )
         ],
-        text(font: FZ-LT-EL, size: 56pt, fill: T.accent, tracking: -0.02em)[#issue],
+        text(font: SRC-LT-EL, weight: W-GIANT, size: 56pt, fill: T.accent, tracking: -0.02em)[#issue],
       )
     ],
   )
@@ -224,7 +248,7 @@
     [
       #kicker[EDITOR'S NOTE · 卷首语]
       #v(6pt)
-      #text(font: FZ-XBS, size: 28pt, fill: T.ink)[先让内容，#linebreak()找到它的形状]
+      #text(font: SRC-XBS, weight: W-DISPLAY, size: 28pt, fill: T.ink)[先让内容，#linebreak()找到它的形状]
       #v(14pt)
       #p[打开一份文档，读者最先感到的往往不是文采，而是呼吸：行与行之间有没有余地，标题落下时有没有分量，翻到新的一页时视线能不能立刻找到入口。这些感受背后并不神秘，它们由几个可以写下来的数决定——正文字号、行距、行长，以及所有间距共享的那条网格。]
       #p[杂志感的反面不是朴素，而是没有理由的装饰。把标题换成手写体、给每个段落加一条色带、在空白处补一枚图标，看起来热闹，却让内容失去了秩序。真正耐看的版面，通常只在两三个地方用力：一个足够大的字号反差，一条始终对齐的轴线，一种克制的强调色。]
@@ -239,9 +263,9 @@
         #grid(
           columns: (auto, 1fr),
           column-gutter: 7pt,
-          text(font: FZ-LT-EL, size: 15pt, fill: T.accent)[#no],
+          text(font: SRC-LT-EL, weight: W-GIANT, size: 15pt, fill: T.accent)[#no],
           [
-            #text(font: FZ-XBS, size: 10.5pt, fill: T.ink)[#title]
+            #text(font: SRC-XBS, weight: W-DISPLAY, size: 10.5pt, fill: T.ink)[#title]
             #v(2pt)
             #meta[#note]
           ],
@@ -270,7 +294,7 @@
   #v(2pt)
   #block(width: 86%)[
     #set par(leading: 0.88em)
-    #text(font: FZ-KAI, size: 13pt, fill: T.ink)[如果一行字太长，眼睛回行时会迷路；如果行距太紧，汉字会糊成一片。排印不是审美玄学，而是一组可以推导、可以复核的比例。]
+    #text(font: SRC-KAI, size: 13pt, fill: T.ink)[如果一行字太长，眼睛回行时会迷路；如果行距太紧，汉字会糊成一片。排印不是审美玄学，而是一组可以推导、可以复核的比例。]
   ]
   #v(12pt)
   #grid(
@@ -297,15 +321,15 @@
     block(width: 100%, fill: T.panel, inset: 14pt)[
       #kicker[MARGINALIA · 旁注]
       #v(8pt)
-      #text(font: FZ-XBS, size: 11.5pt, fill: T.ink)[三个可执行的比例]
+      #text(font: SRC-XBS, weight: W-DISPLAY, size: 11.5pt, fill: T.ink)[三个可执行的比例]
       #v(9pt)
       #let stat(n, unit, label, note) = block(below: 7pt)[
         #set par(leading: 0.55em)
-        #text(font: FZ-LT-EL, size: 23pt, fill: T.accent)[#n#unit]
+        #text(font: SRC-LT-EL, weight: W-GIANT, size: 23pt, fill: T.accent)[#n#unit]
         #v(3pt)
-        #text(font: FZ-LT-DB, size: 8.4pt, fill: T.ink)[#label]
+        #text(font: SRC-LT-DB, size: 8.4pt, fill: T.ink)[#label]
         #v(2pt)
-        #text(font: FZ-LT-R, size: 7.8pt, fill: T.muted)[#note]
+        #text(font: SRC-LT-R, size: 7.8pt, fill: T.muted)[#note]
       ]
       #stat("1.82", "×", "行高 / 字号", "字号加 0.82 em 行距，中文长文的起点。")
       #hair()
@@ -315,7 +339,7 @@
       #v(6pt)
       #stat("8", "pt", "间距基准", "段间、栏间、图注的间距都取 8 的倍数。")
       #v(4pt)
-      #text(font: FZ-LT-R, size: 7.8pt, fill: T.muted)[图注也是正文：用已校验的浅色，而不是随意调低透明度。]
+      #text(font: SRC-LT-R, size: 7.8pt, fill: T.muted)[图注也是正文：用已校验的浅色，而不是随意调低透明度。]
     ],
   )
 ]
@@ -357,11 +381,11 @@
         #grid(
           columns: (auto, 1fr),
           column-gutter: 9pt,
-          text(font: FZ-LT-EL, size: 16pt, fill: T.accent)[#no],
+          text(font: SRC-LT-EL, weight: W-GIANT, size: 16pt, fill: T.accent)[#no],
           [
-            #text(font: FZ-XBS, size: 11pt, fill: T.ink)[#title]
+            #text(font: SRC-XBS, weight: W-DISPLAY, size: 11pt, fill: T.ink)[#title]
             #v(2pt)
-            #text(font: FZ-LT-R, size: 8pt, fill: T.muted)[#note]
+            #text(font: SRC-LT-R, size: 8pt, fill: T.muted)[#note]
           ],
         )
       ]
@@ -383,15 +407,15 @@
   #let tone(no, name, en, body, fit, hot: false) = block(width: 100%, breakable: false)[
     #line(length: 100%, stroke: (if hot { 1.6pt } else { 0.5pt }) + (if hot { T.accent } else { T.line }))
     #v(8pt)
-    #text(font: FZ-LT-EL, size: 21pt, fill: (if hot { T.accent } else { T.muted }))[#no]
+    #text(font: SRC-LT-EL, weight: W-GIANT, size: 21pt, fill: (if hot { T.accent } else { T.muted }))[#no]
     #v(2pt)
-    #text(font: FZ-XBS, size: 15pt, fill: T.ink)[#name]
+    #text(font: SRC-XBS, weight: W-DISPLAY, size: 15pt, fill: T.ink)[#name]
     #v(2pt)
     #kicker(en)
     #v(9pt)
     #body
     #v(8pt)
-    #text(font: FZ-LT-R, size: 8.2pt, fill: T.muted)[#fit]
+    #text(font: SRC-LT-R, size: 8.2pt, fill: T.muted)[#fit]
   ]
   #grid(
     columns: (1fr, 1fr, 1fr),
@@ -417,7 +441,7 @@
     columns: (1fr, 1fr, 1fr),
     column-gutter: 14pt,
     [#kicker[制作] #v(2pt) #meta[typst-writing · 版面设计专题]],
-    [#kicker[字体] #v(2pt) #meta[全书方正字族 · 无系统默认字体]],
+    [#kicker[字体] #v(2pt) #meta[全书思源字族 · 无系统默认字体]],
     [#kicker[主题] #v(2pt) #meta[#T.name · 单一主题不混搭]],
   )
 ]

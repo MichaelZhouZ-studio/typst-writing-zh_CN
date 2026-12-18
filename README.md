@@ -108,13 +108,13 @@ python scripts/typst_lint.py 文档.typ --no-fonts       # 跳过字体安装检
 
 | 模板 | 类型 | 用法 | 说明与依赖 |
 |---|---|---|---|
-| `zh-report.typ` | 技术报告 | 顶层 `assets/templates/zh-report.typ`（FZ）／思源 `assets/templates/source/zh-report.typ` | 封面、摘要、目录（罗马页码）、页眉、GB/T 7714 文献；双版本：顶层方正原版（SimSun/思源宋体回退 + Times）/ source/ 思源版；依赖同目录 `refs.bib` |
-| `zh-standard.typ` | 标准文书 | 顶层 `assets/templates/zh-standard.typ`（FZ）／思源 `assets/templates/source/zh-standard.typ` | 参照国标规范版式（红色页首标识与红线、四边 24mm 版心）；一至四级标题编号自动生成，不要手打；`footer-style: "file"`（文档标题 + 第 x 页 共 x 页）或 `"gb"`（四号宋体 — x —）；双版本：顶层方正原版（自用）/ source/ 思源版（默认可商用）；依赖 `@preview/pointless-size:0.1.2`（字号 `zh(n)` 映射见 [03-中文排版](references/03-中文排版.md) §2.7） |
-| `zh-paper.typ` | 学术论文 | 顶层 `assets/templates/zh-paper.typ`（FZ）／思源 `assets/templates/source/zh-paper.typ` | 题目、作者与单位、摘要、关键词、定理与证明环境、GB/T 7714 文献；双版本：顶层方正原版（SimSun/思源宋体回退 + Times）/ source/ 思源版；依赖同目录 `refs.bib` |
-| `zh-thesis.typ` | 学位论文 | 顶层 `assets/templates/zh-thesis.typ`（FZ）／思源 `assets/templates/source/zh-thesis.typ` | 封面、版权声明、中英文摘要、目录、正文、致谢、参考文献；双版本：顶层方正原版 / source/ 思源版（黑宋混排；拉丁字母由 Times New Roman 接管）；依赖同目录 `refs.bib` |
-| `zh-magazine.typ` | 电子杂志风长文 | 顶层 `assets/templates/zh-magazine.typ`（FZ）／思源 `assets/templates/source/zh-magazine.typ` | A4 竖版五页；内置 5 套主题色板，改 `THEME` 一处即可换肤；双版本：顶层方正原版 / source/ 思源版；设计规则见 [12-版式设计](references/12-版式设计.md) |
-| `zh-swiss-slides.typ` | 瑞士风幻灯片（16:9） | 顶层 `assets/templates/zh-swiss-slides.typ`（FZ）／思源 `assets/templates/source/zh-swiss-slides.typ` | 960×540pt 八页；4 套单锚点色（`ikb` / `lemon` / `lemon-green` / `safety-orange`）；黑体单族双版本：顶层兰亭黑原版 / source/ 思源黑体版、直角纯色、16 列栅格；设计规则与 S01–S21 骨架见 [12-版式设计](references/12-版式设计.md) |
-| `zh-slides.typ` | 幻灯片（16:9） | 顶层 `assets/templates/zh-slides.typ`（FZ）／思源 `assets/templates/source/zh-slides.typ` | 不依赖第三方包；双版本：顶层方正兰亭黑原版 / source/ 思源黑体版（+ Arial） |
+| `zh-report.typ` | 技术报告 | 思源（默认）`assets/templates/zh-report.typ`／自用 `assets/templates/classic/zh-report.typ` | 封面、摘要、目录（罗马页码）、页眉、GB/T 7714 文献；双版本：顶层思源版（默认）/ classic/ 自用版（原方正/本地字族回退 + Times）；依赖同目录 `refs.bib` |
+| `zh-standard.typ` | 标准文书 | 思源（默认）`assets/templates/zh-standard.typ`／自用 `assets/templates/classic/zh-standard.typ` | 参照国标规范版式（红色页首标识与红线、四边 24mm 版心）；一至四级标题编号自动生成，不要手打；`footer-style: "file"`（文档标题 + 第 x 页 共 x 页）或 `"gb"`（四号宋体 — x —）；双版本：顶层思源版（默认可商用）/ classic/ 自用版；依赖 `@preview/pointless-size:0.1.2`（字号 `zh(n)` 映射见 [03-中文排版](references/03-中文排版.md) §2.7） |
+| `zh-paper.typ` | 学术论文 | 思源（默认）`assets/templates/zh-paper.typ`／自用 `assets/templates/classic/zh-paper.typ` | 题目、作者与单位、摘要、关键词、定理与证明环境、GB/T 7714 文献；双版本：顶层思源版（默认）/ classic/ 自用版（原方正/本地字族回退 + Times）；依赖同目录 `refs.bib` |
+| `zh-thesis.typ` | 学位论文 | 思源（默认）`assets/templates/zh-thesis.typ`／自用 `assets/templates/classic/zh-thesis.typ` | 封面、版权声明、中英文摘要、目录、正文、致谢、参考文献；双版本：顶层思源版（默认）/ classic/ 自用版（黑宋混排；拉丁字母由 Times New Roman 接管）；依赖同目录 `refs.bib` |
+| `zh-magazine.typ` | 电子杂志风长文 | 思源（默认）`assets/templates/zh-magazine.typ`／自用 `assets/templates/classic/zh-magazine.typ` | A4 竖版五页；内置 5 套主题色板，改 `THEME` 一处即可换肤；双版本：顶层思源版（默认）/ classic/ 自用版；设计规则见 [12-版式设计](references/12-版式设计.md) |
+| `zh-swiss-slides.typ` | 瑞士风幻灯片（16:9） | 思源（默认）`assets/templates/zh-swiss-slides.typ`／自用 `assets/templates/classic/zh-swiss-slides.typ` | 960×540pt 八页；4 套单锚点色（`ikb` / `lemon` / `lemon-green` / `safety-orange`）；黑体单族双版本：顶层思源黑体版（默认）/ classic/ 兰亭黑自用版、直角纯色、16 列栅格；设计规则与 S01–S21 骨架见 [12-版式设计](references/12-版式设计.md) |
+| `zh-slides.typ` | 幻灯片（16:9） | 思源（默认）`assets/templates/zh-slides.typ`／自用 `assets/templates/classic/zh-slides.typ` | 不依赖第三方包；双版本：顶层思源黑体版（默认）/ classic/ 方正兰亭黑自用版（+ Arial） |
 | `refs.bib` | 示例文献库 | — | 中文期刊、英文会议、专著、学位论文各一条，可直接替换 |
 
 每个模板头部注释都写了调用参数与所需字体；字段说明与拆解见 [`references/10-范例库.md`](references/10-范例库.md)，版式设计方法与反模式见 [`references/12-版式设计.md`](references/12-版式设计.md)。
@@ -134,7 +134,7 @@ python scripts/typst_lint.py 文档.typ --no-fonts       # 跳过字体安装检
 | [`09-编译与排错.md`](references/09-编译与排错.md) | CLI、错误分类、调试技巧、布局收敛、HTML 导出 |
 | [`10-范例库.md`](references/10-范例库.md) | 可直接编译的完整范例与拆解 |
 | [`11-写作规范.md`](references/11-写作规范.md) | 结构、标题、图表、数字、单位、标点、文献、AI 写作注意 |
-| [`12-版式设计.md`](references/12-版式设计.md) | 设计五步、杂志/瑞士主题 token、双版本并存（顶层 FZ / source/ 思源）与字族映射、字号音阶、行长行高、8pt 网格、版式骨架库、反模式、打磨评审与 Typst 版式坑 |
+| [`12-版式设计.md`](references/12-版式设计.md) | 设计五步、杂志/瑞士主题 token、双版本并存（顶层思源默认 / classic/ 自用）与字族映射、字号音阶、行长行高、8pt 网格、版式骨架库、反模式、打磨评审与 Typst 版式坑 |
 | [`typst-tutorial.typ`](tutorial/typst-tutorial.typ) | Typst 入门教程（Typst 写成，源码即示例）：快速上手 + 基础文档 + 学术写作 + Word→Typst 对照速查（四部分完整） |
 
 ## 目录结构
@@ -160,7 +160,7 @@ typst-writing/
 
 - **Typst**：0.13–0.15，示例按 0.15.2 验证。安装 `typst` CLI，或用 `pip install typst` 走 Python 回退。
 - **Python 3.9+**：仅运行 `scripts/` 下的两个脚本时需要。
-- **字体**：模板双版本并存——顶层 `assets/templates/` 是原方正字族版（仅个人自用，商用需另行授权），`assets/templates/source/` 是同名思源字族版（思源宋体/黑体，SIL OFL 1.1 可商用；可能商用或无法询问时默认用它，不得删除或覆盖顶层方正版）。思源缺失时安装：思源黑体 https://github.com/adobe-fonts/source-han-sans 、思源宋体 https://github.com/adobe-fonts/source-han-serif ；Noto Sans SC / Noto Serif SC 族名不同、不能顶替思源。详见各模板头部注释与 [03-中文排版](references/03-中文排版.md) §2.1。
+- **字体**：模板双版本并存——顶层 `assets/templates/` 是思源字族版（思源宋体/黑体，SIL OFL 1.1 可商用；可能商用或无法询问时默认用它），`assets/templates/classic/` 是同名的原方正字族版（仅个人自用，商用需另行授权；不得删除或覆盖）。思源缺失时安装：思源黑体 https://github.com/adobe-fonts/source-han-sans 、思源宋体 https://github.com/adobe-fonts/source-han-serif ；Noto Sans SC / Noto Serif SC 族名不同、不能顶替思源。详见各模板头部注释与 [03-中文排版](references/03-中文排版.md) §2.1。
 - **网络**：首次编译使用 `@preview` 包（如标准文书模板的 `pointless-size:0.1.2`）需要联网拉取，之后走本地缓存。
 
 ## 反馈与贡献
