@@ -4,19 +4,6 @@
 // 编译：typst compile zh-report.typ
 // ============================================================
 
-// ---------- 字族分支："source" 思源（可商用，默认）｜"founder" 方正（个人自用） ----------
-// 技术报告属黑宋混排文书：正文宋体位、标题与强调黑体位。
-// source 分支保留原 SimSun / SimHei 系统回退；founder 分支只用方正书宋 / 黑体（无系统回退，
-// 缺字体时先安装再编译，或改回 source，不要静默替换成别的字体）。
-#let FONTSET = "source"
-#let USE-FZ = FONTSET == "founder"
-#let F-BODY = if USE-FZ {
-  ((name: "Times New Roman", covers: "latin-in-cjk"), "FZShuSong-Z01")
-} else {
-  ((name: "Times New Roman", covers: "latin-in-cjk"), "SimSun", "Source Han Serif SC")
-}
-#let F-HEI = if USE-FZ { ("FZHei-B01",) } else { ("SimHei", "Source Han Sans") }
-
 #let report(
   title: "文档标题",
   subtitle: none,
@@ -39,7 +26,11 @@
   set text(
     lang: "zh",
     region: "CN",
-    font: F-BODY,
+    font: (
+      (name: "Times New Roman", covers: "latin-in-cjk"),
+      "SimSun",
+      "Source Han Serif SC",
+    ),
     size: 10.5pt,
   )
   set par(
@@ -52,13 +43,17 @@
   // ---------- 标题 ----------
   set heading(numbering: "1.1")
   set math.equation(numbering: "(1)")
-  show heading: set text(font: F-HEI, weight: "bold")
+  show heading: set text(font: ("SimHei", "Source Han Sans"), weight: "bold")
   show heading: set text(cjk-latin-spacing: none)
   // 需要“每章另起一页”时取消下一行注释：
   // show heading.where(level: 1): it => { pagebreak(weak: true); it }
 
   // 中文粗体：宋体没有粗体字形，改用黑体承担强调
-  show strong: set text(font: F-HEI)
+  show strong: set text(font: (
+    (name: "Times New Roman", covers: "latin-in-cjk"),
+    "SimHei",
+    "Source Han Sans",
+  ))
 
   // ---------- 图表 ----------
   show figure.where(kind: table): set figure.caption(position: top)

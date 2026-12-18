@@ -1,44 +1,31 @@
 // ============================================================
-// 中文学位论文模板（双字族分支版）· Typst 0.15
+// 中文学位论文模板（方正字族版）· Typst 0.15
 // 结构参考 pkuthss-typst（封面 / 版权声明 / 中英文摘要 / 目录 /
 // 正文 / 致谢 / 参考文献），版式与页面规则完整重写，可直接改内容复用。
 //
-// 字族分支（换字体只改文件顶部的 FONTSET 一处；7 套模板的写法相同）：
-//   "source"  思源字族（SIL OFL 1.1 开源可商用）——默认，非交互或未指定时用它；
-//   "founder" 方正字族（仅限个人非商业自用，商用需另行取得方正授权）。
-//   学位论文属黑宋混排场景：正文 / 强调用宋体位，标题 / 加粗用黑体位，封面大字用宋体加粗位。
-//   思源映射：书宋→思源宋体；黑体→思源黑体；楷体→思源宋体；小标宋→思源宋体加粗位；
-//   仿宋字段→思源宋体（拉丁仍由 Times New Roman 接管）。
+// 字体硬规则（本模板全程遵守）：
+//   · 中文、英文、数字一律使用方正字族；
+//   · 只有「方正仿宋_GBK」字块（封面信息栏、日期等）里的英文和字母
+//     由 Times New Roman 接管，不沿用 pkuthss 自带的 SimSun / SimHei 等字体。
+//   字体分工：正文 方正书宋_GBK｜标题 方正黑体_GBK｜强调 方正楷体_GBK｜
+//   封面大字 方正小标宋_GBK｜仿宋字段 方正仿宋_GBK + Times New Roman（仅拉丁）。
 //
 // 编译：typst compile zh-thesis.typ
-// 依赖：同目录 refs.bib；source 分支需思源宋体 / 思源黑体，founder 分支需方正书宋_GBK /
-//       方正黑体_GBK / 方正楷体_GBK / 方正仿宋_GBK / 方正小标宋_GBK，另需 Times New Roman。
+// 依赖：同目录 refs.bib；本机安装 方正书宋_GBK / 方正黑体_GBK / 方正楷体_GBK /
+//       方正仿宋_GBK / 方正小标宋_GBK 与 Times New Roman。
 // 用法：修改文末 thesis.with(...) 的元数据与示例正文即可。
 // ============================================================
 
-// ---------- 字族分支："source" 思源（可商用，默认）｜"founder" 方正（个人自用） ----------
-#let FONTSET = "source"
-#let USE-FZ = FONTSET == "founder"
+// ---------- 方正字族（Typst 只认字体内部族名） ----------
+#let FZ-SONG = "FZShuSong-Z01"      // 方正书宋_GBK
+#let FZ-HEI  = "FZHei-B01"          // 方正黑体_GBK
+#let FZ-KAI  = "FZKai-Z03"          // 方正楷体_GBK
+#let FZ-FANG = "FZFangSong-Z02"     // 方正仿宋_GBK
+#let FZ-XBS  = "FZXiaoBiaoSong-B05" // 方正小标宋_GBK
 
-// 思源族名写成候选列表，按顺序取第一个已安装的（区域子集族名带 SC / CN 后缀，
-// 多语言合装版不带）；用 typst fonts 可查看本机实际族名。
-// Noto Sans SC / Noto Serif SC 与思源同源但族名不同，不写进列表、不会被当作思源使用。
-#let S-SERIF = ("Source Han Serif", "Source Han Serif SC", "Source Han Serif CN")
-#let S-SANS  = ("Source Han Sans", "Source Han Sans SC", "Source Han Sans CN")
-
-// 方正分支族名（Typst 只认字体内部族名）；思源分支按上面的映射换用思源字族
-#let FZ-SONG = if USE-FZ { "FZShuSong-Z01" } else { S-SERIF }      // 方正书宋_GBK
-#let FZ-HEI  = if USE-FZ { "FZHei-B01" } else { S-SANS }           // 方正黑体_GBK
-#let FZ-KAI  = if USE-FZ { "FZKai-Z03" } else { S-SERIF }          // 方正楷体_GBK
-#let FZ-FANG = if USE-FZ { "FZFangSong-Z02" } else { S-SERIF }     // 方正仿宋_GBK
-#let FZ-XBS  = if USE-FZ { "FZXiaoBiaoSong-B05" } else { S-SERIF } // 方正小标宋_GBK
-
-// 加粗位：方正各体只有 400 一档（靠换黑体区分）；思源分支用真实 bold 字重
-#let W-EMPH = if USE-FZ { "regular" } else { "bold" }
-
-// 仿宋字段块：拉丁字母与数字交给 Times New Roman
+// 仅用于方正仿宋_GBK 字块：拉丁字母与数字交给 Times New Roman
 #let TNR = (name: "Times New Roman", covers: "latin-in-cjk")
-#let FANGSONG = (TNR, ..if USE-FZ { ("FZFangSong-Z02",) } else { S-SERIF })
+#let FANGSONG = (TNR, FZ-FANG)
 
 // ---------- 字号表（中文字号 → pt） ----------
 #let SZ = (
@@ -98,7 +85,7 @@
 
 // 不触发分页的章级标题（用于 page(...) 容器内部，如版权声明）
 #let plain-title(title) = align(center, block(above: 0.5em, below: 0.9em,
-  text(size: SZ.san, font: FZ-HEI, weight: W-EMPH, title)))
+  text(size: SZ.san, font: FZ-HEI, title)))
 
 // ---------- 三线表助手 ----------
 #let three-line(columns: (), aligns: (), caption: none, headers: (), rows: ()) = figure(
@@ -161,8 +148,8 @@
     first-line-indent: (amount: 2em, all: true),
   )
   set heading(numbering: thesis-numbering)
-  // 加粗：方正分支 → 黑体（单字重）；思源分支 → 思源黑体 bold。斜体 → 楷体位（不机械倾斜）
-  show strong: set text(font: FZ-HEI, weight: W-EMPH)
+  // 中文没有真粗体：加粗 → 黑体，斜体 → 楷体（不机械倾斜）
+  show strong: set text(font: FZ-HEI)
   show emph: set text(font: FZ-KAI)
 
   // 图表公式按章编号：图 1.1 / 表 1.1 / 式 (1.1)
@@ -194,13 +181,13 @@
     if it.level == 1 {
       pagebreak(weak: true)
       align(center, block(above: 1.5em, below: 0.9em,
-        text(size: SZ.san, font: FZ-HEI, weight: W-EMPH)[#prefix#it.body]))
+        text(size: SZ.san, font: FZ-HEI)[#prefix#it.body]))
     } else if it.level == 2 {
       block(above: 1.2em, below: 0.55em,
-        text(size: SZ.si, font: FZ-HEI, weight: W-EMPH)[#prefix#it.body])
+        text(size: SZ.si, font: FZ-HEI)[#prefix#it.body])
     } else if it.level == 3 {
       block(above: 1em, below: 0.4em,
-        text(size: SZ.xiaosi, font: FZ-HEI, weight: W-EMPH)[#prefix#it.body])
+        text(size: SZ.xiaosi, font: FZ-HEI)[#prefix#it.body])
     } else {
       block(above: 0.8em, below: 0.3em,
         text(size: SZ.xiaosi, font: FZ-KAI)[#prefix#it.body])
@@ -212,7 +199,7 @@
   let cover-field(label, value) = grid(
     columns: (6.2em, 1fr),
     column-gutter: 0.8em,
-    align(right + bottom, text(size: SZ.si, font: FZ-HEI, weight: W-EMPH, label + "：")),
+    align(right + bottom, text(size: SZ.si, font: FZ-HEI, label + "：")),
     block(width: 100%, {
       set par(first-line-indent: 0em, justify: false)
       align(center, text(size: SZ.si, font: FANGSONG, value))
@@ -228,7 +215,7 @@
     #v(0.35em)
     #text(size: SZ.xiaoer, font: FZ-XBS, tracking: 0.12em)[#thesis-name]
     #v(2.4cm)
-    #text(size: SZ.er, font: FZ-HEI, weight: W-EMPH)[#title]
+    #text(size: SZ.er, font: FZ-HEI)[#title]
     #v(2.0cm)
     #block(width: 76%)[
       #set par(first-line-indent: 0em)
@@ -345,9 +332,9 @@
   rows: (
     ([纸张], [A4], [210 mm × 297 mm]),
     ([页边距], [2.8 / 2.5 cm], [左 / 右]),
-    ([正文字号], [小四 12 pt], [书宋\_GBK / 思源宋体（随 FONTSET）]),
+    ([正文字号], [小四 12 pt], [方正书宋\_GBK]),
     ([行距], [1 em], [约 1.8 倍行距]),
-    ([章标题], [三号 16 pt], [黑体\_GBK / 思源黑体，居中]),
+    ([章标题], [三号 16 pt], [方正黑体\_GBK，居中]),
   ),
 ) <tab:params>
 

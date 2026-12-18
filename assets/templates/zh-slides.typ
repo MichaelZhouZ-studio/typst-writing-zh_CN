@@ -3,22 +3,6 @@
 // 编译：typst compile zh-slides.typ
 // ============================================================
 
-// ---------- 字族分支："source" 思源黑体（可商用，默认）｜"founder" 方正兰亭黑 ----------
-// 幻灯片属现代风，两个分支都只用一族黑体：思源分支 Source Han Sans（保留 SimHei 回退），
-// 方正分支 方正兰亭黑简体（正文）/ 方正兰亭中黑简体（标题）。
-#let FONTSET = "source"
-#let USE-FZ = FONTSET == "founder"
-#let F-BODY = if USE-FZ {
-  ((name: "Arial", covers: "latin-in-cjk"), "FZLanTingHeiS-R-GB")
-} else {
-  ((name: "Arial", covers: "latin-in-cjk"), "SimHei", "Source Han Sans")
-}
-#let F-HEAD = if USE-FZ {
-  ((name: "Arial", covers: "latin-in-cjk"), "FZLanTingHeiS-DB-GB")
-} else {
-  ((name: "Arial", covers: "latin-in-cjk"), "SimHei", "Source Han Sans")
-}
-
 #set page(
   paper: "presentation-16-9",
   margin: (x: 2cm, y: 1.5cm),
@@ -31,13 +15,12 @@
 #set text(
   lang: "zh",
   region: "CN",
-  font: F-BODY,
+  font: ((name: "Arial", covers: "latin-in-cjk"), "SimHei", "Source Han Sans"),
   size: 20pt,
   fill: rgb("#1f2937"),
 )
 #set par(leading: 0.9em, spacing: 0.8em, first-line-indent: 0em)
 #set heading(numbering: none)
-#show heading: set text(font: F-HEAD)
 #show heading: it => block(above: 0em, below: 0.9em)[
   #text(size: 30pt, weight: "bold", fill: rgb("#0f4c81"))[#it.body]
   #v(0.35em)

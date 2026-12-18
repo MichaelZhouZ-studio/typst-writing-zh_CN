@@ -248,10 +248,11 @@ def lint_text(path: Path, text: str, fonts: set[str] | None) -> Report:
             report.add("ERROR", lineno, f"引用 @{key} 找不到对应标签 <{key}>")
 
     fontset = FONTSET_DECL.search(text)
-    if fontset is not None and fonts is not None:
-        # 双字族分支模板：按 FONTSET 只校验所选字族，另一分支的族名一律不查，
-        # 避免把思源族名误报为缺失（反之亦然）；系统字体与 Noto 也不参与判定。
-        selected = fontset.group(1)
+    if fonts is not None:
+        # 双版本并存：顶层 founder 模板无 FONTSET 声明，source/ 下模板带 "source" 标记。
+        # 有标记时只校验该字族；无标记时同时校验顶层可能出现的 FZ 与 Source Han 族名。
+        # 系统字体与 Noto 不参与判定；若没识别到任何字族名，退回原 font: 块检查。
+        selected = fontset.group(1) if fontset else "founder"
         installed_bases = {_source_base(f) for f in fonts}
         seen: set[str] = set()
         for q in QUOTED.finditer(text):
@@ -259,29 +260,31 @@ def lint_text(path: Path, text: str, fonts: set[str] | None) -> Report:
             low = name.lower()
             if low in seen or SYSTEM_FONT.search(name):
                 continue
-            if selected == "founder" and FOUNDER_FONT.match(name):
-                pass
-            elif selected == "source" and SOURCE_FONT.search(name):
-                pass
-            else:
+            is_founder = bool(FOUNDER_FONT.match(name))
+            is_source = bool(SOURCE_FONT.search(name))
+            if fontset is not None:
+                if selected == "founder" and not is_founder:
+                    continue
+                if selected == "source" and not is_source:
+                    continue
+            elif not (is_founder or is_source):
                 continue
             seen.add(low)
-            ok = low in fonts or _source_base(name).lower() in installed_bases
+            ok = low in fonts or (is_source and _source_base(name).lower() in installed_bases)
             if not ok:
                 report.add(
                     "WARN",
                     line_of(text, q.start()),
-                    f"字体未安装或名称不符（FONTSET = {selected} 分支）：{name}",
+                    f"字体未安装或名称不符（{selected} 版本）：{name}",
                 )
-    elif fonts is not None:
-        seen: set[str] = set()
-        for name, lineno in extract_fonts(text):
-            low = name.lower()
-            if low in seen:
-                continue
-            seen.add(low)
-            if low not in fonts:
-                report.add("WARN", lineno, f"字体未安装或名称不符：{name}")
+        if not seen:
+            for name, lineno in extract_fonts(text):
+                low = name.lower()
+                if low in seen:
+                    continue
+                seen.add(low)
+                if low not in fonts:
+                    report.add("WARN", lineno, f"字体未安装或名称不符：{name}")
 
     # 源码折行：上一行以汉字结尾，下一行以汉字开头（跳过代码块与缩进后的标记行）
     in_fence_lines: list[bool] = []
