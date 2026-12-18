@@ -27,6 +27,7 @@ Typst 把「标记语言 + 脚本语言 + 数学排版」合成一套系统：�
 
 | 你现在要做的 | 先读 | 再查 |
 |---|---|---|
+| 入门：第一次动手写 Typst | [Typst 入门教程](tutorial/typst-tutorial.typ) | [01-语言与语法](references/01-语言与语法.md) |
 | 第一次写 / 语法记不清 | [01-语言与语法](references/01-语言与语法.md) | [10-范例库](references/10-范例库.md) |
 | 调样式、写模板、做自动化 | [02-样式与模板](references/02-样式与模板.md) | [06-页面版式](references/06-页面版式.md) |
 | 写中文文档（重点） | [03-中文排版](references/03-中文排版.md) | [11-写作规范](references/11-写作规范.md) |

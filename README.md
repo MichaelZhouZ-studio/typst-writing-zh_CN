@@ -98,6 +98,12 @@ python scripts/typst_lint.py 文档.typ --no-fonts       # 跳过字体安装检
 
 两个脚本的退出码一致：`0` 成功 / 通过，`1` 编译失败或有 ERROR，`2` 参数或环境错误。
 
+## Typst 入门教程
+
+想动手写第一份文档，从 [Typst 入门教程](tutorial/typst-tutorial.typ) 开始：教程本身用 Typst 写成，源码即示例。第一阶段已写好「快速上手」（纸张、字体与字号、首行缩进、换行、各级标题），其余章节保留占位，后续补写。
+
+> 中文字体与 `zh(n)` 字号映射的权威说明见 [03-中文排版](references/03-中文排版.md) §2.1、§2.7；教程中的字号表取自 §2.7。
+
 ## 模板一览
 
 | 模板 | 类型 | 用法 | 说明与依赖 |
@@ -129,6 +135,7 @@ python scripts/typst_lint.py 文档.typ --no-fonts       # 跳过字体安装检
 | [`10-范例库.md`](references/10-范例库.md) | 可直接编译的完整范例与拆解 |
 | [`11-写作规范.md`](references/11-写作规范.md) | 结构、标题、图表、数字、单位、标点、文献、AI 写作注意 |
 | [`12-版式设计.md`](references/12-版式设计.md) | 设计五步、杂志/瑞士主题 token、字族双分支映射（source 默认 / founder 自用）、字号音阶、行长行高、8pt 网格、版式骨架库、反模式、打磨评审与 Typst 版式坑 |
+| [`typst-tutorial.typ`](tutorial/typst-tutorial.typ) | Typst 入门教程（Typst 写成，源码即示例）：快速上手 + 基础文档 / 学术写作 / Word→Typst 对照速查骨架 |
 
 ## 目录结构
 

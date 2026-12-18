@@ -99,6 +99,12 @@ python scripts/typst_lint.py doc.typ --no-fonts        # skip font-installation 
 
 Both scripts use the same exit codes: `0` success / pass, `1` compile failure or ERROR, `2` bad arguments or environment.
 
+## Typst tutorial
+
+To write your first document, start with the [Typst tutorial](tutorial/typst-tutorial.typ). The tutorial itself is written in Typst — the source is the example. The "Quick start" chapter is complete (page size, fonts and sizes, first-line indent, line breaks, heading levels); the remaining chapters are placeholders to be filled in later.
+
+> See [03-中文排版](references/03-中文排版.md) §2.1 and §2.7 for the authoritative CJK font and `zh(n)` size mapping; the tutorial's size table comes from §2.7.
+
 ## Templates
 
 | Template | Type | Usage | Notes & dependencies |
@@ -130,6 +136,7 @@ Each template's header comment documents its parameters and required fonts; fiel
 | [`10-范例库.md`](references/10-范例库.md) | Complete compilable examples with walkthroughs |
 | [`11-写作规范.md`](references/11-写作规范.md) | Structure, headings, figures and tables, numbers, units, punctuation, citations, AI-writing caveats |
 | [`12-版式设计.md`](references/12-版式设计.md) | Five-step design process, magazine/Swiss theme tokens, dual-branch font mapping (default Source Han / optional Founder), type scale, measure and leading, 8pt spacing, layout skeletons, anti-patterns, polish and critique, Typst layout pitfalls |
+| [`typst-tutorial.typ`](tutorial/typst-tutorial.typ) | Typst beginner tutorial (written in Typst, source is the example): quick start + skeletons for basic documents, academic writing, and the Word→Typst cheat sheet |
 
 ## Repository layout
 
