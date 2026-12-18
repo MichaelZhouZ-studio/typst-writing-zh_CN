@@ -329,3 +329,10 @@ python scripts/typst_build.py 文档.typ --png
 - Universe：<https://typst.app/universe>
 - 源码与变更日志：<https://github.com/typst/typst>
 - Awesome Typst：<https://github.com/qjcg/awesome-typst>
+
+## 维护边界（改本仓库前先看）
+
+- 仓库整体 MIT。`references/12-版式设计.md` 与杂志/瑞士模板的版式方法论参考 `guizang-ppt-skill`（AGPL-3.0），只取思想、方法、色值与版式编号，Typst 代码和中文表述为独立重写。
+- **搬思想不用改许可，搬表达要改**：把它的 HTML/CSS/JS 翻译成 Typst、或大段引用其文档原文，受影响文件必须改为 AGPL-3.0 并保留版权声明；只是调数值、改配色、照思路写新骨架，则不用改。
+- 模板只写字体名、不分发字体。不要提交 `.ttf/.otf`，也不要强推带方正字体的 PDF（`.gitignore` 已排除 `*.pdf`）。
+- 完整判断表与改动步骤见 README「给后续维护者：什么情况下要改许可」，来源与字体授权见 `LICENSE`。

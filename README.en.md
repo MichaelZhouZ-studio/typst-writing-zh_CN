@@ -174,3 +174,22 @@ Three boundaries, spelled out in the third-party notices inside [LICENSE](LICENS
 - **Packages are fetched, not vendored.** `@preview` packages such as `pointless-size:0.1.2` (MIT) are downloaded by Typst's package manager on first compile and keep their own licenses.
 
 Provided "as is" under MIT, with no legal advice implied; verify font and third-party licensing before commercial or published use.
+
+### For future maintainers: when the license has to change
+
+Current state: the repository is MIT throughout. The layout methodology in `references/12-版式设计.md`, `zh-magazine.typ` and `zh-swiss-slides.typ` comes from [`guizang-ppt-skill`](https://github.com/op7418/guizang-ppt-skill) (AGPL-3.0), but only the ideas, methods, colour values and layout numbers were taken; the Typst code and Chinese prose are independently written, with no source or prose copied.
+
+The rule in one line: **borrowing ideas needs no license change; borrowing expression does.**
+
+| What you plan to do | License action |
+|---|---|
+| Tune numbers, palettes, fonts in existing templates; fix bugs | No change |
+| Write a new Typst skeleton following guizang's layout ideas | No change |
+| Translate or port guizang's HTML/CSS/JS into Typst, section by section | The affected files become AGPL-3.0; if inseparable from the rest, the whole repo becomes AGPL-3.0 |
+| Quote long passages of guizang's documentation | Same as above, or rewrite them in your own words |
+| Bring in code from `huashu-design` / `pkuthss-typst` (both MIT) | No change, but keep their copyright and license notices |
+| Add a third-party template, font or image | Add a row to the source table in `LICENSE`: origin, license, use |
+
+If you do have to change it: ① put the full AGPL-3.0 text at the root (`LICENSE-AGPL`), or describe the split licensing at the top of `LICENSE`; ② add `// SPDX-License-Identifier: AGPL-3.0-or-later` plus the origin to the affected file headers; ③ update the "License" section of the README and the source table in `LICENSE`; ④ state the origin and the license change in the commit message.
+
+Fonts work the same way: templates only name fonts and never ship them. Do **not** commit `.ttf/.otf` files, and do not force-add PDFs that embed Founder fonts (`.gitignore` already excludes `*.pdf`) — that falls under the foundry's licensing, which MIT cannot cover.

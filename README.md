@@ -173,3 +173,22 @@ Issue、PR、模板投稿都欢迎：发现排错漏了哪类报错、哪个模�
 - **依赖不打包**。`@preview` 包（如 `pointless-size:0.1.2`，MIT）在首次编译时由 Typst 包管理器下载，各自遵循原许可。
 
 本仓库按 MIT「现状」提供，不构成法律意见；商用、出版前请自行核实字体与第三方内容的授权。
+
+### 给后续维护者：什么情况下要改许可
+
+现状：仓库整体 MIT。`references/12-版式设计.md`、`zh-magazine.typ`、`zh-swiss-slides.typ` 的版式方法论来自 [`guizang-ppt-skill`](https://github.com/op7418/guizang-ppt-skill)（AGPL-3.0），但只取了思想、方法与色值/版式编号，Typst 代码与中文表述都是独立重写，没有复制其源码或文档段落。
+
+判断标准一句话：**搬思想不用改许可，搬表达要改**。
+
+| 你要做的事 | 许可动作 |
+|---|---|
+| 调现有模板的数值、配色、字体，修 bug | 不用改 |
+| 照 guizang 的版式思路，自己写新的 Typst 骨架 | 不用改 |
+| 把 guizang 的 HTML/CSS/JS 逐段翻译或改写成 Typst | 受影响文件改为 AGPL-3.0；若与其余代码不可分割，整仓改为 AGPL-3.0 |
+| 大段引用 guizang 的文档原文 | 同上，或改写为原创表述 |
+| 引入 `huashu-design` / `pkuthss-typst`（均 MIT）的代码 | 不用改许可，但保留其版权与许可声明 |
+| 新增第三方模板、字体、图片 | 在 `LICENSE` 的来源表里补一行：来源、许可、用途 |
+
+真要改时的四步：① 根目录放 AGPL-3.0 全文（`LICENSE-AGPL`），或在 `LICENSE` 顶部说明分层许可；② 受影响文件头加 `// SPDX-License-Identifier: AGPL-3.0-or-later` 并注明来源；③ 同步 README「协议」节与 `LICENSE` 来源表；④ commit message 写明来源与许可变更。
+
+字体同理：模板只写字体名、不分发字体文件。**不要**往仓库提交 `.ttf/.otf`，也不要把带方正字体的 PDF 强推上来（`.gitignore` 已排除 `*.pdf`）——那属于字体厂商的授权范围，MIT 覆盖不了。
