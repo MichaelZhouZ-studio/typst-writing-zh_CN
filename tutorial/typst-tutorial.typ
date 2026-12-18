@@ -1,7 +1,7 @@
-// Typst 入门教程（骨架版）
+// Typst 入门教程（完整版）
 // 本文件用 Typst 写成：源码即示例；展示语法时一律用 raw（反引号或围栏）包住，不会被执行。
 // 基于 https://typst.dev/guide/quick-start.html 与 https://typst.dev/guide/word.html 编写。
-// 已完成「快速上手」「基础文档」「学术写作」三章；「Word → Typst 对照速查」仍为占位，后续阶段补写。
+// 四部分均已完整：快速上手 / 基础文档 / 学术写作 / Word → Typst 对照速查。
 
 #import "@preview/pointless-size:0.1.2": zh
 
@@ -19,7 +19,7 @@
 = Typst 入门教程
 
 这是一份用 Typst 写成的入门教程：你看到的排版效果，就来自这份源文件本身。
-示例语法都包在 raw 里，可以放心照抄；目前已完成「快速上手」「基础文档」与「学术写作」三节。
+示例语法都包在 raw 里，可以放心照抄。教程共四部分：快速上手、基础文档、学术写作、Word → Typst 对照速查，可按需跳读。
 
 == 快速上手
 
@@ -319,6 +319,221 @@ $ E = m c^2 $ <eq:energy>
 
 == Word → Typst 对照速查
 
-*待补*：后续阶段补写 Word → Typst 对照速查表。
+这一章是给中文 Word 用户准备的「操作字典」：按你在 Word 里习惯的操作逐条查对应的 Typst 写法。左列是 Word 里做的事，右列是 Typst 里写的话，示例都在 raw 里，照抄即可。字号映射沿用前面@tab:zihao 的方法，不再换算 pt。
+
+=== 页面与版式
+
+*纸张大小 / 页边距*：Word 的「布局 → 纸张大小 / 页边距」对应 `#set page`。写在文件顶部，全局生效。
+
+```typst
+#set page(paper: "a4", margin: 2.5cm)   // A4、四边 2.5 cm
+```
+
+*横向页面*：Word 的「纸张方向 → 横向」对应 `flipped`。想让某一页横向，用 `#page(flipped: true)[...]` 把内容包起来；想全文横向，在 `#set page` 里加 `flipped: true`。
+
+```typst
+#page(flipped: true)[
+  // 这一页是横向
+]
+```
+
+*分页*：Word 的「插入 → 分页符」对应 `#pagebreak()`；`weak: true` 表示已经在页首就不额外分页。
+
+```typst
+#pagebreak()
+#pagebreak(weak: true)   // 仅在不在页首时分页
+```
+
+=== 字体与字号
+
+*字体设置*：Word 的「开始 → 字体」对应 `#set text` 的 `font`。写候选列表，Typst 取第一个已安装的字体；中文正文推荐思源宋体。
+
+```typst
+#set text(font: ("Source Han Serif", "Source Han Serif SC"))
+```
+
+*字号*：Word 的字号下拉框（初号、小四……）对应 `@preview/pointless-size:0.1.2` 的 `zh(n)`，完整对照见@tab:zihao。正文小四写 `zh(-4)`，标题按前面章节的层级用 `zh(3)`（三号）等。
+
+```typst
+#import "@preview/pointless-size:0.1.2": zh
+#set text(size: zh(-4))   // 小四 12 pt
+```
+
+*行距*：Word 的「段落 → 行距」对应 `#set par` 的 `leading`。Typst 的 `leading` 是字号之外的额外间距，行高约等于 `1em + leading`；`0.8em` 约 1.8 倍，中文长文常用。
+
+```typst
+#set par(leading: 0.8em)   // 行高约 1.8 倍
+```
+
+=== 段落
+
+*首行缩进*：Word 的「首行缩进 2 字符」对应 `first-line-indent`。Typst 默认首段不缩进，`all: true` 连第一段也缩进。
+
+```typst
+#set par(first-line-indent: (amount: 2em, all: true))
+```
+
+*对齐*：Word 的「左 / 居中 / 右 / 两端对齐」对应 `#set par(justify: true)`（两端对齐）与 `#align(...)`（居中、右对齐）。
+
+```typst
+#set par(justify: true)   // 两端对齐，中文正文常用
+#align(center)[居中的一段]
+```
+
+注意：没有 `align(vertical)` 这种写法，垂直居中用 `align(horizon)`，两者叠加写 `align(center + horizon)`。
+
+*段间距*：Word 的「段前 / 段后」对应 `#set par` 的 `spacing`（段与段之间的间距）。
+
+```typst
+#set par(spacing: 0.7em)
+```
+
+*换行 / 分段*：Word 的「软回车（Shift+Enter）/ 硬回车」对应行尾反斜杠（换行不分段）与空一行（另起一段）。
+
+```typst
+同一段内换行\
+用行尾反斜杠。
+
+空一行才是新的一段。
+```
+
+=== 标题与目录
+
+*各级标题*：Word 的「标题 1 / 标题 2 / 标题 3」对应 `=` 的个数，等号越多层级越深。
+
+```typst
+= 一级标题
+== 二级标题
+=== 三级标题
+```
+
+*自动编号*：Word 的「多级列表编号」对应 `#set heading(numbering: ...)`，不要手打「一、」或「1.1」。
+
+```typst
+#set heading(numbering: "1.1")
+```
+
+*目录*：Word 的「引用 → 目录」对应 `#outline()`，`depth` 控制收录到第几级。通常放在正文前，后面接一个分页。
+
+```typst
+#outline(title: [目录], depth: 2)
+#pagebreak()
+```
+
+=== 字形
+
+这一组与「基础文档」一致，直接查用：Word 的「加粗 / 斜体 / 下划线 / 删除线」对应单星号、单下划线与两个函数。
+
+```typst
+这是*加粗*文字，这是_斜体_文字。
+这是#underline[下划线]文字，这是#strike[删除线]文字。
+```
+
+注意：Markdown 的双星号粗体写法在 Typst 里不生效，请写单星号。
+
+=== 列表
+
+*项目符号*：Word 的「项目符号」对应 `-` 开头的行；*编号列表*对应 `+` 开头的行，Typst 自动编号。
+
+```typst
+- 项目符号一项
+- 项目符号二项
+
++ 第一项
++ 第二项
+```
+
+=== 表格
+
+*插入表格 / 表头 / 表题*：Word 的「插入 → 表格」对应 `table(...)`，`table.header(...)` 标出表头；外面套 `#figure(...)` 并写 `caption` 得到表题，打标签后正文可引用。
+
+```typst
+#figure(
+  table(
+    columns: (auto, 1fr),
+    table.header([项目], [取值]),
+    [纸张], [A4],
+    [行距], [1.8 倍],
+  ),
+  caption: [示例表格],
+) <tab:cheat>
+```
+
+注意：不要用 Markdown 管道表；窄表可包 `#align(center)[...]` 居中（见 10-范例库）。
+
+=== 图片
+
+*插入图片 / 图题*：Word 的「插入 → 图片」对应 `image(...)`，同样用 `#figure(...)` 包住并写 `caption` 得到图题。
+
+```typst
+#figure(
+  image("figures/diagram.png", width: 80%),
+  caption: [系统结构示意图],
+) <fig:cheat>
+```
+
+注意：路径一律用正斜杠 `/`，相对 `.typ` 文件；文件不存在会报 `file not found`。本教程没有真实图片，示例只放在 raw 里展示。
+
+=== 页眉页脚
+
+*页码 / 页眉内容*：Word 的「插入 → 页码 / 页眉」对应 `#set page` 的 `header` / `footer`，页码用 `counter(page)`，读取时要写 `context`。
+
+```typst
+#set page(
+  header: [Typst 入门教程],
+  footer: context [
+    第 #counter(page).display() 页 / 共 #counter(page).final().first() 页
+  ],
+)
+```
+
+注意：页码交给计数器，不要手打「第 1 页」。
+
+=== 脚注与尾注
+
+*脚注*：Word 的「引用 → 插入脚注」对应 `#footnote[...]`，写在被注释文字之后，编号自动。
+
+```typst
+这一结论已有研究支持#footnote[张三：《标题》，2024 年，第 12 页。]。
+```
+
+*尾注*：Word 的尾注（集中排在文末）在 Typst 里没有同名的一键命令；正式论文通常用前面「学术写作」一章的 `#bibliography` 生成文末文献表来承担，或自定义 `footnote` 的呈现（进阶，本教程不展开）。不要编造不存在的尾注函数。
+
+=== 引用与参考文献
+
+*交叉引用*：Word 的「交叉引用」对应 `<标签>` 打标 + `@标签` 引用，图表、公式、章节通用。
+
+```typst
+= 引言 <sec:intro>
+如@sec:intro 所述……
+```
+
+*参考文献*：Word 的「引用 → 插入引文 /  bibliography」对应 `#cite(<键>)`（简写 `@键`）与文末 `#bibliography(...)`。
+
+```typst
+国内研究[#cite(<zhang2024typst>)]表明……
+
+#bibliography("refs.bib", style: "gb-7714-2015-numeric", title: [参考文献])
+```
+
+注意：文献库路径必须真实存在，本教程未附带，示例只在 raw 里展示，不会执行。详见「学术写作」一章。
+
+=== 公式
+
+*行内公式*：Word 的「插入 → 公式」写在文字中间，对应 `$...$`（`$` 紧贴内容）。*独立公式*两边留空格，独占一行居中。
+
+```typst
+行内 $E = m c^2$，独立：
+
+$ E = m c^2 $
+```
+
+注意：独立公式要编号时加 `#set math.equation(numbering: "(1)")`，并用 `<eq:...>` 打标签供 `@eq:...` 引用；更多上下标、矩阵写法见「学术写作」一章与 references/04-数学公式.md。
+
+#pagebreak()
+
+= 结语
+
+四部分到这里就完整了：先用「快速上手」搭起最小文档，再用「基础文档」补齐常用组件，「学术写作」处理引用与公式，最后用本章对照表随时把 Word 操作翻译成 Typst 写法。所有示例都在 raw 里，可以放心照抄；真正编译时记得把字体、图片与文献库路径换成自己机器上的真实文件。
 
 基于 #link("https://typst.dev/guide/quick-start.html")[Typst 官方快速上手指南] 与 #link("https://typst.dev/guide/word.html")[从 Word 到 Typst 指南] 编写。
