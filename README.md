@@ -9,6 +9,8 @@
 
 `typst-writing` 要做的，是把“用 Typst 把文档写对、排好、验过”这件事，沉淀成 AI 助手可以直接加载的一套工作流。
 
+# 简介
+
 ## 缘起：为什么会有这个技能
 
 2026 年，在AI大爆发的当下，和 AI 合作写文档已经成为我们生活中的一部分，但我们会发现，很多时候不光要写、还要排。过去，纯人工写作的时候，这个“排”可能隐藏于无形中，但当面对AI时，才猛然惊觉其中的工作量，或许你也看到过agent在解析word文档版式的时候疯狂截图，而做不到直接点对点写入……这样朴素的需求在2026的当下难道没有一个现成的答案？我展开了探索（通过与AI对话）：
@@ -57,7 +59,7 @@ git clone https://github.com/MichaelZhouZ-studio/typst-writing.git "$env:USERPRO
 - **更新**：进入该目录执行 `git pull`。
 - 其他支持 `SKILL.md` 规范的助手，放入它们各自的 skills 目录即可（例如 Claude Code 的 `~/.claude/skills/`）。
 
-## 快速开始
+# 快速开始
 
 装上之后，直接用自然语言提需求：
 
@@ -68,6 +70,16 @@ git clone https://github.com/MichaelZhouZ-studio/typst-writing.git "$env:USERPRO
 - “给这份文档做一遍编译前检查。”
 
 助手会自己按 `SKILL.md` 的流程走：定规格 → 搭语义骨架 → 配全局样式 → 填内容 → 编译修错 → 逐页视觉验收 → 交付。
+
+## Typst 入门教程
+
+有在线版和本地版供您选择，您可以看您个人的学习偏好。
+
+在线版推荐您访问 [Typst中文社区导航](https://typst.dev/guide/) ，其中的 [快速开始]([https://typst.dev/guide/](https://typst.dev/guide/quick-start.html)) 和 [面向 Word 用户的快速入门向导](https://typst.dev/guide/word.html) 都是非常好的选择。
+
+如果您习惯于从文件中学习，推荐您从本仓库中的 [Typst 入门教程](tutorial/typst-tutorial.typ) 开始：教程本身用 Typst 写成，源码即示例。四部分均已完整：快速上手（纸张、字体与字号、首行缩进、换行、各级标题）、基础文档、学术写作、Word → Typst 对照速查，可按需跳读。
+
+> 中文字体与 `zh(n)` 字号映射的权威说明见 [03-中文排版](references/03-中文排版.md) §2.1、§2.7；教程中的字号表取自 §2.7。
 
 ### 手动使用脚本（可选）
 
@@ -98,11 +110,7 @@ python scripts/typst_lint.py 文档.typ --no-fonts       # 跳过字体安装检
 
 两个脚本的退出码一致：`0` 成功 / 通过，`1` 编译失败或有 ERROR，`2` 参数或环境错误。
 
-## Typst 入门教程
-
-想动手写第一份文档，从 [Typst 入门教程](tutorial/typst-tutorial.typ) 开始：教程本身用 Typst 写成，源码即示例。四部分均已完整：快速上手（纸张、字体与字号、首行缩进、换行、各级标题）、基础文档、学术写作、Word → Typst 对照速查，可按需跳读。
-
-> 中文字体与 `zh(n)` 字号映射的权威说明见 [03-中文排版](references/03-中文排版.md) §2.1、§2.7；教程中的字号表取自 §2.7。
+# 内容、配置要求与协议说明
 
 ## 模板一览
 
@@ -181,7 +189,7 @@ Issue、PR、模板投稿都欢迎：发现排错漏了哪类报错、哪个模�
 
 本仓库按 MIT「现状」提供，不构成法律意见；商用、出版前请自行核实字体与第三方内容的授权。
 
-### 给后续维护者：什么情况下要改许可
+### 给其他维护者：什么情况下要改许可
 
 现状：仓库整体 MIT。`references/12-版式设计.md`、`zh-magazine.typ`、`zh-swiss-slides.typ` 的版式方法论来自 [`guizang-ppt-skill`](https://github.com/op7418/guizang-ppt-skill)（AGPL-3.0），但只取了思想、方法与色值/版式编号，Typst 代码与中文表述都是独立重写，没有复制其源码或文档段落。
 
