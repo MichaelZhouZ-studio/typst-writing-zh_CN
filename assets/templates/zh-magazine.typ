@@ -48,9 +48,10 @@
 #let SRC-LT-DB =  S-SANS  // 方正兰亭中黑简体（标签 / 元数据）
 
 // 字重：方正各体只有 400 一档（靠换族分层）；思源分支用真实字重分层
-#let W-DISPLAY =  "medium"  // 大标宋 / 小标宋标题位：思源宋体 Medium/Bold
+#let W-DISPLAY =  "bold"    // 大标宋 / 小标宋标题位：思源宋体 Bold 700（禁止 Heavy 900）
 #let W-GIANT   =  "light"   // 兰亭纤黑巨型数字位（越大越细）
-#let W-STRONG  =  "medium"  // 黑体强调位：思源黑体 Medium
+#let W-ENTRY   =  "medium"  // 目录/小节条目标题位：思源宋体 Medium（避免整页同粗细）
+#let W-STRONG  =  "bold"    // 黑体强调位：思源黑体 Bold 700
 #let W-KAI     =  "regular" // 楷体位：思源宋体 Regular（思源无楷体字族）
 #let F-RAW = ("DejaVu Sans Mono", "Consolas", "Source Han Sans") // 等宽优先，中文回退真实思源黑体
 #show raw: set text(font: F-RAW) // 代码/raw 统一等宽候选（须在 F-RAW 定义之后）
@@ -265,7 +266,7 @@
           column-gutter: 7pt,
           text(font: SRC-LT-EL, weight: W-GIANT, size: 15pt, fill: T.accent)[#no],
           [
-            #text(font: SRC-XBS, weight: W-DISPLAY, size: 10.5pt, fill: T.ink)[#title]
+            #text(font: SRC-XBS, weight: W-ENTRY, size: 10.5pt, fill: T.ink)[#title]
             #v(2pt)
             #meta[#note]
           ],
@@ -321,7 +322,7 @@
     block(width: 100%, fill: T.panel, inset: 14pt)[
       #kicker[MARGINALIA · 旁注]
       #v(8pt)
-      #text(font: SRC-XBS, weight: W-DISPLAY, size: 11.5pt, fill: T.ink)[三个可执行的比例]
+      #text(font: SRC-XBS, weight: W-ENTRY, size: 11.5pt, fill: T.ink)[三个可执行的比例]
       #v(9pt)
       #let stat(n, unit, label, note) = block(below: 7pt)[
         #set par(leading: 0.55em)
@@ -383,7 +384,7 @@
           column-gutter: 9pt,
           text(font: SRC-LT-EL, weight: W-GIANT, size: 16pt, fill: T.accent)[#no],
           [
-            #text(font: SRC-XBS, weight: W-DISPLAY, size: 11pt, fill: T.ink)[#title]
+            #text(font: SRC-XBS, weight: W-ENTRY, size: 11pt, fill: T.ink)[#title]
             #v(2pt)
             #text(font: SRC-LT-R, size: 8pt, fill: T.muted)[#note]
           ],
@@ -409,7 +410,7 @@
     #v(8pt)
     #text(font: SRC-LT-EL, weight: W-GIANT, size: 21pt, fill: (if hot { T.accent } else { T.muted }))[#no]
     #v(2pt)
-    #text(font: SRC-XBS, weight: W-DISPLAY, size: 15pt, fill: T.ink)[#name]
+    #text(font: SRC-XBS, weight: W-ENTRY, size: 15pt, fill: T.ink)[#name]
     #v(2pt)
     #kicker(en)
     #v(9pt)

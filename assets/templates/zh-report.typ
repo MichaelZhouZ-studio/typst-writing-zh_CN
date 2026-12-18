@@ -17,7 +17,7 @@
 // 缺字体时先安装再编译，或改回 source，不要静默替换成别的字体）。
 #let FONTSET = "source" // 思源版标记：供 typst_lint.py 按 source 分支校验
 #let S-SERIF = ("Source Han Serif SC",) // 思源宋体：正文用 Regular，标题/小标宋用 Medium/Bold（本机已补齐全字重）
-#let S-SANS = ("Source Han Sans",) // 思源黑体：标题/强调用 Medium（本机真实字重齐全）
+#let S-SANS = ("Source Han Sans",) // 思源黑体：标题用 SemiBold/Bold、强调用 Bold（本机真实字重齐全）
 #let F-BODY = ((name: "Times New Roman", covers: "latin-in-cjk"), ..S-SERIF) // 正文恢复思源宋体 Regular
 #let F-HEI = S-SANS
 #show raw: set text(font: ("DejaVu Sans Mono", "Consolas", "Source Han Sans")) // 等宽优先，中文回退真实思源黑体
@@ -57,13 +57,15 @@
   // ---------- 标题 ----------
   set heading(numbering: "1.1")
   set math.equation(numbering: "(1)")
-  show heading: set text(font: F-HEI, weight: "medium")
+  show heading: set text(font: F-HEI, weight: 600)  // 二/三级标题：黑体 SemiBold
+  show heading.where(level: 1): set text(weight: 700) // 一级标题：黑体 Bold
   show heading: set text(cjk-latin-spacing: none)
   // 需要“每章另起一页”时取消下一行注释：
   // show heading.where(level: 1): it => { pagebreak(weak: true); it }
 
   // 中文粗体：宋体没有粗体字形，改用黑体承担强调
-  show strong: set text(font: F-HEI)
+  show strong: set strong(delta: 0) // strong 默认 delta 300 会叠加出 Heavy 900，显式归零
+  show strong: set text(font: F-HEI, weight: 700) // 强调：黑体 Bold，与正文宋体 400 可辨
 
   // ---------- 图表 ----------
   show figure.where(kind: table): set figure.caption(position: top)
@@ -103,7 +105,7 @@
     #align(center)[
       #text(size: 12pt, fill: luma(80))[#org]
       #v(1.2cm)
-      #text(size: 26pt, weight: "medium")[#title]
+      #text(size: 26pt, weight: 700)[#title] // 封面标题：宋体 Bold
       #if subtitle != none {
         v(0.6em)
         text(size: 15pt, fill: luma(60))[#subtitle]
@@ -121,7 +123,7 @@
   // ---------- 摘要 ----------
   if abstract != none {
     page(header: none, numbering: none)[
-      #align(center)[#text(size: 16pt, weight: "medium")[摘　要]]
+      #align(center)[#text(size: 16pt, weight: 700)[摘　要]] // 节级大标题：宋体 Bold
       #v(0.8em)
       #abstract
       #if keywords.len() > 0 {
@@ -138,7 +140,7 @@
   // ---------- 目录（罗马数字，无页眉） ----------
   set page(numbering: "i")
   counter(page).update(1)
-  align(center)[#text(size: 16pt, weight: "medium")[目　录]]
+  align(center)[#text(size: 16pt, weight: 700)[目　录]] // 节级大标题：宋体 Bold
   v(0.6em)
   outline(title: none, depth: 2)
   pagebreak()

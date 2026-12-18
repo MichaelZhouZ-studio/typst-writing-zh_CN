@@ -16,7 +16,7 @@
 // 缺字体时先安装再编译，或改回 source，不要静默替换成别的字体）。
 #let FONTSET = "source" // 思源版标记：供 typst_lint.py 按 source 分支校验
 #let S-SERIF = ("Source Han Serif SC",) // 思源宋体：正文用 Regular，标题/小标宋用 Medium/Bold（本机已补齐全字重）
-#let S-SANS = ("Source Han Sans",) // 思源黑体：标题/强调用 Medium（本机真实字重齐全）
+#let S-SANS = ("Source Han Sans",) // 思源黑体：标题用 SemiBold/Bold、强调用 Bold（本机真实字重齐全）
 #let F-BODY = ((name: "Times New Roman", covers: "latin-in-cjk"), ..S-SERIF) // 正文恢复思源宋体 Regular
 #let F-HEI = S-SANS
 #show raw: set text(font: ("DejaVu Sans Mono", "Consolas", "Source Han Sans")) // 等宽优先，中文回退真实思源黑体
@@ -51,13 +51,15 @@
 
   set heading(numbering: "1.1")
   set math.equation(numbering: "(1)")
-  show heading: set text(font: F-HEI, weight: "medium")
+  show heading: set text(font: F-HEI, weight: 600)  // 二/三级标题：黑体 SemiBold
+  show heading.where(level: 1): set text(weight: 700) // 一级标题：黑体 Bold
   show heading: set text(cjk-latin-spacing: none)
   show heading.where(level: 1): set text(size: 13pt)
   show heading.where(level: 2): set text(size: 11.5pt)
   show heading.where(level: 3): set text(size: 10.5pt)
 
-  show strong: set text(font: F-HEI)
+  show strong: set strong(delta: 0) // strong 默认 delta 300 会叠加出 Heavy 900，显式归零
+  show strong: set text(font: F-HEI, weight: 700) // 强调：黑体 Bold，与正文宋体 400 可辨
 
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.caption: set text(size: 9pt)
@@ -67,7 +69,7 @@
 
   // ---------- 标题区 ----------
   align(center)[
-    #text(size: 18pt, weight: "medium")[#title]
+    #text(size: 18pt, weight: 700)[#title] // 封面文件标题：宋体 Bold
   ]
   v(0.8em)
   align(center)[
@@ -108,7 +110,7 @@
 )[
   #thm-counter.step()
   #set par(first-line-indent: 0em)
-  #text(weight: "medium")[定理 #context thm-counter.display()：] #body
+  #text(weight: 700)[定理 #context thm-counter.display()：] #body // 定理标签：强调 Bold
 ]
 
 #let proof(body) = block(

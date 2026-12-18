@@ -97,15 +97,15 @@
 #show raw: set text(font: ("DejaVu Sans Mono", "Consolas", "Source Han Sans")) // 代码/raw 等宽候选
 
 #let W-BODY  =  400  // 正文：思源宋体 Regular
-#let W-TITLE =  500  // 大标题：思源宋体 Medium
-#let W-H1    =  500  // 一级：思源黑体 Medium
-#let W-H2    =  500  // 二级：思源黑体 Medium
-#let W-H3    =  400  // 三级：黑 Regular
-#let W-H4    =  300  // 四级：黑 Light
+#let W-TITLE =  700  // 大标题：思源宋体 Bold
+#let W-H1    =  700  // 一级：思源黑体 Bold
+#let W-H2    =  600  // 二级：思源黑体 SemiBold
+#let W-H3    =  600  // 三级：黑 SemiBold
+#let W-H4    =  500  // 四级：黑 Medium（黑体族差异 + 字号区分，Light 太细）
 #let W-FANG  =  400  // 落款/仿宋位：思源宋体 Regular
-#let W-LABEL =  500  // 页脚标题 / 目录一级：黑 Medium
+#let W-LABEL =  600  // 页脚标题 / 目录一级条目：黑 SemiBold（普通条目宋体 400，不全粗）
 // 字重层级克制：正文与目录条目 Regular；大标题与一级标题 Medium；
-// 二级 Medium、三级 Regular、四级 Light；不使用 Heavy/Bold，也不让目录全粗。
+// 二级 SemiBold、三级 SemiBold、四级 Medium；大标题/一级用 Bold 700，禁止 Heavy 900；目录普通条目保持宋体 Regular。
 
 // ---------- 字体缺失检测 ----------
 // Typst 语言层没有枚举本机字体的 API（0.15 的 text 下没有 fonts 字段），模板内无法自检；
@@ -166,7 +166,7 @@
   let latin = (name: "Times New Roman", covers: "latin-in-cjk")
   let fs-latin = (latin, ..F-FANG)
 
-  // 各级标题：字体、字号、字重、行高系数（一级三号、二级四号、三级和四级小四）
+  // 各级标题：字体、字号、字重、行高系数（一级三号 Bold、二级四号 SemiBold、三级小四 SemiBold、四级小四 Medium）
   let heading-defs = (
     (font: F-HEI, size: zh(3), weight: W-H1, ratio: sans-r),
     (font: F-HEI, size: zh(4), weight: W-H2, ratio: sans-r),
@@ -280,7 +280,7 @@
     show outline.entry: set block(above: 13.6pt, below: 13.6pt)
     show outline.entry.where(level: 1): set block(above: 24pt, below: 13.6pt)
     show outline.entry: it => {
-      // 一级条目 思源黑体 Medium；三级条目 思源黑体 Regular；其余 思源黑体 Regular
+      // 一级条目 思源黑体 SemiBold；其余条目 思源宋体 Regular（整页不全粗）
       let f = if it.level == 1 { F-HEI } else { F-BODY }
       let w = if it.level == 1 { W-LABEL } else { W-BODY }
       link(it.element.location(), text(font: f, weight: w, it.indented(it.prefix(), it.inner(), gap: 0pt)))

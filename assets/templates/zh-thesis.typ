@@ -34,10 +34,10 @@
 #let SRC-HEI  =  S-SANS            // 方正黑体_GBK
 #let SRC-KAI  =  S-SERIF      // 楷体位→思源宋体 Regular
 #let SRC-FANG =  S-SERIF      // 仿宋位→思源宋体 Regular
-#let SRC-XBS  =  S-SERIF      // 封面小标宋位→思源宋体 Medium
+#let SRC-XBS  =  S-SERIF      // 封面小标宋位→思源宋体 Bold
 
 // 加粗位：方正各体只有 400 一档（靠换黑体区分）；思源分支用真实 bold 字重
-#let W-EMPH =  "medium" // 思源黑体 Medium，避免各级标题全 Bold
+#let W-EMPH =  "bold" // 标题/强调：思源黑体 Bold 700（与正文宋体 400 明确分层）
 
 // 仿宋字段块：拉丁字母与数字交给 Times New Roman
 #let TNR = (name: "Times New Roman", covers: "latin-in-cjk")
@@ -164,6 +164,7 @@
     first-line-indent: (amount: 2em, all: true),
   )
   set heading(numbering: thesis-numbering)
+  show strong: set strong(delta: 0) // strong 默认 delta 300 叠加绝对字重会出 Heavy 900，归零
   show strong: set text(font: SRC-HEI, weight: W-EMPH)
   show emph: set text(font: SRC-KAI)
 
@@ -226,9 +227,9 @@
   page(header: none, footer: none, numbering: none)[
     #set align(center)
     #v(0.8cm)
-    #text(size: SZ.xiaochu, font: SRC-XBS, tracking: 0.08em)[#school]
+    #text(size: SZ.xiaochu, font: SRC-XBS, weight: 700, tracking: 0.08em)[#school]
     #v(0.35em)
-    #text(size: SZ.xiaoer, font: SRC-XBS, tracking: 0.12em)[#thesis-name]
+    #text(size: SZ.xiaoer, font: SRC-XBS, weight: 700, tracking: 0.12em)[#thesis-name]
     #v(2.4cm)
     #text(size: SZ.er, font: SRC-HEI, weight: W-EMPH)[#title]
     #v(2.0cm)
