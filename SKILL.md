@@ -340,7 +340,7 @@ Typst 是编程排版语言，能用代码知道位置和尺寸，就不该退�
 12. [12-版式设计](references/12-版式设计.md)：设计五步、杂志/瑞士主题 token、双版本并存目录（顶层思源默认 / classic/ 自用）与字族映射、字号音阶、行长行高、8pt 网格、版式骨架库、反模式、打磨与评审、Typst 版式坑。
 
 模板：`assets/templates/zh-report.typ`（技术报告）、`zh-standard.typ`（标准文书）、`zh-paper.typ`（学术论文）、`zh-slides.typ`（幻灯片）、`zh-thesis.typ`（学位论文）、`zh-magazine.typ`（电子杂志长文）、`zh-swiss-slides.typ`（瑞士风幻灯片）。
-脚本：`scripts/typst_build.py`（编译/导出 PNG）、`scripts/typst_lint.py`（中文排版预检）。
+脚本：`scripts/typst_build.py`（编译/导出 PNG）、`scripts/typst_lint.py`（中文排版预检）、`scripts/typst_doctor.py`（环境与字体体检，只读）。
 
 **标准文书模板（`zh-standard.typ`）速用**：在文件顶部调用 `#show: standard.with(title: ..., issuer: ..., doc-number: ..., recipient: ..., signer: ..., date: ..., footer-style: ...)`，正文直接用 `= / == / === / ====` 写一至四级标题（编号“一、/（一）/1./（1）”由模板生成，不要手打）；**新建文档先问用户页脚样式**：`footer-style: "file"`（小五黑体文档标题 + 小五楷体“第 x 页 共 x 页”）或 `"gb"`（四号宋体“— x —”，单页居右、双页居左）。`title` 含 `#linebreak()` 时必须另给 `doc-title` 传不含换行的纯文本标题。字体双版本：顶层 `assets/templates/zh-standard.typ` 是思源版（思源宋体 + 思源黑体，可商用，默认），`assets/templates/classic/zh-standard.typ` 是方正原版（书宋/小标宋/兰亭中黑/黑体/楷体/仿宋，个人自用）；两版都需 Times New Roman；缺字体版式会偏，交付前用 `python scripts/typst_lint.py assets/templates/zh-standard.typ` 或 `.../classic/zh-standard.typ` 检查；依赖 `@preview/pointless-size:0.1.2`（字号用 `zh(n)` 映射，见 [03](references/03-中文排版.md) §2.7）。完整说明与参数表见 [10-范例库](references/10-范例库.md) §4。
 

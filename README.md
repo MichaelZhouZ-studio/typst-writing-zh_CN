@@ -38,7 +38,7 @@
 | 主技能文件 | [`SKILL.md`](SKILL.md) | 五条原则、任务路由表、最小可用骨架、三模式速查、中文排版默认值、十条硬规则、六步工作流、报错急救表、包选型、交付前检查清单 |
 | 专题参考（12 份） | [`references/`](references/) | 从语言语法到版式设计与编译排错，按需查阅，不必通读 |
 | 中文模板（7 套） | [`assets/templates/`](assets/templates/) | 均可直接编译，改内容即用；含学位论文、电子杂志长文、瑞士风幻灯片 |
-| 辅助脚本（2 个） | [`scripts/`](scripts/) | 编译导出、中文排版预检 |
+| 辅助脚本（3 个） | [`scripts/`](scripts/) | 编译导出、中文排版预检、环境与字体体检 |
 
 ## 安装
 
@@ -108,7 +108,7 @@ python scripts/typst_lint.py chapters/*.typ --strict   # WARN 也视为失败
 python scripts/typst_lint.py 文档.typ --no-fonts       # 跳过字体安装检查
 ```
 
-两个脚本的退出码一致：`0` 成功 / 通过，`1` 编译失败或有 ERROR，`2` 参数或环境错误。
+`typst_build.py` 与 `typst_lint.py` 的退出码一致：`0` 成功 / 通过，`1` 编译失败或有 ERROR，`2` 参数或环境错误。`typst_doctor.py` 只读体检，退出码 `0` 完成 / `2` 参数错误。体检示例：`python scripts/typst_doctor.py`。
 
 # 内容、配置要求与协议说明
 
@@ -161,13 +161,14 @@ typst-writing/
 │   └── templates/            # 7 套中文模板 + refs.bib
 └── scripts/
     ├── typst_build.py        # 编译 PDF / 导出 PNG
-    └── typst_lint.py         # 中文排版预检
+    ├── typst_lint.py         # 中文排版预检
+    └── typst_doctor.py       # 环境与字体体检（只读）
 ```
 
 ## 环境要求
 
 - **Typst**：0.13–0.15，示例按 0.15.2 验证。安装 `typst` CLI，或用 `pip install typst` 走 Python 回退。
-- **Python 3.9+**：仅运行 `scripts/` 下的两个脚本时需要。
+- **Python 3.9+**：仅运行 `scripts/` 下的三个脚本时需要。
 - **字体**：模板双版本并存——顶层 `assets/templates/` 是思源字族版（思源宋体/黑体，SIL OFL 1.1 可商用；可能商用或无法询问时默认用它），`assets/templates/classic/` 是同名的原方正字族版（仅个人自用，商用需另行授权；不得删除或覆盖）。思源缺失时安装：思源黑体 https://github.com/adobe-fonts/source-han-sans 、思源宋体 https://github.com/adobe-fonts/source-han-serif ；Noto Sans SC / Noto Serif SC 族名不同、不能顶替思源。**建议安装完整思源宋体字重（Regular/Medium/Bold）：系统常只带 Heavy(900)，会使正文整篇发黑并回退文楷；可解压 [09_SourceHanSerifSC.zip](https://github.com/adobe-fonts/source-han-serif/releases) 后设 `TYPST_FONT_PATHS=<字体目录>` 再编译，用 `python scripts/typst_doctor.py` 自检字重。**详见各模板头部注释与 [03-中文排版](references/03-中文排版.md) §2.1。
 - **网络**：首次编译使用 `@preview` 包（如标准文书模板的 `pointless-size:0.1.2`）需要联网拉取，之后走本地缓存。
 

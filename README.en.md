@@ -36,7 +36,7 @@ Scenarios covered: course papers, academic papers, technical reports, theses, ma
 | Main skill file | [`SKILL.md`](SKILL.md) | Five principles, task routing table, minimal starter, three-mode cheat sheet, Chinese typography defaults, ten hard rules, six-step workflow, error first-aid table, package selection, pre-delivery checklist |
 | Topic references (12) | [`references/`](references/) | From syntax to layout design and debugging; read on demand, not cover to cover |
 | Chinese templates (7) | [`assets/templates/`](assets/templates/) | All compile as-is; replace the content and go — including thesis, magazine-style long read, and Swiss-style slides |
-| Helper scripts (2) | [`scripts/`](scripts/) | Build/export and pre-compile typography lint |
+| Helper scripts (3) | [`scripts/`](scripts/) | Build/export, pre-compile typography lint, and environment/font checkup |
 
 ## Installation
 
@@ -97,7 +97,7 @@ python scripts/typst_lint.py chapters/*.typ --strict   # treat WARN as failure
 python scripts/typst_lint.py doc.typ --no-fonts        # skip font-installation check
 ```
 
-Both scripts use the same exit codes: `0` success / pass, `1` compile failure or ERROR, `2` bad arguments or environment.
+`typst_build.py` and `typst_lint.py` share exit codes: `0` success / pass, `1` compile failure or ERROR, `2` bad arguments or environment. `typst_doctor.py` is read-only: `0` checkup done / `2` bad arguments. Run it with `python scripts/typst_doctor.py`.
 
 ## Typst tutorial
 
@@ -154,13 +154,14 @@ typst-writing/
 │   └── templates/            # 7 Chinese templates + refs.bib
 └── scripts/
     ├── typst_build.py        # Compile to PDF / export PNG
-    └── typst_lint.py         # Chinese typography lint
+    ├── typst_lint.py         # Chinese typography lint
+    └── typst_doctor.py       # Environment & font checkup (read-only)
 ```
 
 ## Requirements
 
 - **Typst**: 0.13–0.15; examples verified on 0.15.2. Install the `typst` CLI, or use the Python fallback via `pip install typst`.
-- **Python 3.9+**: only needed to run the two scripts in `scripts/`.
+- **Python 3.9+**: only needed to run the three scripts in `scripts/`.
 - **Fonts**: templates come in two coexisting versions — top-level `assets/templates/` holds the seven Source Han templates (SIL OFL 1.1, commercial-OK; default when commercial use is possible or no answer is given), while `assets/templates/classic/` keeps the same seven original Founder/Fangzheng templates (personal use only). Never delete or overwrite the classic/ templates. If Source Han is missing, install from https://github.com/adobe-fonts/source-han-sans and https://github.com/adobe-fonts/source-han-serif — Noto Sans SC / Noto Serif SC have different family names and cannot substitute. **Install the full Source Han Serif weight set (Regular/Medium/Bold): systems often ship only Heavy(900), which makes body text too black and falls back to WenKai; unzip [09_SourceHanSerifSC.zip](https://github.com/adobe-fonts/source-han-serif/releases), set `TYPST_FONT_PATHS=<font-dir>` before compiling, and check weights with `python scripts/typst_doctor.py`.** See each template header and [03-中文排版](references/03-中文排版.md) §2.1.
 - **Network**: the first compile that uses a `@preview` package (such as `pointless-size:0.1.2` for the standard-document template) downloads it; later compiles use the local cache.
 
