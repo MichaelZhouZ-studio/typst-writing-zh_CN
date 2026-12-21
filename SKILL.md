@@ -326,6 +326,8 @@ Typst 是编程排版语言，能用代码知道位置和尺寸，就不该退�
 
 版本会变，引用前先查 [Universe](https://typst.app/universe) 或 [08-包与生态](references/08-包与生态.md)。
 
+**遇到没排过的体裁，先上 Universe 学思想**：拿到没写过的体裁（课程表、社媒卡、笔记、简历、海报……），先去 [Typst Universe](https://typst.app/universe) 搜 2–3 个同类模板，通读其组件拆解（怎么分栏、怎么定色、怎么做封面），取其版式思想；然后按本 skill 的内核（双字族版本、语义 token、字位函数、行距网格）独立实现——**学思想不抄代码**，既避免许可问题，也保证风格与仓库一致。学习来源与许可判断见 `LICENSE` 来源表。
+
 ## 交付前检查清单
 
 - [ ] `typst compile` 零 error；warning 已逐条判断（字体、引用、收敛）。

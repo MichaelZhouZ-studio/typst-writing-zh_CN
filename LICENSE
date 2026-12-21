@@ -52,6 +52,10 @@ SOFTWARE.
 | pkuthss-typst | https://github.com/pku-typst/pkuthss-typst | MIT | `zh-thesis.typ` 参考其学位论文结构（封面 / 版权声明 / 中英文摘要 / 目录 / 章节 / 致谢 / 文献的顺序），Typst 代码为独立编写，未复制其源码 |
 | guizang-ppt-skill | https://github.com/op7418/guizang-ppt-skill | AGPL-3.0 | `references/12-版式设计.md`、`zh-magazine.typ`、`zh-swiss-slides.typ` 参考其版式方法论（杂志 5 主题 / 瑞士 4 主题的划分、S01–S22 版式编号、版式锁与校验思路）；未复制其源代码或文档原文 |
 | huashu-design | https://github.com/alchaincyf/huashu-design | MIT | `references/12-版式设计.md` 参考其排印推理、字号音阶、行长行高联动与评审清单等方法；未复制其源代码 |
+| chengsi | https://github.com/zhaozigu/typst-chengsi-template | 见其仓库 | `zh-notebook.typ` 参考其主题字典与定理/证明环境组织思想；Typst 代码独立编写，未复制其源码 |
+| lambda-notes | https://github.com/cecco25/lambda-notes | 见其仓库 | `zh-notebook.typ` / `references/12-版式设计.md` §6.11 参考其 note/callout 卡片结构思想（左色条+浅底+标题分隔）；代码独立实现 |
+| neat-timetable | https://github.com/AndrewVoynov/neat-timetable | AGPL-3.0 | `zh-timetable.typ` 仅参考其"节次×星期网格+色块单元格"的通用排印思想；未复制、未翻译其源代码，骨架独立实现 |
+| rewind-note | https://github.com/ri-nai/typst-rednote | 见其仓库 | `zh-social-card.typ` 参考其社媒笔记体裁（封面组件、高亮文本、卡片页脚）思想；代码独立实现 |
 | GB/T 7714 等信息与文献标准 | — | 标准文本本身受版权保护，不随本仓库分发 | 仅引用标准编号与格式要求 |
 
 关于 guizang-ppt-skill（AGPL-3.0）的特别说明：本仓库对它的使用限于方法论层面的
