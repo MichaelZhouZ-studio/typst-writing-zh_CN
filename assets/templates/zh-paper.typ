@@ -1,12 +1,12 @@
 // ============================================================
-// 思源版（默认/商用）：本目录为顶层默认模板，与 classic/ 自用版并存，勿互相覆盖。
+// 思源版（可商用）：本目录为顶层思源字族模板，与 classic/ 方正版自用并存，勿互相覆盖；选版按 SKILL.md 工作流第 0 步。
 // 字体策略：只用 Source Han Serif SC / Source Han Sans SC（候选列表含无后缀 / CN 写法）。
 // 字族降级：原 FZ 书宋/仿宋/小标宋/楷体 → Source Han Serif SC Regular；
 //   原 FZ 黑体/兰亭黑 EL/R/M/DB → Source Han Sans SC（Light/Regular/Medium/Bold）。
 //   思源无楷体/仿宋/小标宋/兰亭黑字族，统一用宋体常规或黑体字重替代，
 //   绝不伪造思源楷体/仿宋族名，也不混入 SimSun / SimHei 等系统字体。
 // 字号：@preview/pointless-size:0.1.2 的 zh(n)，版本不变。
-// assets/templates/classic/ 是个人自用版（本地字族，可能不适用于商用）；本目录为默认可商用版。
+// assets/templates/classic/ 是个人自用版（本地字族，可能不适用于商用）；本目录为可商用版。
 // ============================================================
 // 中文学术论文模板 · Typst 0.15
 // 编译：typst compile zh-paper.typ

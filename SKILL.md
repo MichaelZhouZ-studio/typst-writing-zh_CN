@@ -58,7 +58,7 @@ Typst 把「标记语言 + 脚本语言 + 数学排版」合成一套系统：�
 #set text(
   lang: "zh",
   region: "CN",
-  font: ("Source Han Serif", "Source Han Serif SC"),  // 思源宋体（可商用，默认）；方正自用可换 "FZShuSong-Z01"
+  font: ("Source Han Serif", "Source Han Serif SC"),  // 思源宋体（可商用）；方正自用（本机偏好）可换 "FZShuSong-Z01"，选版见工作流第 0 步
   size: 10.5pt,
 )
 #set par(
@@ -98,7 +98,7 @@ Typst 把「标记语言 + 脚本语言 + 数学排版」合成一套系统：�
 如@tab:demo 所示，数据符合预期。
 ```
 
-这份骨架没有封面、目录和文献；需要完整成品时，**双版本并存**：顶层 `assets/templates/` 是同名 7 套思源字族版（可商用，默认），`assets/templates/classic/` 是原方正字族版（个人自用）。两个版本都不得删除或互相覆盖；选择规则见工作流第 0 步；字族映射见 [03-中文排版](references/03-中文排版.md) §2.1 与 [12-版式设计](references/12-版式设计.md) §3。
+这份骨架没有封面、目录和文献；需要完整成品时，**双版本并存**：顶层 `assets/templates/` 是同名 7 套思源字族版（可商用），`assets/templates/classic/` 是原方正字族版（个人自用）。两个版本都不得删除或互相覆盖；**选版按工作流第 0 步（本机自用默认方正版；全新部署先探测字体，无方正字体则思源版）**；字族映射见 [03-中文排版](references/03-中文排版.md) §2.1 与 [12-版式设计](references/12-版式设计.md) §3。
 
 ## 三模式速查
 
@@ -175,15 +175,28 @@ Typst 把「标记语言 + 脚本语言 + 数学排版」合成一套系统：�
 
 ## 工作流（照做，不要跳步）
 
-### 0. 首次调用：先问「自用」还是「可能商用」（定字族分支）
+### 0. 首次调用：按部署来源定字族分支
 
-模板按目录分双版本并存，选的是**文件**而不是改字体参数：
+模板按目录分双版本并存，选的是**文件**而不是改字体参数：顶层 `assets/templates/` 是思源字族版（SIL OFL 1.1 可商用），`assets/templates/classic/` 是方正字族版（仅个人非商业自用，商用需另行授权）。**两个场景的默认刚好相反，先判部署来源，不要凭空套用某一个"默认"：**
 
-- **日常自用 → `assets/templates/classic/`**（原方正字族版，仅限个人非商业自用，商用需另行取得方正授权）。
-- **可能商用 → 顶层 `assets/templates/`**（思源字族版，SIL OFL 1.1 开源可商用）——**默认**。
-- **无法询问或用户未回答 → 一律用默认顶层 `assets/templates/` 思源版**，不要自行改用 classic/ 方正版。
-- **本机用户长期偏好（2026-12-21 明确要求）**：在这台机器上为本机用户本人制作文档时，直接用 `assets/templates/classic/` 的方正字族模板，不要用思源字族版；此偏好仅限用户本机自用，不改变对外交付/可商用的默认规则。
-- **不得删除或覆盖 classic/ 方正模板**；两版同名并存，分别维护；classic/ 与文件名保持中性，字族授权说明写在文件内部头注。
+| 部署来源 | 判定 | 字族分支 |
+|---|---|---|
+| **本机长期自用** | 已确认是本人在本机持续自用、字体环境已知（本机偏好，2026-12-21 明确） | **直接用 `assets/templates/classic/` 方正版**，不必每次询问 |
+| **从 GitHub 全新部署** | 刚 clone / 下载、换机器、或来源与字体环境不明 | **先探测 + 询问，默认思源版**（见下） |
+
+**从 GitHub 全新部署的判定步骤：**
+
+1. 先跑 `python scripts/typst_doctor.py`（或 `typst fonts`）读取本机是否装有对应方正字族，并确认用途（自用 / 可能商用）；
+2. 按结果分支：
+   - **可能商用 / 对外交付** → 顶层 `assets/templates/` 思源版（方正商用需另行授权）。
+   - **自用且本机有对应方正字族** → `assets/templates/classic/` 方正版。
+   - **自用但本机无对应方正字族** → 顶层 `assets/templates/` 思源版（硬用方正版会豆腐块回退）。
+   - **无法询问 / 用户未回答 / 探测不出** → 顶层 `assets/templates/` 思源版（安全默认），不要自行改用 classic/。
+
+**通用约束：**
+
+- 本机自用的方正版默认仅限本人非商业自用；同一场景若改为对外交付 / 商用，按上表切换到思源版。
+- 不得删除或覆盖 classic/ 方正模板；两版同名并存，分别维护；classic/ 与文件名保持中性，字族授权说明写在文件内部头注。
 - 缺思源字体时引导安装：思源黑体 <https://github.com/adobe-fonts/source-han-sans>、思源宋体 <https://github.com/adobe-fonts/source-han-serif>（Noto Sans SC / Noto Serif SC 与思源同源但族名不同，不能顶替）。
 - 交付前跑字体检查：`python scripts/typst_lint.py assets/templates/<模板>.typ`（顶层思源版）或 `python scripts/typst_lint.py assets/templates/classic/<模板>.typ`（classic 自用版）。
 
@@ -320,7 +333,7 @@ Typst 是编程排版语言，能用代码知道位置和尺寸，就不该退�
 - [ ] 页眉页脚、封面、目录、页码（罗马/阿拉伯）正确。
 - [ ] 程序化检查已通过（编译无 error、`assert`/`measure`/`query` 或布局脚本全部通过）；交付前逐页看过 PNG，无溢出、无孤行、无图表错位（不要每改一字都重新截图）。
 - [ ] 版式：只用一个主题/单锚点色；字号层级 ≤ 5 档且眯眼测试主角正确；正文行长 22–38 字、行高与行长匹配；间距落在同一 8pt 阶梯；无渐变/圆角/投影/每页三卡等反模式（见 [12-版式设计](references/12-版式设计.md) §10）。
-- [ ] 字体双版本：所用模板版本与需求一致（默认顶层 `assets/templates/` 思源版；本机用户自用按偏好直接用 `assets/templates/classic/` 方正版；其他明确自用才用 classic/）；classic/ 方正模板未被删除或覆盖；思源版只用 Source Han 族名、不混系统字体，方正版保留原方正族名与版式；方正版仿宋_GBK 字块里的英文/字母走 Times New Roman；`strong` / `emph` 在方正版靠换字族、在思源版可用真实字重，不用假粗斜。
+- [ ] 字体双版本：所用模板版本与工作流第 0 步的部署来源判定一致（本机长期自用 → `assets/templates/classic/` 方正版；从 GitHub 全新部署 → 先探测字体 + 询问，无方正字体或可能商用用顶层思源版）；classic/ 方正模板未被删除或覆盖；思源版只用 Source Han 族名、不混系统字体，方正版保留原方正族名与版式；方正版仿宋_GBK 字块里的英文/字母走 Times New Roman；`strong` / `emph` 在方正版靠换字族、在思源版可用真实字重，不用假粗斜。
 - [ ] 源文件无 `TODO`、占位文字、注释掉的旧版本。
 - [ ] 交付物包含 PDF、源文件、字体/包版本说明。
 
@@ -342,7 +355,7 @@ Typst 是编程排版语言，能用代码知道位置和尺寸，就不该退�
 模板：`assets/templates/zh-report.typ`（技术报告）、`zh-standard.typ`（标准文书）、`zh-paper.typ`（学术论文）、`zh-slides.typ`（幻灯片）、`zh-thesis.typ`（学位论文）、`zh-magazine.typ`（电子杂志长文）、`zh-swiss-slides.typ`（瑞士风幻灯片）。
 脚本：`scripts/typst_build.py`（编译/导出 PNG）、`scripts/typst_lint.py`（中文排版预检）、`scripts/typst_doctor.py`（环境与字体体检，只读）。
 
-**标准文书模板（`zh-standard.typ`）速用**：在文件顶部调用 `#show: standard.with(title: ..., issuer: ..., doc-number: ..., recipient: ..., signer: ..., date: ..., footer-style: ...)`，正文直接用 `= / == / === / ====` 写一至四级标题（编号“一、/（一）/1./（1）”由模板生成，不要手打）；**新建文档先问用户页脚样式**：`footer-style: "file"`（小五黑体文档标题 + 小五楷体“第 x 页 共 x 页”）或 `"gb"`（四号宋体“— x —”，单页居右、双页居左）。`title` 含 `#linebreak()` 时必须另给 `doc-title` 传不含换行的纯文本标题。字体双版本：顶层 `assets/templates/zh-standard.typ` 是思源版（思源宋体 + 思源黑体，可商用，默认），`assets/templates/classic/zh-standard.typ` 是方正原版（书宋/小标宋/兰亭中黑/黑体/楷体/仿宋，个人自用）；两版都需 Times New Roman；缺字体版式会偏，交付前用 `python scripts/typst_lint.py assets/templates/zh-standard.typ` 或 `.../classic/zh-standard.typ` 检查；依赖 `@preview/pointless-size:0.1.2`（字号用 `zh(n)` 映射，见 [03](references/03-中文排版.md) §2.7）。完整说明与参数表见 [10-范例库](references/10-范例库.md) §4。
+**标准文书模板（`zh-standard.typ`）速用**：在文件顶部调用 `#show: standard.with(title: ..., issuer: ..., doc-number: ..., recipient: ..., signer: ..., date: ..., footer-style: ...)`，正文直接用 `= / == / === / ====` 写一至四级标题（编号“一、/（一）/1./（1）”由模板生成，不要手打）；**新建文档先问用户页脚样式**：`footer-style: "file"`（小五黑体文档标题 + 小五楷体“第 x 页 共 x 页”）或 `"gb"`（四号宋体“— x —”，单页居右、双页居左）。`title` 含 `#linebreak()` 时必须另给 `doc-title` 传不含换行的纯文本标题。字体双版本：顶层 `assets/templates/zh-standard.typ` 是思源版（思源宋体 + 思源黑体，可商用），`assets/templates/classic/zh-standard.typ` 是方正原版（书宋/小标宋/兰亭中黑/黑体/楷体/仿宋，个人自用）；选版按工作流第 0 步；两版都需 Times New Roman；缺字体版式会偏，交付前用 `python scripts/typst_lint.py assets/templates/zh-standard.typ` 或 `.../classic/zh-standard.typ` 检查；依赖 `@preview/pointless-size:0.1.2`（字号用 `zh(n)` 映射，见 [03](references/03-中文排版.md) §2.7）。完整说明与参数表见 [10-范例库](references/10-范例库.md) §4。
 
 ## 官方与社区资料
 
