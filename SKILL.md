@@ -99,7 +99,7 @@ Typst 把「标记语言 + 脚本语言 + 数学排版」合成一套系统：�
 如@tab:demo 所示，数据符合预期。
 ```
 
-这份骨架没有封面、目录和文献；需要完整成品时，**双版本并存**：顶层 `assets/templates/` 是同名 7 套思源字族版（可商用），`assets/templates/classic/` 是原方正字族版（个人自用）。两个版本都不得删除或互相覆盖；**选版按工作流第 0 步（本机自用默认方正版；全新部署先探测字体，无方正字体则思源版）**；字族映射见 [03-中文排版](references/03-中文排版.md) §2.1 与 [12-版式设计](references/12-版式设计.md) §3。
+这份骨架没有封面、目录和文献；需要完整成品时，**双版本并存**：顶层 `assets/templates/` 是同名 10 套思源字族版（可商用），`assets/templates/classic/` 是原方正字族版（个人自用）。两个版本都不得删除或互相覆盖；**选版按工作流第 0 步（本机自用默认方正版；全新部署先探测字体，无方正字体则思源版）**；字族映射见 [03-中文排版](references/03-中文排版.md) §2.1 与 [12-版式设计](references/12-版式设计.md) §3。
 
 ## 三模式速查
 
@@ -281,8 +281,11 @@ Typst 是编程排版语言，能用代码知道位置和尺寸，就不该退�
 | 想做的成品 | 直接改这份模板 | 设计规则 |
 |---|---|---|
 | 电子杂志风长文 / 年度报告 / 深度特稿 | `assets/templates/zh-magazine.typ` | 5 套暖纸主题、宋体位标题与正文 + 黑体位标签（顶层思源默认 / classic/ 自用版并存）、数据大字报、大引用、三/四栏栅格、页脚 chrome；见 12 §2.1、§6 |
-| 瑞士国际主义风 16:9 幻灯片 | `assets/templates/zh-swiss-slides.typ` | 960×540pt、单锚点色 4 预设、黑体单族双版本：顶层思源黑体版（默认）/ classic/ 兰亭黑自用版、直角纯色、S01–S21 登记骨架、页眉页脚 chrome；见 12 §2.2、§6.10 |
-| 学位论文初稿 | `assets/templates/zh-thesis.typ` | 封面/声明/中英文摘要/目录/章节正文/致谢/GB/T 7714 文献；黑宋混排双版本：顶层思源版（默认）/ classic/ 方正原版 + 仿宋块 Times；见 12 §6.9 |
+| 瑞士国际主义风 16:9 幻灯片 | `assets/templates/zh-swiss-slides.typ` | 960×540pt、单锚点色 4 预设、黑体单族双版本：顶层思源黑体版（可商用）/ classic/ 兰亭黑自用版、直角纯色、S01–S21 登记骨架、页眉页脚 chrome；见 12 §2.2、§6.10 |
+| 学位论文初稿 | `assets/templates/zh-thesis.typ` | 封面/声明/中英文摘要/目录/章节正文/致谢/GB/T 7714 文献；黑宋混排双版本：顶层思源版（可商用）/ classic/ 方正原版 + 仿宋块 Times；见 12 §6.9 |
+| 学习笔记 / 课程讲义 / 读书笔记 | `assets/templates/zh-notebook.typ` | 定理/定义/证明环境、笔记卡、概念卡、复习自测卡、章扉；3 套主题；双字族版本；组件细节见 [13-测验与练习](references/13-测验与练习.md) §5 与 12 §6.11 |
+| 课程表 / 值班表 / 周计划 | `assets/templates/zh-timetable.typ` | A4 横版节次网格、课程类型色块、图例；`COURSES`/`SLOTS`/`DAYS` 数据驱动；双字族版本 |
+| 小红书风知识卡 / 要点卡 | `assets/templates/zh-social-card.typ` | 3:5 一页一卡：封面组件、编号胶囊标题、要点卡、页脚 chrome；3 套主题；PNG 导出即发 |
 
 **设计反模式（见到就改）**：顶部中文大标题居中；kicker 与标题左右并排；每一页都是“标题 + 三张圆角卡”；渐变 / 发光 / 投影 / 圆角 / 半透明；一页多种高亮色；`weight: "bold"` 假粗体或机械斜体；正文铺满 A4 版心、行距 1.2 倍。
 
@@ -356,7 +359,7 @@ Typst 是编程排版语言，能用代码知道位置和尺寸，就不该退�
 12. [12-版式设计](references/12-版式设计.md)：设计五步、杂志/瑞士主题 token、双版本并存目录（顶层思源默认 / classic/ 自用）与字族映射、字号音阶、行长行高、8pt 网格、版式骨架库、反模式、打磨与评审、Typst 版式坑。
 13. [13-测验与练习](references/13-测验与练习.md)：测验卷/练习册/备考指南体裁——填空横线 `blank()` 组件、题干组件、选项排版、答案表、提示框字位分离（标题黑体位+内容楷体位）、组卷检查清单。
 
-模板：`assets/templates/zh-report.typ`（技术报告）、`zh-standard.typ`（标准文书）、`zh-paper.typ`（学术论文）、`zh-slides.typ`（幻灯片）、`zh-thesis.typ`（学位论文）、`zh-magazine.typ`（电子杂志长文）、`zh-swiss-slides.typ`（瑞士风幻灯片）。
+模板：`assets/templates/zh-report.typ`（技术报告）、`zh-standard.typ`（标准文书）、`zh-paper.typ`（学术论文）、`zh-slides.typ`（幻灯片）、`zh-thesis.typ`（学位论文）、`zh-magazine.typ`（电子杂志长文）、`zh-swiss-slides.typ`（瑞士风幻灯片）、`zh-notebook.typ`（学习笔记/讲义）、`zh-timetable.typ`（课程表/周计划，A4 横版）、`zh-social-card.typ`（社媒图文卡，3:5）。每套模板在 `assets/templates/classic/` 下有同名方正字族自用版。
 脚本：`scripts/typst_build.py`（编译/导出 PNG）、`scripts/typst_lint.py`（中文排版预检）、`scripts/typst_doctor.py`（环境与字体体检，只读）。
 
 **标准文书模板（`zh-standard.typ`）速用**：在文件顶部调用 `#show: standard.with(title: ..., issuer: ..., doc-number: ..., recipient: ..., signer: ..., date: ..., footer-style: ...)`，正文直接用 `= / == / === / ====` 写一至四级标题（编号“一、/（一）/1./（1）”由模板生成，不要手打）；**新建文档先问用户页脚样式**：`footer-style: "file"`（小五黑体文档标题 + 小五楷体“第 x 页 共 x 页”）或 `"gb"`（四号宋体“— x —”，单页居右、双页居左）。`title` 含 `#linebreak()` 时必须另给 `doc-title` 传不含换行的纯文本标题。字体双版本：顶层 `assets/templates/zh-standard.typ` 是思源版（思源宋体 + 思源黑体，可商用），`assets/templates/classic/zh-standard.typ` 是方正原版（书宋/小标宋/兰亭中黑/黑体/楷体/仿宋，个人自用）；选版按工作流第 0 步；两版都需 Times New Roman；缺字体版式会偏，交付前用 `python scripts/typst_lint.py assets/templates/zh-standard.typ` 或 `.../classic/zh-standard.typ` 检查；依赖 `@preview/pointless-size:0.1.2`（字号用 `zh(n)` 映射，见 [03](references/03-中文排版.md) §2.7）。完整说明与参数表见 [10-范例库](references/10-范例库.md) §4。

@@ -37,7 +37,7 @@
 |---|---|---|
 | 主技能文件 | [`SKILL.md`](SKILL.md) | 五条原则、任务路由表、最小可用骨架、三模式速查、中文排版默认值、十二条硬规则、六步工作流、报错急救表、包选型、交付前检查清单 |
 | 专题参考（13 份） | [`references/`](references/) | 从语言语法到版式设计与编译排错，按需查阅，不必通读 |
-| 中文模板（7 套） | [`assets/templates/`](assets/templates/) | 均可直接编译，改内容即用；含学位论文、电子杂志长文、瑞士风幻灯片 |
+| 中文模板（10 套） | [`assets/templates/`](assets/templates/) | 均可直接编译，改内容即用；含学位论文、电子杂志长文、瑞士风幻灯片、学习笔记讲义、课程表、社媒图文卡 |
 | 辅助脚本（3 个） | [`scripts/`](scripts/) | 编译导出、中文排版预检、环境与字体体检 |
 
 ## 安装
@@ -123,6 +123,9 @@ python scripts/typst_lint.py 文档.typ --no-fonts       # 跳过字体安装检
 | `zh-magazine.typ` | 电子杂志风长文 | 思源（可商用）`assets/templates/zh-magazine.typ`／自用 `assets/templates/classic/zh-magazine.typ` | A4 竖版五页；内置 5 套主题色板，改 `THEME` 一处即可换肤；双版本：顶层思源版（可商用）/ classic/ 自用版；设计规则见 [12-版式设计](references/12-版式设计.md) |
 | `zh-swiss-slides.typ` | 瑞士风幻灯片（16:9） | 思源（可商用）`assets/templates/zh-swiss-slides.typ`／自用 `assets/templates/classic/zh-swiss-slides.typ` | 960×540pt 八页；4 套单锚点色（`ikb` / `lemon` / `lemon-green` / `safety-orange`）；黑体单族双版本：顶层思源黑体版（可商用）/ classic/ 兰亭黑自用版、直角纯色、16 列栅格；设计规则与 S01–S21 骨架见 [12-版式设计](references/12-版式设计.md) |
 | `zh-slides.typ` | 幻灯片（16:9） | 思源（可商用）`assets/templates/zh-slides.typ`／自用 `assets/templates/classic/zh-slides.typ` | 不依赖第三方包；双版本：顶层思源黑体版（可商用）/ classic/ 方正兰亭黑自用版（+ Arial） |
+| `zh-notebook.typ` | 学习笔记/讲义 | 思源（可商用）`assets/templates/zh-notebook.typ`／自用 `assets/templates/classic/zh-notebook.typ` | 定理/定义/证明环境（计数器编号）、左色条笔记卡、概念卡、复习自测卡、章扉；3 套主题 `THEME` 换肤；双版本：顶层思源版（可商用）/ classic/ 方正版（书宋/黑体/楷体/小标宋） |
+| `zh-timetable.typ` | 课程表/周计划（A4 横版） | 思源（可商用）`assets/templates/zh-timetable.typ`／自用 `assets/templates/classic/zh-timetable.typ` | 节次 × 星期网格、课程类型色块（讲授/实验/研讨/体育/其他）、图例行；`COURSES`/`SLOTS`/`DAYS` 数据驱动；双版本：顶层思源黑体版 / classic/ 兰亭黑版 |
+| `zh-social-card.typ` | 社媒图文卡（3:5） | 思源（可商用）`assets/templates/zh-social-card.typ`／自用 `assets/templates/classic/zh-social-card.typ` | 小红书风知识卡：封面（tagline/作者胶囊）、编号胶囊标题、要点卡、页脚 chrome；3 套主题；一页一卡，`--ppi 150` 导 PNG 即发；双版本：顶层思源黑体字重分层 / classic/ 兰亭黑换族 |
 | `refs.bib` | 示例文献库 | — | 中文期刊、英文会议、专著、学位论文各一条，可直接替换 |
 
 每个模板头部注释都写了调用参数与所需字体；字段说明与拆解见 [`references/10-范例库.md`](references/10-范例库.md)，版式设计方法与反模式见 [`references/12-版式设计.md`](references/12-版式设计.md)。
@@ -159,7 +162,7 @@ typst-writing/
 │   ├── …
 │   └── 12-版式设计.md
 ├── assets/
-│   └── templates/            # 7 套中文模板 + refs.bib
+│   └── templates/            # 10 套中文模板 + refs.bib（每套含 classic/ 方正版）
 └── scripts/
     ├── typst_build.py        # 编译 PDF / 导出 PNG
     ├── typst_lint.py         # 中文排版预检
