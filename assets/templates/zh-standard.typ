@@ -1,8 +1,8 @@
 // ============================================================
 // 思源版（默认/商用）：本目录为顶层默认模板，与 classic/ 自用版并存，勿互相覆盖。
 // 字体策略：思源宋体 Source Han Serif SC（正文/小标宋，Regular/Medium）与思源黑体 Source Han Sans（各级标题）混排。
-// 字族降级：原 FZ 书宋/仿宋/小标宋/楷体 → Source Han Sans Regular；
-//   原 FZ 黑体/兰亭黑 EL/R/M/DB → Source Han Sans（Light/Regular/Medium/Bold，均为本机真实字重）。
+// 字族降级：原 FZ 书宋/仿宋/小标宋/楷体 → Source Han Serif SC（正文、小标宋、楷体、仿宋/落款位，Regular/Medium）；
+//   原 FZ 黑体/兰亭黑 EL/R/M/DB → Source Han Sans（各级标题，Light/Regular/Medium/Bold，均为本机真实字重）。
 //   思源无楷体/仿宋/小标宋/兰亭黑字族，统一用宋体常规或黑体字重替代，
 //   绝不伪造思源楷体/仿宋族名，也不混入 SimSun / SimHei 等系统字体。
 // 字号：@preview/pointless-size:0.1.2 的 zh(n)，版本不变。
