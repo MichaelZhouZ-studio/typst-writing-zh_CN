@@ -41,6 +41,7 @@ Typst 把「标记语言 + 脚本语言 + 数学排版」合成一套系统：�
 | 要一份能改的成品 | `assets/templates/` | [10-范例库](references/10-范例库.md) |
 | 写规范版式的标准文书（通知、申请、说明、函件等） | `assets/templates/zh-standard.typ` | [10-范例库](references/10-范例库.md) §4 |
 | 电子杂志风长文 / 深度报告（暖纸主题、大引用、数据大字报） | `assets/templates/zh-magazine.typ` | [12-版式设计](references/12-版式设计.md) §2、§6 |
+| **测验卷、练习册、备考指南、题库**（填空横线、题干、选项、答案表） | [13-测验与练习](references/13-测验与练习.md) | [05-表格图表](references/05-表格图表.md)、[12-版式设计](references/12-版式设计.md) §6.11 |
 | 瑞士国际主义风 16:9 幻灯片（单锚点色、直角纯色、16 列栅格） | `assets/templates/zh-swiss-slides.typ` | [12-版式设计](references/12-版式设计.md) §2.2、§6.10 |
 | 学位论文（封面/声明/中英文摘要/目录/章节/三线表/文献） | `assets/templates/zh-thesis.typ` | [10-范例库](references/10-范例库.md) §4、[12-版式设计](references/12-版式设计.md) §6.9 |
 
@@ -353,6 +354,7 @@ Typst 是编程排版语言，能用代码知道位置和尺寸，就不该退�
 10. [10-范例库](references/10-范例库.md)：可直接编译的完整范例与拆解。
 11. [11-写作规范](references/11-写作规范.md)：结构、标题、图表、数字、单位、标点、文献、AI 写作注意。
 12. [12-版式设计](references/12-版式设计.md)：设计五步、杂志/瑞士主题 token、双版本并存目录（顶层思源默认 / classic/ 自用）与字族映射、字号音阶、行长行高、8pt 网格、版式骨架库、反模式、打磨与评审、Typst 版式坑。
+13. [13-测验与练习](references/13-测验与练习.md)：测验卷/练习册/备考指南体裁——填空横线 `blank()` 组件、题干组件、选项排版、答案表、提示框字位分离（标题黑体位+内容楷体位）、组卷检查清单。
 
 模板：`assets/templates/zh-report.typ`（技术报告）、`zh-standard.typ`（标准文书）、`zh-paper.typ`（学术论文）、`zh-slides.typ`（幻灯片）、`zh-thesis.typ`（学位论文）、`zh-magazine.typ`（电子杂志长文）、`zh-swiss-slides.typ`（瑞士风幻灯片）。
 脚本：`scripts/typst_build.py`（编译/导出 PNG）、`scripts/typst_lint.py`（中文排版预检）、`scripts/typst_doctor.py`（环境与字体体检，只读）。
