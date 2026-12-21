@@ -2,3 +2,8 @@
 _tmp_preview/
 *.pdf
 
+
+# 本地编译检查产物
+assets/templates/_*_check-*.png
+_*_check-*.png
+assets/templates/*-check.pdf
