@@ -33,7 +33,7 @@ Scenarios covered: course papers, academic papers, technical reports, theses, ma
 
 | Item | Where | Notes |
 |---|---|---|
-| Main skill file | [`SKILL.md`](SKILL.md) | Five principles, task routing table, minimal starter, three-mode cheat sheet, Chinese typography defaults, ten hard rules, six-step workflow, error first-aid table, package selection, pre-delivery checklist |
+| Main skill file | [`SKILL.md`](SKILL.md) | Five principles, task routing table, minimal starter, three-mode cheat sheet, Chinese typography defaults, twelve hard rules, six-step workflow, error first-aid table, package selection, pre-delivery checklist |
 | Topic references (12) | [`references/`](references/) | From syntax to layout design and debugging; read on demand, not cover to cover |
 | Chinese templates (7) | [`assets/templates/`](assets/templates/) | All compile as-is; replace the content and go — including thesis, magazine-style long read, and Swiss-style slides |
 | Helper scripts (3) | [`scripts/`](scripts/) | Build/export, pre-compile typography lint, and environment/font checkup |
