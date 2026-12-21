@@ -75,7 +75,7 @@ git clone https://github.com/MichaelZhouZ-studio/typst-writing.git "$env:USERPRO
 
 有在线版和本地版供您选择，您可以看您个人的学习偏好。
 
-在线版推荐您访问 [Typst中文社区导航](https://typst.dev/guide/) ，其中的 [快速开始]([https://typst.dev/guide/](https://typst.dev/guide/quick-start.html)) 和 [面向 Word 用户的快速入门向导](https://typst.dev/guide/word.html) 都是非常好的选择。
+在线版推荐您访问 [Typst中文社区导航](https://typst.dev/guide/) ，其中的 [快速开始](https://typst.dev/guide/quick-start.html) 和 [面向 Word 用户的快速入门向导](https://typst.dev/guide/word.html) 都是非常好的选择。
 
 如果您习惯于从文件中学习，推荐您从本仓库中的 [Typst 入门教程](tutorial/typst-tutorial.typ) 开始：教程本身用 Typst 写成，源码即示例。四部分均已完整：快速上手（纸张、字体与字号、首行缩进、换行、各级标题）、基础文档、学术写作、Word → Typst 对照速查，可按需跳读。
 
