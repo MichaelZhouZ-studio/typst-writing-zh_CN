@@ -182,6 +182,7 @@ Typst 把「标记语言 + 脚本语言 + 数学排版」合成一套系统：�
 - **日常自用 → `assets/templates/classic/`**（原方正字族版，仅限个人非商业自用，商用需另行取得方正授权）。
 - **可能商用 → 顶层 `assets/templates/`**（思源字族版，SIL OFL 1.1 开源可商用）——**默认**。
 - **无法询问或用户未回答 → 一律用默认顶层 `assets/templates/` 思源版**，不要自行改用 classic/ 方正版。
+- **本机用户长期偏好（2026-12-21 明确要求）**：在这台机器上为本机用户本人制作文档时，直接用 `assets/templates/classic/` 的方正字族模板，不要用思源字族版；此偏好仅限用户本机自用，不改变对外交付/可商用的默认规则。
 - **不得删除或覆盖 classic/ 方正模板**；两版同名并存，分别维护；classic/ 与文件名保持中性，字族授权说明写在文件内部头注。
 - 缺思源字体时引导安装：思源黑体 <https://github.com/adobe-fonts/source-han-sans>、思源宋体 <https://github.com/adobe-fonts/source-han-serif>（Noto Sans SC / Noto Serif SC 与思源同源但族名不同，不能顶替）。
 - 交付前跑字体检查：`python scripts/typst_lint.py assets/templates/<模板>.typ`（顶层思源版）或 `python scripts/typst_lint.py assets/templates/classic/<模板>.typ`（classic 自用版）。
@@ -319,7 +320,7 @@ Typst 是编程排版语言，能用代码知道位置和尺寸，就不该退�
 - [ ] 页眉页脚、封面、目录、页码（罗马/阿拉伯）正确。
 - [ ] 程序化检查已通过（编译无 error、`assert`/`measure`/`query` 或布局脚本全部通过）；交付前逐页看过 PNG，无溢出、无孤行、无图表错位（不要每改一字都重新截图）。
 - [ ] 版式：只用一个主题/单锚点色；字号层级 ≤ 5 档且眯眼测试主角正确；正文行长 22–38 字、行高与行长匹配；间距落在同一 8pt 阶梯；无渐变/圆角/投影/每页三卡等反模式（见 [12-版式设计](references/12-版式设计.md) §10）。
-- [ ] 字体双版本：所用模板版本与需求一致（默认顶层 `assets/templates/` 思源版，明确自用才用 `assets/templates/classic/` 方正版）；classic/ 方正模板未被删除或覆盖；思源版只用 Source Han 族名、不混系统字体，方正版保留原方正族名与版式；方正版仿宋_GBK 字块里的英文/字母走 Times New Roman；`strong` / `emph` 在方正版靠换字族、在思源版可用真实字重，不用假粗斜。
+- [ ] 字体双版本：所用模板版本与需求一致（默认顶层 `assets/templates/` 思源版；本机用户自用按偏好直接用 `assets/templates/classic/` 方正版；其他明确自用才用 classic/）；classic/ 方正模板未被删除或覆盖；思源版只用 Source Han 族名、不混系统字体，方正版保留原方正族名与版式；方正版仿宋_GBK 字块里的英文/字母走 Times New Roman；`strong` / `emph` 在方正版靠换字族、在思源版可用真实字重，不用假粗斜。
 - [ ] 源文件无 `TODO`、占位文字、注释掉的旧版本。
 - [ ] 交付物包含 PDF、源文件、字体/包版本说明。
 
