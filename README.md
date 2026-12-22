@@ -162,7 +162,7 @@ typst-writing/
 ├── README.md                 # 中文说明（本文件）
 ├── README.en.md              # English README
 ├── LICENSE                   # MIT 许可 + 第三方来源与字体授权说明
-├── references/               # 13 份专题参考
+├── references/               # 14 份专题参考
 │   ├── 01-语言与语法.md
 │   ├── …
 │   └── 14-简历版式与自适应.md
