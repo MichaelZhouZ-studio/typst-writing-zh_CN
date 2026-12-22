@@ -277,7 +277,7 @@
       #h(6pt)
       #text(size: 9pt, fill: T.muted)[#e.org #if e.place != "" [· #e.place]]
       #v(3pt)
-      #set list(marker: text(fill: T.accent, size: 8pt)[▪], body-indent: 0.7em, spacing: 3pt)
+      #set list(marker: text(fill: T.accent, size: 8pt)[▪], body-indent: 0.75em, spacing: 4pt)
       #let bullets = if type(e.items) == array { e.items } else { (e.items,) }
       #for it in bullets [ - #it ]
     ],
@@ -299,7 +299,7 @@
 #place(top + left, box(width: SIDE-W)[
   #pad(left: PAD, right: PAD, top: 26pt, bottom: 22pt)[
     #set text(font: body-font, size: 9.2pt, fill: T.side-ink, lang: LANG, region: if LANG == "zh" { "CN" } else { "US" })
-    #set par(leading: 0.72em, spacing: 0.5em, justify: false)
+    #set par(leading: 0.88em, spacing: 0.65em, justify: false)
     #align(center, avatar-placeholder(CV.name))
     #v(10pt)
     #align(center, text(font: name-font, size: 20pt, fill: T.side-ink, CV.name))
@@ -347,7 +347,7 @@
 // 主栏：自然流式排版
 #pad(left: SIDE-W + 20pt, right: 26pt, top: 26pt, bottom: 22pt)[
   #set text(font: body-font, size: 10pt, fill: T.ink, lang: LANG, region: if LANG == "zh" { "CN" } else { "US" })
-  #set par(leading: 0.78em, spacing: 0.55em, justify: false)
+  #set par(leading: 0.9em, spacing: 0.65em, justify: false)
 
   #accent-ink[#box(fill: T.tag-bg, inset: (x: 9pt, y: 4pt), radius: 3pt, text(font: emph-font, size: 12pt)[#L.profile])]
   #v(8pt)
