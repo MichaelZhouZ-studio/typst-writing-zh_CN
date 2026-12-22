@@ -222,7 +222,7 @@
 // 头像位：纯 Typst 绘制圆形姓名首字，不依赖外部图片文件
 #let avatar-placeholder(name) = {
   let initial = if LANG == "en" {
-    name.split(" ").first().clusters().first().upper()
+    upper(name.split(" ").first().clusters().first())
   } else {
     name.clusters().first()
   }
