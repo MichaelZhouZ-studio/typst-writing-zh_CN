@@ -56,6 +56,12 @@ SOFTWARE.
 | lambda-notes | https://github.com/cecco25/lambda-notes | 见其仓库 | `zh-notebook.typ` / `references/12-版式设计.md` §6.11 参考其 note/callout 卡片结构思想（左色条+浅底+标题分隔）；代码独立实现 |
 | neat-timetable | https://github.com/AndrewVoynov/neat-timetable | AGPL-3.0 | `zh-timetable.typ` 仅参考其"节次×星期网格+色块单元格"的通用排印思想；未复制、未翻译其源代码，骨架独立实现 |
 | rewind-note | https://github.com/ri-nai/typst-rednote | 见其仓库 | `zh-social-card.typ` 参考其社媒笔记体裁（封面组件、高亮文本、卡片页脚）思想；代码独立实现 |
+| altacv | https://github.com/smur89/alta-typst · https://typst.app/universe/package/altacv | MIT | `zh-cv-data.typ` 与 `references/14-简历版式与自适应.md` 参考其数据字典驱动、语义 token、WCAG 对比度守卫与字段校验思想；Typst 代码与示例独立编写，未复制其源码 |
+| basic-resume | https://github.com/stuxf/basic-typst-resume-template | Unlicense | `zh-cv-ats.typ` 参考其 ATS 单栏、`ligatures: false`、2×2 定位原语与日期助手思想；代码与示例独立编写 |
+| golixp-resume-zh-cn | https://github.com/golixp/typst-resume-zh-cn | MIT | `zh-cv-timeline.typ` 参考其 `layout`/`measure` 自适应降级、窄栏判断与跨行时间轴思想；代码与示例独立编写，未复制其源码 |
+| metronic | https://github.com/patrixr/metronic-cv | MIT | `zh-cv-sidebar.typ` 参考其彩色侧栏分区双栏与前景色按背景亮度切换思想；代码与示例独立编写 |
+| grotesk-cv | https://github.com/AsiSkarp/grotesk-cv | Unlicense | `zh-cv-data.typ` 与 `references/14` 参考其集中配置、章节清单编排与多语言字典思想；**未采纳**其 2pt 同色提示词注入；代码与示例独立编写 |
+| impressive-impression | https://github.com/JeppeKlitgaard/impressive-impression | MIT | `zh-cv-sidebar.typ` 参考其主题 helper 与按标题实测宽度画延展横线思想；代码、示例与头像位独立实现，未分发其字体或示例图片 |
 | GB/T 7714 等信息与文献标准 | — | 标准文本本身受版权保护，不随本仓库分发 | 仅引用标准编号与格式要求 |
 
 关于 guizang-ppt-skill（AGPL-3.0）的特别说明：本仓库对它的使用限于方法论层面的
