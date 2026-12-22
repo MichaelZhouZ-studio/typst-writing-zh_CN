@@ -144,7 +144,7 @@
 
 #let bullet-list(items) = {
   let xs = if type(items) == array { items } else { (items,) }
-  set list(marker: text(fill: ACCENT)[•], body-indent: 0.75em, spacing: 4pt)
+  set list(marker: text(fill: ACCENT)[•], body-indent: 0.75em, spacing: 6pt)
   for x in xs [ - #x ]
 }
 
@@ -165,7 +165,7 @@
 #set page(paper: "a4", margin: 0.5in)
 #show link: underline
 #show link: set text(fill: ACCENT)
-#set par(justify: true, leading: 0.9em, spacing: 0.65em)
+#set par(justify: true, leading: 0.65em, spacing: 0.55em) // 实测约 1.40 倍行距
 
 // 姓名与联系方式
 #show heading.where(level: 1): it => [

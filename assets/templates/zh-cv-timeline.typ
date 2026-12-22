@@ -182,7 +182,7 @@
       #text(size: 9.2pt, fill: T.muted)[#e.org]
     ]
     #v(3pt)
-    #set list(marker: text(fill: T.accent, size: 7.5pt)[▪], body-indent: 0.75em, spacing: 4pt)
+    #set list(marker: text(fill: T.accent, size: 7.5pt)[▪], body-indent: 0.75em, spacing: 6pt)
     #for it in bullets [ - #it ]
   ]
   layout(region => {
@@ -210,7 +210,7 @@
 #set document(title: CV.name + " · " + CV.role, author: CV.name)
 #set text(lang: "zh", region: "CN", font: body-font, size: 10pt, fill: T.ink)
 #set page(paper: "a4", margin: (x: 2.2cm, top: 2.0cm, bottom: 1.9cm))
-#set par(leading: 0.9em, spacing: 0.65em, justify: false)
+#set par(leading: 0.65em, spacing: 0.55em, justify: false) // 实测约 1.40 倍行距
 
 // 页头
 #text(font: name-font, size: 24pt, weight: "bold", fill: T.ink, CV.name)

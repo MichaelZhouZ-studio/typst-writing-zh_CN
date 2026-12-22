@@ -231,7 +231,7 @@
 
 #let bullets(items) = {
   let list-items = if type(items) == array { items } else { (items,) }
-  set list(marker: text(fill: T.accent, size: 7.5pt)[▪], body-indent: 0.75em, spacing: 4pt)
+  set list(marker: text(fill: T.accent, size: 7.5pt)[▪], body-indent: 0.75em, spacing: 6pt)
   for it in list-items [ - #it ]
 }
 
@@ -251,7 +251,7 @@
       ]
     ]
   ] else if "items" in s and s.items.len() > 0 and type(s.items.first()) == str [
-    #set list(marker: text(fill: T.accent, size: 7.5pt)[▪], body-indent: 0.75em, spacing: 4pt)
+    #set list(marker: text(fill: T.accent, size: 7.5pt)[▪], body-indent: 0.75em, spacing: 6pt)
     #for it in s.items [ - #it ]
   ] else if "items" in s [
     #for e in s.items [
@@ -278,7 +278,7 @@
   set page(paper: "a4", margin: (x: 1.9cm, top: 1.8cm, bottom: 1.8cm), fill: rgb("#ffffff"))
   set text(font: body-font, size: 9.8pt, fill: theme.ink,
     lang: lang, region: if lang == "zh" { "CN" } else { "US" })
-  set par(leading: 0.9em, spacing: 0.65em, justify: false)
+  set par(leading: 0.65em, spacing: 0.55em, justify: false) // 实测约 1.40 倍行距
 
   let by-id = data.sections.map(s => (s.id, s)).to-dict()
   let render-group(group) = {
