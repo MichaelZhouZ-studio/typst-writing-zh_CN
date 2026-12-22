@@ -39,7 +39,7 @@ Typst 把「标记语言 + 脚本语言 + 数学排版」合成一套系统：�
 | 选包、装包、离线 | [08-包与生态](references/08-包与生态.md) | [09-编译与排错](references/09-编译与排错.md) |
 | 报错、字体缺失、布局不收敛 | [09-编译与排错](references/09-编译与排错.md) | [03-中文排版](references/03-中文排版.md) |
 | 要一份能改的成品 | `assets/templates/` | [10-范例库](references/10-范例库.md) |
-| **简历 / CV**（按 ATS、内容密度、是否需要侧栏选版） | [14-简历版式与自适应](references/14-简历版式与自适应.md) | `assets/templates/zh-cv-ats.typ` / `zh-cv-timeline.typ` / `zh-cv-data.typ` / `zh-cv-sidebar.typ` |
+| **简历 / CV**（按内容密度、是否需要侧栏/数据驱动选版） | [14-简历版式与自适应](references/14-简历版式与自适应.md) | `assets/templates/zh-cv-timeline.typ` / `zh-cv-data.typ` / `zh-cv-sidebar.typ`（三套共用七主题） |
 | 写规范版式的标准文书（通知、申请、说明、函件等） | `assets/templates/zh-standard.typ` | [10-范例库](references/10-范例库.md) §4 |
 | 电子杂志风长文 / 深度报告（暖纸主题、大引用、数据大字报） | `assets/templates/zh-magazine.typ` | [12-版式设计](references/12-版式设计.md) §2、§6 |
 | **测验卷、练习册、备考指南、题库**（填空横线、题干、选项、答案表） | [13-测验与练习](references/13-测验与练习.md) | [05-表格图表](references/05-表格图表.md)、[12-版式设计](references/12-版式设计.md) §6.11 |
@@ -100,7 +100,7 @@ Typst 把「标记语言 + 脚本语言 + 数学排版」合成一套系统：�
 如@tab:demo 所示，数据符合预期。
 ```
 
-这份骨架没有封面、目录和文献；需要完整成品时，**双版本并存**：顶层 `assets/templates/` 是同名 14 套思源字族版（可商用），`assets/templates/classic/` 是原方正字族版（个人自用）。两个版本都不得删除或互相覆盖；**选版按工作流第 0 步（本机自用默认方正版；全新部署先探测字体，无方正字体则思源版）**；字族映射见 [03-中文排版](references/03-中文排版.md) §2.1 与 [12-版式设计](references/12-版式设计.md) §3。
+这份骨架没有封面、目录和文献；需要完整成品时，**双版本并存**：顶层 `assets/templates/` 是同名 13 套思源字族版（可商用），`assets/templates/classic/` 是原方正字族版（个人自用）。两个版本都不得删除或互相覆盖；**选版按工作流第 0 步（本机自用默认方正版；全新部署先探测字体，无方正字体则思源版）**；字族映射见 [03-中文排版](references/03-中文排版.md) §2.1 与 [12-版式设计](references/12-版式设计.md) §3。
 
 ## 三模式速查
 
@@ -363,9 +363,9 @@ Typst 是编程排版语言，能用代码知道位置和尺寸，就不该退�
 13. [13-测验与练习](references/13-测验与练习.md)：测验卷/练习册/备考指南体裁——填空横线 `blank()` 组件、题干组件、选项排版、答案表、提示框字位分离（标题黑体位+内容楷体位）、组卷检查清单。
 14. [14-简历版式与自适应](references/14-简历版式与自适应.md)：6 套 Universe 简历模板的原始仓库学习拆解、四类互补骨架、layout/measure 自适应配平、对比度守卫、中英双语与选版决策树。
 
-模板：`assets/templates/zh-report.typ`（技术报告）、`zh-standard.typ`（标准文书）、`zh-paper.typ`（学术论文）、`zh-slides.typ`（幻灯片）、`zh-thesis.typ`（学位论文）、`zh-magazine.typ`（电子杂志长文）、`zh-swiss-slides.typ`（瑞士风幻灯片）、`zh-notebook.typ`（学习笔记/讲义）、`zh-timetable.typ`（课程表/周计划，A4 横版）、`zh-social-card.typ`（社媒图文卡，3:5）、`zh-cv-ats.typ`（极简单栏 ATS 简历）、`zh-cv-timeline.typ`（时间轴单栏简历）、`zh-cv-data.typ`（数据驱动双栏简历）、`zh-cv-sidebar.typ`（彩色侧栏双栏简历）。每套模板在 `assets/templates/classic/` 下有同名方正字族自用版。
+模板：`assets/templates/zh-report.typ`（技术报告）、`zh-standard.typ`（标准文书）、`zh-paper.typ`（学术论文）、`zh-slides.typ`（幻灯片）、`zh-thesis.typ`（学位论文）、`zh-magazine.typ`（电子杂志长文）、`zh-swiss-slides.typ`（瑞士风幻灯片）、`zh-notebook.typ`（学习笔记/讲义）、`zh-timetable.typ`（课程表/周计划，A4 横版）、`zh-social-card.typ`（社媒图文卡，3:5）、`zh-cv-timeline.typ`（时间轴单栏简历，已并入 ATS 友好特性）、`zh-cv-data.typ`（数据驱动双栏简历）、`zh-cv-sidebar.typ`（彩色侧栏双栏简历）。每套模板在 `assets/templates/classic/` 下有同名方正字族自用版。
 
-**简历选版**：ATS 自动筛选 → `zh-cv-ats`；经历密集需时间线 → `zh-cv-timeline`；一份数据生成多份定制 → `zh-cv-data`；有头像/技能标签面向人眼初筛 → `zh-cv-sidebar`。四套均支持 `LANG = "zh" | "en"` 与内容自适应，行距 `0.88–0.9em`、列表项距 `4pt`，内容增减不靠手工配平；详见 [14-简历版式与自适应](references/14-简历版式与自适应.md)。
+**简历选版**：ATS/自动筛选或经历密集需时间线 → `zh-cv-timeline`（单栏、`ligatures:false`）；一份数据生成多份定制 → `zh-cv-data`；有头像/技能标签面向人眼初筛 → `zh-cv-sidebar`。三套共用七主题 `THEME = "teal" | "ivory" | "clay" | "pine" | "graphite" | "print" | "bloom"`（色值取自 golixp 原库主题），均支持 `LANG = "zh" | "en"` 与内容自适应，行距 `0.65em`（实测 1.25–1.55 倍）、列表项距 `6pt`，内容增减不靠手工配平；详见 [14-简历版式与自适应](references/14-简历版式与自适应.md)。
 脚本：`scripts/typst_build.py`（编译/导出 PNG）、`scripts/typst_lint.py`（中文排版预检）、`scripts/typst_doctor.py`（环境与字体体检，只读）。
 
 **标准文书模板（`zh-standard.typ`）速用**：在文件顶部调用 `#show: standard.with(title: ..., issuer: ..., doc-number: ..., recipient: ..., signer: ..., date: ..., footer-style: ...)`，正文直接用 `= / == / === / ====` 写一至四级标题（编号“一、/（一）/1./（1）”由模板生成，不要手打）；**新建文档先问用户页脚样式**：`footer-style: "file"`（小五黑体文档标题 + 小五楷体“第 x 页 共 x 页”）或 `"gb"`（四号宋体“— x —”，单页居右、双页居左）。`title` 含 `#linebreak()` 时必须另给 `doc-title` 传不含换行的纯文本标题。字体双版本：顶层 `assets/templates/zh-standard.typ` 是思源版（思源宋体 + 思源黑体，可商用），`assets/templates/classic/zh-standard.typ` 是方正原版（书宋/小标宋/兰亭中黑/黑体/楷体/仿宋，个人自用）；选版按工作流第 0 步；两版都需 Times New Roman；缺字体版式会偏，交付前用 `python scripts/typst_lint.py assets/templates/zh-standard.typ` 或 `.../classic/zh-standard.typ` 检查；依赖 `@preview/pointless-size:0.1.2`（字号用 `zh(n)` 映射，见 [03](references/03-中文排版.md) §2.7）。完整说明与参数表见 [10-范例库](references/10-范例库.md) §4。
