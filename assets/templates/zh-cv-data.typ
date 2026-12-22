@@ -1,0 +1,316 @@
+// ============================================================
+// 思源版（默认/商用）：本目录为顶层思源字族模板，与 classic/ 方正版自用并存，勿互相覆盖；选版按 SKILL.md 工作流第 0 步。
+// 字体策略：思源黑体 / 思源宋体（SIL OFL 1.1 可商用）；西文由 Lato 接管（covers: "latin-in-cjk"）。
+// ============================================================
+// 中文简历模板 · 数据驱动双栏（A4）· Typst 0.15
+// 骨架：一份 CV 字典 + 一份章节编排清单 + 一套主题，左主右辅双栏；字段校验、多主题、中英双语
+// 思想来源：数据字典与主题 token、WCAG 对比度守卫与字段校验（altacv）、
+//   章节清单决定归属（grotesk-cv）、缺键报错的主题 helper（impressive-impression）；代码独立编写。
+// 用法：改 LANG / THEME / LAYOUT / CV；或 #import 本文件后调用 #cv-doc(另一份 CV)。
+// 编译：typst compile zh-cv-data.typ
+// ============================================================
+
+#let FONTSET = "source" // 供 typst_lint.py 按 source 分支校验
+
+#let LANG = "zh" // "zh" 或 "en"
+#let THEME = "cobalt" // cobalt / cedar / graphite
+#let COL-RATIO = (62%, 38%)
+// 章节归属清单：按 id 取 CV.sections，注释掉即隐藏，顺序即展示顺序
+#let LAYOUT = (
+  left: ("summary", "experience", "projects"),
+  right: ("contact", "skills", "education", "awards"),
+)
+
+// ---------- 主题注册表与 helper（缺键即 panic） ----------
+#let THEMES = (
+  "cobalt": (
+    name: "钴蓝", accent: rgb("#24558c"), ink: rgb("#1c2733"),
+    wash: rgb("#eef3f9"), rule: rgb("#d8e2ec"), header-bg: rgb("#f5f8fc"),
+  ),
+  "cedar": (
+    name: "雪松", accent: rgb("#7a4b2a"), ink: rgb("#2f2620"),
+    wash: rgb("#faf3ec"), rule: rgb("#e7dcd1"), header-bg: rgb("#fcf7f1"),
+  ),
+  "graphite": (
+    name: "石墨", accent: rgb("#46515e"), ink: rgb("#222831"),
+    wash: rgb("#f1f3f6"), rule: rgb("#dde1e7"), header-bg: rgb("#f7f8fa"),
+  ),
+)
+#let th(cfg, key) = {
+  assert(key in cfg, message: "主题缺少键：" + key)
+  cfg.at(key)
+}
+#let T = THEMES.at(THEME)
+
+// WCAG 对比度守卫：从正文色推导满足 AA 4.5:1 的最浅次级色（altacv 思想，独立实现）
+#let _contrast(c) = {
+  let (r, g, b) = rgb(c).components(alpha: false).map(v => {
+    let x = v / 100%
+    if x <= 0.04045 { x / 12.92 } else { calc.pow((x + 0.055) / 1.055, 2.4) }
+  })
+  1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05)
+}
+#let readable-muted(ink) = {
+  let shades = range(45, -1, step: -1).map(p => ink.lighten(p * 1%))
+  shades.filter(c => _contrast(c) >= 4.5).at(0, default: ink)
+}
+
+#let MUTED = readable-muted(T.ink)
+
+// ---------- 字族 ----------
+#let F-LATIN = (name: "Lato", covers: "latin-in-cjk")
+#let name-font = (F-LATIN, "Source Han Serif SC")
+#let body-font = (F-LATIN, "Source Han Sans")
+#let strong-ink(body) = text(font: body-font, weight: "bold", fill: T.ink, body)
+#let accent-ink(body) = text(font: body-font, weight: "bold", fill: T.accent, body)
+
+// ---------- 标签字典 ----------
+#let LABELS = (
+  "zh": (contact: "联系方式", summary: "个人概述", experience: "工作经历",
+    projects: "项目实践", skills: "专业技能", education: "教育背景", awards: "荣誉证书"),
+  "en": (contact: "Contact", summary: "Profile", experience: "Experience",
+    projects: "Projects", skills: "Skills", education: "Education", awards: "Awards"),
+)
+#let L = LABELS.at(LANG)
+
+// ---------- 示例数据（中性虚构，独立编写；可整体替换为你的简历） ----------
+#let CV-ZH = (
+  basics: (
+    name: "许清和",
+    role: "产品运营 / 用户研究",
+    contacts: ("138-0000-2222", "xu.qinghe@example.com", "南京", "example.com/xu"),
+  ),
+  sections: (
+    (
+      id: "summary", title: L.summary,
+      body: [四年的数字产品运营与用户访谈经验，熟悉从需求收集、原型验证到上线复盘的完整链路。
+        习惯用可核对的记录支撑判断，兼顾用户理解与业务约束。],
+    ),
+    (
+      id: "experience", title: L.experience,
+      items: (
+        (
+          period: "2023.02 – 至今", title: "产品运营", org: "云舟软件 · 协作产品线",
+          items: (
+            [主持 30 余场用户访谈与 4 轮可用性测试，整理需求清单并按影响面排期],
+            [重写新用户引导流程，完成埋点口径统一与两周数据复核],
+            [与研发、设计共同维护迭代复盘模板，缩短跨团队对齐成本],
+          ),
+        ),
+        (
+          period: "2021.07 – 2023.01", title: "用户研究助理", org: "拾光咨询",
+          items: (
+            [参与问卷设计与样本清洗，输出三份行业用户画像报告],
+            [负责访谈录音转写、编码与纪要归档，建立可检索的资料库],
+          ),
+        ),
+      ),
+    ),
+    (
+      id: "projects", title: L.projects,
+      items: (
+        (
+          period: "2024.05", title: "无障碍表单改版", org: "内部专项",
+          items: ([对照无障碍清单逐项核查标签、焦点顺序与错误提示，形成可复用的验收表]),
+        ),
+      ),
+    ),
+    (
+      id: "skills", title: L.skills,
+      groups: (
+        ("研究", ("用户访谈", "问卷设计", "可用性测试", "数据清洗")),
+        ("协作", ("需求拆解", "原型评审", "复盘文档", "台账管理")),
+      ),
+    ),
+    (
+      id: "education", title: L.education,
+      items: (
+        (
+          period: "2017.09 – 2021.06", title: "信息管理与信息系统 · 本科", org: "南麓大学",
+          items: ([主修人机交互、数据库原理与市场调研]),
+        ),
+      ),
+    ),
+    (
+      id: "awards", title: L.awards,
+      items: ("年度协作之星（2024）", "校级优秀毕业生（2021）"),
+    ),
+  ),
+)
+
+#let CV-EN = (
+  basics: (
+    name: "Xu Qinghe",
+    role: "Product Operations / User Research",
+    contacts: ("+86 138-0000-2222", "xu.qinghe@example.com", "Nanjing", "example.com/xu"),
+  ),
+  sections: (
+    (
+      id: "summary", title: L.summary,
+      body: [Product operations professional with four years in user interviews, discovery and launch reviews.
+        Grounds decisions in verifiable records while balancing user needs and delivery constraints.],
+    ),
+    (
+      id: "experience", title: L.experience,
+      items: (
+        (
+          period: "Feb 2023 – Present", title: "Product Operations", org: "Yunzhou Software · Collaboration",
+          items: (
+            [Ran 30+ user interviews and four usability rounds, prioritising requests by impact],
+            [Rewrote onboarding and unified event definitions with a two-week verification window],
+            [Co-authored the sprint review template with engineering and design],
+          ),
+        ),
+        (
+          period: "Jul 2021 – Jan 2023", title: "Research Assistant", org: "Shiguang Advisory",
+          items: (
+            [Designed surveys and cleaned samples for three industry persona reports],
+            [Transcribed, coded and archived interviews into a searchable repository],
+          ),
+        ),
+      ),
+    ),
+    (
+      id: "projects", title: L.projects,
+      items: (
+        (
+          period: "May 2024", title: "Accessible Forms Redesign", org: "Internal initiative",
+          items: ([Audited labels, focus order and error messages; produced a reusable acceptance sheet]),
+        ),
+      ),
+    ),
+    (
+      id: "skills", title: L.skills,
+      groups: (
+        ("Research", ("User interviews", "Survey design", "Usability testing", "Data cleaning")),
+        ("Collaboration", ("Scoping", "Design reviews", "Retrospectives", "Documentation")),
+      ),
+    ),
+    (
+      id: "education", title: L.education,
+      items: (
+        (
+          period: "Sep 2017 – Jun 2022", title: "B.Mgt in Information Systems", org: "Nanlu University",
+          items: ([Coursework in HCI, databases and market research]),
+        ),
+      ),
+    ),
+    (
+      id: "awards", title: L.awards,
+      items: ("Collaboration Award (2024)", "Outstanding Graduate (2021)"),
+    ),
+  ),
+)
+
+#let CV = if LANG == "en" { CV-EN } else { CV-ZH }
+
+// ---------- 字段校验（altacv 思想：拼错早报错） ----------
+#let validate(cv) = {
+  assert(type(cv) == dictionary, message: "CV 需为字典")
+  assert("basics" in cv and "name" in cv.basics, message: "CV.basics 缺少 name")
+  assert("sections" in cv and type(cv.sections) == array, message: "CV.sections 需为数组")
+  let ids = cv.sections.map(s => {
+    assert("id" in s and "title" in s, message: "每个章节需含 id 与 title")
+    s.id
+  })
+  assert(ids.len() == ids.dedup().len(), message: "章节 id 重复")
+  let allowed = ids + ("contact",) // contact 由 basics.contacts 渲染
+  for (_, group) in LAYOUT.pairs() {
+    for id in group {
+      assert(id in allowed, message: "LAYOUT 引用了不存在的章节 id：" + id)
+    }
+  }
+  cv
+}
+
+// ---------- 组件 ----------
+#let sec-title(title) = block(width: 100%, above: 0.9em, below: 0.5em)[
+  #accent-ink[#title]
+  #line(length: 100%, stroke: 0.7pt + T.rule)
+]
+
+#let bullets(items) = {
+  let list-items = if type(items) == array { items } else { (items,) }
+  set list(marker: text(fill: T.accent, size: 7.5pt)[▪], body-indent: 0.7em, spacing: 2.5pt)
+  for it in list-items [ - #it ]
+}
+
+// 每种章节渲染器只依赖数据字段，与所属栏无关
+#let render-section(s) = {
+  if s.id == "summary" [
+    #set par(justify: true)
+    #s.body
+  ] else if s.id == "skills" [
+    #for (group, items) in s.groups [
+      #block(above: 0.35em, below: 0.35em)[
+        #grid(columns: (4.6em, 1fr), column-gutter: 0.5em)[
+          #text(font: body-font, size: 9.4pt, weight: "bold", fill: T.ink, group)
+        ][
+          #text(size: 9.4pt, fill: MUTED, items.join(text(fill: T.rule)[" · "]))
+        ]
+      ]
+    ]
+  ] else if "items" in s and s.items.len() > 0 and type(s.items.first()) == str [
+    #set list(marker: text(fill: T.accent, size: 7.5pt)[▪], body-indent: 0.7em, spacing: 2.5pt)
+    #for it in s.items [ - #it ]
+  ] else if "items" in s [
+    #for e in s.items [
+      #block(above: 0.85em, below: 0.5em, breakable: true)[
+        #grid(columns: (1fr, auto), align: left + top, column-gutter: 0.6em)[
+          #strong-ink[#e.title]
+          #if "org" in e [
+            #text(size: 9pt, fill: MUTED)[#h(5pt) #e.org]
+          ]
+        ][
+          #text(size: 8.8pt, fill: MUTED, number-width: "tabular", e.period)
+        ]
+        #bullets(e.items)
+      ]
+    ]
+  ]
+}
+
+// ---------- 可复用主函数：#import 后传入另一份 CV 即可复用版式 ----------
+#let cv-doc(cv, theme: T, ratio: COL-RATIO, lang: LANG) = {
+  let data = validate(cv)
+  let b = data.basics
+  set text(lang: "zh", region: "CN") // 默认；下方按 lang 覆盖
+  set page(paper: "a4", margin: (x: 1.9cm, top: 1.8cm, bottom: 1.8cm), fill: rgb("#ffffff"))
+  set text(font: body-font, size: 9.8pt, fill: theme.ink,
+    lang: lang, region: if lang == "zh" { "CN" } else { "US" })
+  set par(leading: 0.78em, spacing: 0.5em, justify: false)
+
+  let by-id = data.sections.map(s => (s.id, s)).to-dict()
+  let render-group(group) = {
+    for id in group [
+      #if id == "contact" [
+        #sec-title[#L.contact]
+        #for c in b.contacts [
+          #box(width: 100%, text(size: 9pt, fill: MUTED, c))
+          #v(3pt)
+        ]
+      ] else if id in by-id [
+        #sec-title[#(by-id.at(id).title)]
+        #render-section(by-id.at(id))
+      ]
+    ]
+  }
+
+  // 返回值：页头通栏 + 按章节清单分栏（两栏自然流式，条目增减无需重新配平）
+  [
+    #block(width: 100%, fill: th(theme, "header-bg"), inset: (x: 14pt, y: 12pt), below: 12pt)[
+      #text(font: name-font, size: 22pt, weight: "bold", fill: theme.ink, b.name)
+      #v(2pt)
+      #accent-ink[#b.role]
+      #v(6pt)
+      #text(size: 9pt, fill: MUTED, b.contacts.join(text(fill: th(theme, "rule"))[" | "]))
+    ]
+    #grid(
+      columns: ratio, column-gutter: 18pt, align: top,
+      render-group(LAYOUT.left),
+      render-group(LAYOUT.right),
+    )
+  ]
+}
+
+#cv-doc(CV)
