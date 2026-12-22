@@ -19,40 +19,43 @@
 
 // ---------- 语言与主题（一处切换） ----------
 #let LANG = "zh" // "zh" 或 "en"：章节名、标签与示例内容同步切换
-#let THEME = "indigo" // indigo / pine / slate
+// 七主题注册表：与 timeline / data 共用同一组命名，侧栏深色由 golixp 主题主色派生（思想参考，代码独立）
+#let THEME = "teal" // teal / ivory / clay / pine / graphite / print / bloom
 #let CV-THEMES = (
-  "indigo": (
-    name: "墨蓝",
-    side: rgb("#23405c"),
-    accent: rgb("#2b6cb0"),
-    ink: rgb("#1f2933"),
-    muted: rgb("#5b6b7b"),
-    side-ink: rgb("#eef4fa"),
-    side-muted: rgb("#bfd2e4"),
-    rule: rgb("#dce5ee"),
-    tag-bg: rgb("#e6f0fb"),
+  "teal": (
+    name: "墨青", side: rgb("#0b4a44"), accent: rgb("#08665f"),
+    ink: rgb("#263640"), muted: rgb("#50636e"), side-ink: rgb("#eaf5f3"),
+    side-muted: rgb("#a9cec9"), rule: rgb("#cbd8d6"), tag-bg: rgb("#e6f2f0"),
+  ),
+  "ivory": (
+    name: "象牙白", side: rgb("#3a3934"), accent: rgb("#141413"),
+    ink: rgb("#30302e"), muted: rgb("#5e5d59"), side-ink: rgb("#f7f5ee"),
+    side-muted: rgb("#cbc8b8"), rule: rgb("#dedcd1"), tag-bg: rgb("#f0eee4"),
+  ),
+  "clay": (
+    name: "陶土", side: rgb("#7c3c26"), accent: rgb("#ad5034"),
+    ink: rgb("#30302e"), muted: rgb("#5e5d59"), side-ink: rgb("#fbefe9"),
+    side-muted: rgb("#e3c3b5"), rule: rgb("#dedcd1"), tag-bg: rgb("#f8ebe2"),
   ),
   "pine": (
-    name: "松绿",
-    side: rgb("#1f473e"),
-    accent: rgb("#2f7d68"),
-    ink: rgb("#202d29"),
-    muted: rgb("#5c6f68"),
-    side-ink: rgb("#edf6f2"),
-    side-muted: rgb("#bfd8ce"),
-    rule: rgb("#dbe7e2"),
-    tag-bg: rgb("#e4f2ec"),
+    name: "松绿", side: rgb("#124a2f"), accent: rgb("#13743b"),
+    ink: rgb("#303942"), muted: rgb("#576370"), side-ink: rgb("#eaf5ee"),
+    side-muted: rgb("#a9cdb7"), rule: rgb("#cbd3d9"), tag-bg: rgb("#e6f1e9"),
   ),
-  "slate": (
-    name: "石墨",
-    side: rgb("#2d3440"),
-    accent: rgb("#4a5b74"),
-    ink: rgb("#242933"),
-    muted: rgb("#636e80"),
-    side-ink: rgb("#f1f3f7"),
-    side-muted: rgb("#c3cad6"),
-    rule: rgb("#e0e4eb"),
-    tag-bg: rgb("#eaedf3"),
+  "graphite": (
+    name: "石墨", side: rgb("#252525"), accent: rgb("#1a1a1a"),
+    ink: rgb("#262626"), muted: rgb("#656565"), side-ink: rgb("#f2f2f2"),
+    side-muted: rgb("#c2c2c2"), rule: rgb("#dedede"), tag-bg: rgb("#ededed"),
+  ),
+  "print": (
+    name: "黑白打印", side: rgb("#000000"), accent: rgb("#000000"),
+    ink: rgb("#000000"), muted: rgb("#444444"), side-ink: rgb("#ffffff"),
+    side-muted: rgb("#bbbbbb"), rule: rgb("#888888"), tag-bg: rgb("#f0f0f0"),
+  ),
+  "bloom": (
+    name: "花信", side: rgb("#14408c"), accent: rgb("#1b65ee"),
+    ink: rgb("#30353c"), muted: rgb("#4c5e77"), side-ink: rgb("#eaf1fd"),
+    side-muted: rgb("#b3c8ea"), rule: rgb("#ccd8ea"), tag-bg: rgb("#e8f0fd"),
   ),
 )
 #let T = CV-THEMES.at(THEME)
@@ -144,7 +147,7 @@
   ),
   skills: (
     ("活动执行", ("流程编排", "志愿者管理", "现场应急", "供应商对接")),
-    ("办公与设计", ("Excel 排班", "PPT 汇报", "海报排版", "PS 基础")),
+    ("办公与设计", ("Excel 排版", "PPT 汇报", "海报排版", "PS 基础")),
   ),
   languages: (("中文", 5), ("英语", 3)),
   awards: ("优秀志愿者领队（2024）", "校级三等奖学金（2021）"),
@@ -214,16 +217,14 @@
 
 // 章节小标题 + 按实测宽度延展的横线（学自 impressive-impression，独立实现）
 #let side-heading(title) = {
-  set text(font: emph-font, size: 10.5pt, fill: T.side-ink)
-  layout(region => {
-    let w = measure(title).width + 6pt
-    let rest = region.width - w
-    if rest > 18pt {
-      box(title) + box(line(length: rest, stroke: 0.6pt + T.side-muted), height: 0.9em)
-    } else {
-      title
-    }
-  })
+  // 用 grid 的两列让横线自适应剩余宽度，避免 layout(measure) 估算越界
+  grid(
+    columns: (auto, 1fr),
+    column-gutter: 6pt,
+    align: horizon,
+    text(font: emph-font, size: 10.5pt, fill: T.side-ink, title),
+    line(length: 100%, stroke: 0.6pt + T.side-muted),
+  )
 }
 
 // 头像位：纯 Typst 绘制圆形姓名首字，不依赖外部图片文件
@@ -254,8 +255,9 @@
 
 // 语言点评分
 #let dot-rating(selected, total: 5) = {
+  // 选中点用侧栏前景亮色（side-ink），避免 print 等深色侧栏+深色 accent 时隐形
   let dots = range(total).map(i => box(
-    circle(radius: 2.6pt, fill: if i < selected { T.accent } else { T.side-muted.transparentize(55%) }),
+    circle(radius: 2.6pt, fill: if i < selected { T.side-ink } else { T.side-muted.transparentize(55%) }),
   ))
   grid(columns: total, column-gutter: 4pt, align: horizon + center, ..dots)
 }
