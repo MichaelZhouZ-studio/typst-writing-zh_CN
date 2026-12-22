@@ -4,31 +4,51 @@
 // ============================================================
 // 中文简历模板 · 时间轴单栏（A4）· Typst 0.15
 // 骨架：单栏 ATS 友好；日期左栏 + 圆点节点 + 右侧经历，窄栏自动降级为日期在标题上方
+// 本模板已并入原 zh-cv-ats 的 ATS 特性（ligatures:false、纯文本语义结构），单栏只保留这一套时间轴骨架。
 // 思想来源：宽度自适应降级与跨页时间轴（golixp-resume-zh-cn）、单栏语义结构与章节细线（basic-resume）；
 //   码与示例内容独立编写。
-// 用法：改 LANG（"zh" / "en"）、THEME 与 CV 字典；无图片、无第三方包依赖。
+// 用法：改 LANG（"zh" / "en"）、THEME（七主题之一）与 CV 字典；无图片、无第三方包依赖。
 // 编译：typst compile zh-cv-timeline.typ
 // ============================================================
 
 #let FONTSET = "source" // 供 typst_lint.py 按 source 分支校验
 
 #let LANG = "zh" // "zh" 或 "en"
-#let THEME = "ink" // ink / ocean / clay
+// 七主题注册表：与 data / sidebar 共用同一组命名，色值取自 golixp 原库主题（思想参考，代码独立）
+#let THEME = "teal" // teal / ivory / clay / pine / graphite / print / bloom
 #let CV-THEMES = (
-  "ink": (
-    name: "墨黑", accent: rgb("#2b4c6f"), ink: rgb("#1d2730"),
-    muted: rgb("#667482"), rule: rgb("#d9e0e7"), wash: rgb("#f2f5f8"),
+  "teal": (
+    name: "墨青", accent: rgb("#08665f"), ink: rgb("#263640"),
+    muted: rgb("#50636e"), rule: rgb("#cbd8d6"), wash: rgb("#eef5f4"),
   ),
-  "ocean": (
-    name: "海蓝", accent: rgb("#0d6e78"), ink: rgb("#1b2f33"),
-    muted: rgb("#5e7578"), rule: rgb("#d4e4e4"), wash: rgb("#eef6f5"),
+  "ivory": (
+    name: "象牙白", accent: rgb("#141413"), ink: rgb("#30302e"),
+    muted: rgb("#5e5d59"), rule: rgb("#dedcd1"), wash: rgb("#faf9f5"),
   ),
   "clay": (
-    name: "陶土", accent: rgb("#a15338"), ink: rgb("#332720"),
-    muted: rgb("#7b6b60"), rule: rgb("#e6dcd4"), wash: rgb("#faf3ee"),
+    name: "陶土", accent: rgb("#ad5034"), ink: rgb("#30302e"),
+    muted: rgb("#5e5d59"), rule: rgb("#dedcd1"), wash: rgb("#f0eee6"),
+  ),
+  "pine": (
+    name: "松绿", accent: rgb("#13743b"), ink: rgb("#303942"),
+    muted: rgb("#576370"), rule: rgb("#cbd3d9"), wash: rgb("#eef4f0"),
+  ),
+  "graphite": (
+    name: "石墨", accent: rgb("#1a1a1a"), ink: rgb("#262626"),
+    muted: rgb("#656565"), rule: rgb("#dedede"), wash: rgb("#f3f3f3"),
+  ),
+  "print": (
+    name: "黑白打印", accent: rgb("#000000"), ink: rgb("#000000"),
+    muted: rgb("#444444"), rule: rgb("#888888"), wash: rgb("#ffffff"),
+  ),
+  "bloom": (
+    name: "花信", accent: rgb("#1b65ee"), ink: rgb("#30353c"),
+    muted: rgb("#4c5e77"), rule: rgb("#ccd8ea"), wash: rgb("#eef3fc"),
   ),
 )
 #let T = CV-THEMES.at(THEME)
+// ATS 友好：关闭连字，避免文本提取误读（原 ATS 模板并入）
+#let ATS-FRIENDLY = true
 
 #let S-SANS = ("Source Han Sans",)
 #let S-SERIF = ("Source Han Serif SC",)
@@ -208,7 +228,8 @@
 
 // ---------- 页面 ----------
 #set document(title: CV.name + " · " + CV.role, author: CV.name)
-#set text(lang: "zh", region: "CN", font: body-font, size: 10pt, fill: T.ink)
+#set text(lang: "zh", region: "CN", font: body-font, size: 10pt, fill: T.ink,
+  ligatures: if ATS-FRIENDLY { false } else { true })
 #set page(paper: "a4", margin: (x: 2.2cm, top: 2.0cm, bottom: 1.9cm))
 #set par(leading: 0.65em, spacing: 0.55em, justify: false) // 实测约 1.40 倍行距
 
