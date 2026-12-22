@@ -37,7 +37,7 @@
 |---|---|---|
 | 主技能文件 | [`SKILL.md`](SKILL.md) | 五条原则、任务路由表、最小可用骨架、三模式速查、中文排版默认值、十二条硬规则、六步工作流、报错急救表、包选型、交付前检查清单 |
 | 专题参考（13 份） | [`references/`](references/) | 从语言语法到版式设计与编译排错，按需查阅，不必通读 |
-| 中文模板（10 套） | [`assets/templates/`](assets/templates/) | 均可直接编译，改内容即用；含学位论文、电子杂志长文、瑞士风幻灯片、学习笔记讲义、课程表、社媒图文卡 |
+| 中文模板（14 套） | [`assets/templates/`](assets/templates/) | 均可直接编译，改内容即用；含学位论文、电子杂志长文、瑞士风幻灯片、学习笔记讲义、课程表、社媒图文卡，以及 4 套互补的简历骨架 |
 | 辅助脚本（3 个） | [`scripts/`](scripts/) | 编译导出、中文排版预检、环境与字体体检 |
 
 ## 安装
@@ -126,6 +126,10 @@ python scripts/typst_lint.py 文档.typ --no-fonts       # 跳过字体安装检
 | `zh-notebook.typ` | 学习笔记/讲义 | 思源（可商用）`assets/templates/zh-notebook.typ`／自用 `assets/templates/classic/zh-notebook.typ` | 定理/定义/证明环境（计数器编号）、左色条笔记卡、概念卡、复习自测卡、章扉；3 套主题 `THEME` 换肤；双版本：顶层思源版（可商用）/ classic/ 方正版（书宋/黑体/楷体/小标宋） |
 | `zh-timetable.typ` | 课程表/周计划（A4 横版） | 思源（可商用）`assets/templates/zh-timetable.typ`／自用 `assets/templates/classic/zh-timetable.typ` | 节次 × 星期网格、课程类型色块（讲授/实验/研讨/体育/其他）、图例行；`COURSES`/`SLOTS`/`DAYS` 数据驱动；双版本：顶层思源黑体版 / classic/ 兰亭黑版 |
 | `zh-social-card.typ` | 社媒图文卡（3:5） | 思源（可商用）`assets/templates/zh-social-card.typ`／自用 `assets/templates/classic/zh-social-card.typ` | 小红书风知识卡：封面（tagline/作者胶囊）、编号胶囊标题、要点卡、页脚 chrome；3 套主题；一页一卡，`--ppi 150` 导 PNG 即发；双版本：顶层思源黑体字重分层 / classic/ 兰亭黑换族 |
+| `zh-cv-ats.typ` | 极简单栏 ATS 简历 | 思源 `assets/templates/zh-cv-ats.typ`／自用 `assets/templates/classic/zh-cv-ats.typ` | 单栏、无图标无彩块、`ligatures: false` 防 ATS 误读、章节细线与 2×2 定位原语；中英双语；无第三方包 |
+| `zh-cv-timeline.typ` | 时间轴单栏简历 | 思源 `assets/templates/zh-cv-timeline.typ`／自用 `assets/templates/classic/zh-cv-timeline.typ` | 日期左栏 + 圆点节点；`layout`/`measure` 按实测日期宽度决定时间轴或窄栏降级；3 套主题、中英双语 |
+| `zh-cv-data.typ` | 数据驱动双栏简历 | 思源 `assets/templates/zh-cv-data.typ`／自用 `assets/templates/classic/zh-cv-data.typ` | 一份 `CV` 字典 + `LAYOUT` 章节清单 + 主题注册表；WCAG AA 对比度守卫、字段与 id 校验；`#cv-doc` 可导入复用于多份定制 |
+| `zh-cv-sidebar.typ` | 彩色侧栏双栏简历 | 思源 `assets/templates/zh-cv-sidebar.typ`／自用 `assets/templates/classic/zh-cv-sidebar.typ` | `page.background` 侧栏底色 + 头像位（纯 Typst 绘制）、技能胶囊、圆点评分、按实测宽度延展的小标题横线；3 套主题 |
 | `refs.bib` | 示例文献库 | — | 中文期刊、英文会议、专著、学位论文各一条，可直接替换 |
 
 每个模板头部注释都写了调用参数与所需字体；字段说明与拆解见 [`references/10-范例库.md`](references/10-范例库.md)，版式设计方法与反模式见 [`references/12-版式设计.md`](references/12-版式设计.md)。
@@ -147,6 +151,7 @@ python scripts/typst_lint.py 文档.typ --no-fonts       # 跳过字体安装检
 | [`11-写作规范.md`](references/11-写作规范.md) | 结构、标题、图表、数字、单位、标点、文献、AI 写作注意 |
 | [`12-版式设计.md`](references/12-版式设计.md) | 设计五步、杂志/瑞士主题 token、双版本并存（顶层思源可商用 / classic/ 自用）与字族映射、字号音阶、行长行高、8pt 网格、版式骨架库、反模式、打磨评审与 Typst 版式坑 |
 | [`13-测验与练习.md`](references/13-测验与练习.md) | 测验卷/练习册/备考指南体裁：填空横线组件、题干组件、选项排版、答案表、提示框字位分离、组卷检查清单 |
+| [`14-简历版式与自适应.md`](references/14-简历版式与自适应.md) | 6 套 Universe 简历模板原始仓库学习拆解、四类骨架与自适应配平原则、选版决策树、反模式 |
 | [`typst-tutorial.typ`](tutorial/typst-tutorial.typ) | Typst 入门教程（Typst 写成，源码即示例）：快速上手 + 基础文档 + 学术写作 + Word→Typst 对照速查（四部分完整） |
 
 ## 目录结构
@@ -160,9 +165,9 @@ typst-writing/
 ├── references/               # 13 份专题参考
 │   ├── 01-语言与语法.md
 │   ├── …
-│   └── 12-版式设计.md
+│   └── 14-简历版式与自适应.md
 ├── assets/
-│   └── templates/            # 10 套中文模板 + refs.bib（每套含 classic/ 方正版）
+│   └── templates/            # 14 套中文模板 + refs.bib（每套含 classic/ 方正版）
 └── scripts/
     ├── typst_build.py        # 编译 PDF / 导出 PNG
     ├── typst_lint.py         # 中文排版预检
@@ -189,7 +194,7 @@ Issue、PR、模板投稿都欢迎：发现排错漏了哪类报错、哪个模�
 几条边界写在 [LICENSE](LICENSE) 的「第三方来源与授权边界」里，这里先说清楚：
 
 - **字体不随仓库分发**。模板只写字体名，编译前需自行安装并确认授权。方正字族中，个人非商业使用可按《方正字库家庭版用户许可协议》免费；商用需购买授权——方正官网的「免费商用字体」合集只收录方正书宋简体、方正楷体简体、方正仿宋简体、方正黑体简体 4 款，本仓库用的是它们的 GBK 版本，是否同样免费请向方正字库确认；方正小标宋、方正大标宋、方正兰亭系列不在免费范围内。思源宋体/黑体为 SIL OFL 1.1，可自由使用。
-- **方法论有出处**。版式设计部分参考了 [guizang-ppt-skill](https://github.com/op7418/guizang-ppt-skill)（AGPL-3.0）与 [huashu-design](https://github.com/alchaincyf/huashu-design)（MIT）的方法，学位论文模板参考了 [pkuthss-typst](https://github.com/pku-typst/pkuthss-typst)（MIT）的结构；都是方法论与结构层面的参考，代码用 Typst 独立重写，未复制其源码或文档原文。中文教程与术语参考 [Typst 中文社区导航](https://typst.dev/)（MIT）。 学习笔记、课程表、社媒卡三套模板的体裁思想分别参考 chengsi、lambda-notes、neat-timetable（AGPL-3.0）、rewind-note，均为思想层面参考、代码独立实现，详见 `LICENSE` 来源表。
+- **方法论有出处**。版式设计部分参考了 [guizang-ppt-skill](https://github.com/op7418/guizang-ppt-skill)（AGPL-3.0）与 [huashu-design](https://github.com/alchaincyf/huashu-design)（MIT）的方法，学位论文模板参考了 [pkuthss-typst](https://github.com/pku-typst/pkuthss-typst)（MIT）的结构；都是方法论与结构层面的参考，代码用 Typst 独立重写，未复制其源码或文档原文。中文教程与术语参考 [Typst 中文社区导航](https://typst.dev/)（MIT）。 学习笔记、课程表、社媒卡三套模板的体裁思想分别参考 chengsi、lambda-notes、neat-timetable（AGPL-3.0）、rewind-note；四套简历模板分别参考 altacv、basic-resume、golixp-resume-zh-cn、metronic、grotesk-cv、impressive-impression 的版式与自适应思想，均为思想层面参考、代码与示例独立实现，详见 `LICENSE` 来源表。
 - **依赖不打包**。`@preview` 包（如 `pointless-size:0.1.2`，MIT）在首次编译时由 Typst 包管理器下载，各自遵循原许可。
 
 本仓库按 MIT「现状」提供，不构成法律意见；商用、出版前请自行核实字体与第三方内容的授权。
