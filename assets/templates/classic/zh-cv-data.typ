@@ -17,7 +17,8 @@
 #let FONTSET = "founder" // 供 typst_lint.py 按 founder 分支校验
 
 #let LANG = "zh" // "zh" 或 "en"
-#let THEME = "cobalt" // cobalt / cedar / graphite
+// 七主题注册表：与 timeline / sidebar 共用同一组命名，色值取自 golixp 原库主题（思想参考，代码独立）
+#let THEME = "teal" // teal / ivory / clay / pine / graphite / print / bloom
 #let COL-RATIO = (62%, 38%)
 // 章节归属清单：按 id 取 CV.sections，注释掉即隐藏，顺序即展示顺序
 #let LAYOUT = (
@@ -27,17 +28,33 @@
 
 // ---------- 主题注册表与 helper（缺键即 panic） ----------
 #let THEMES = (
-  "cobalt": (
-    name: "钴蓝", accent: rgb("#24558c"), ink: rgb("#1c2733"),
-    wash: rgb("#eef3f9"), rule: rgb("#d8e2ec"), header-bg: rgb("#f5f8fc"),
+  "teal": (
+    name: "墨青", accent: rgb("#08665f"), ink: rgb("#263640"),
+    wash: rgb("#eef5f4"), rule: rgb("#cbd8d6"), header-bg: rgb("#f2f8f7"),
   ),
-  "cedar": (
-    name: "雪松", accent: rgb("#7a4b2a"), ink: rgb("#2f2620"),
-    wash: rgb("#faf3ec"), rule: rgb("#e7dcd1"), header-bg: rgb("#fcf7f1"),
+  "ivory": (
+    name: "象牙白", accent: rgb("#141413"), ink: rgb("#30302e"),
+    wash: rgb("#faf9f5"), rule: rgb("#dedcd1"), header-bg: rgb("#faf9f5"),
+  ),
+  "clay": (
+    name: "陶土", accent: rgb("#ad5034"), ink: rgb("#30302e"),
+    wash: rgb("#f0eee6"), rule: rgb("#dedcd1"), header-bg: rgb("#faf5ef"),
+  ),
+  "pine": (
+    name: "松绿", accent: rgb("#13743b"), ink: rgb("#303942"),
+    wash: rgb("#eef4f0"), rule: rgb("#cbd3d9"), header-bg: rgb("#f2f8f4"),
   ),
   "graphite": (
-    name: "石墨", accent: rgb("#46515e"), ink: rgb("#222831"),
-    wash: rgb("#f1f3f6"), rule: rgb("#dde1e7"), header-bg: rgb("#f7f8fa"),
+    name: "石墨", accent: rgb("#1a1a1a"), ink: rgb("#262626"),
+    wash: rgb("#f3f3f3"), rule: rgb("#dedede"), header-bg: rgb("#f7f7f7"),
+  ),
+  "print": (
+    name: "黑白打印", accent: rgb("#000000"), ink: rgb("#000000"),
+    wash: rgb("#ffffff"), rule: rgb("#888888"), header-bg: rgb("#ffffff"),
+  ),
+  "bloom": (
+    name: "花信", accent: rgb("#1b65ee"), ink: rgb("#30353c"),
+    wash: rgb("#eef3fc"), rule: rgb("#ccd8ea"), header-bg: rgb("#f4f8fe"),
   ),
 )
 #let th(cfg, key) = {
@@ -251,12 +268,12 @@
     #s.body
   ] else if s.id == "skills" [
     #for (group, items) in s.groups [
-      #block(above: 0.35em, below: 0.35em)[
-        #grid(columns: (4.6em, 1fr), column-gutter: 0.5em)[
-          #text(font: emph-font, size: 9.4pt, fill: T.ink, group)
-        ][
-          #text(size: 9.4pt, fill: MUTED, items.join(text(fill: T.rule)[" · "]))
-        ]
+      #block(above: 0.35em, below: 0.5em)[
+        #text(font: emph-font, size: 9.4pt, fill: T.ink, group)
+        #v(3pt)
+        // 标签用两列网格，续行各自对齐到列首，不用点分隔长串
+        #grid(columns: (1fr, 1fr), row-gutter: 4pt, column-gutter: 6pt,
+          ..items.map(it => text(size: 9pt, fill: MUTED, it)))
       ]
     ]
   ] else if "items" in s and s.items.len() > 0 and type(s.items.first()) == str [
@@ -265,10 +282,11 @@
   ] else if "items" in s [
     #for e in s.items [
       #block(above: 0.85em, below: 0.5em, breakable: true)[
+        // 标题单独占一行：去掉 org 挤压，避免「本科」被拆成两行；org 另起一行放在日期左侧
+        #strong-ink[#e.title]
         #grid(columns: (1fr, auto), align: left + top, column-gutter: 0.6em)[
-          #strong-ink[#e.title]
           #if "org" in e [
-            #text(size: 9pt, fill: MUTED)[#h(5pt) #e.org]
+            #text(size: 9pt, fill: MUTED)[#e.org]
           ]
         ][
           #text(size: 8.8pt, fill: MUTED, number-width: "tabular", e.period)
