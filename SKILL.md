@@ -51,7 +51,7 @@ Typst 把「标记语言 + 脚本语言 + 数学排版」合成一套系统：�
 ## 最小可用骨架（中文，复制即用）
 
 ```typst
-#set document(title: "文档标题", author: "作者")
+#set document(title: "文档标题", author: "<称呼>")  // author 取法见工作流 0.5 步：个人文档用偏好称呼，其他项目按文档内容填
 #set page(
   paper: "a4",
   margin: (x: 2.6cm, y: 2.54cm),
@@ -204,6 +204,16 @@ Typst 把「标记语言 + 脚本语言 + 数学排版」合成一套系统：�
 - 缺思源字体时引导安装：思源黑体 <https://github.com/adobe-fonts/source-han-sans>、思源宋体 <https://github.com/adobe-fonts/source-han-serif>（Noto Sans SC / Noto Serif SC 与思源同源但族名不同，不能顶替）。
 - 交付前跑字体检查：`python scripts/typst_lint.py assets/templates/<模板>.typ`（顶层思源版）或 `python scripts/typst_lint.py assets/templates/classic/<模板>.typ`（classic 自用版）。
 
+### 0.5 称呼偏好与文档属性（`#set document`）
+
+每份文档都要填文档属性，否则导出的 PDF 属性栏里作者是空的。
+
+1. **先读偏好**：动手前读本技能目录下的 `preferences.local.json`（与 `SKILL.md` 同目录；已写进 `.gitignore`，只留在本机、不提交）。
+2. **本设备第一次调用**（文件不存在）：只问这一次——「你愿意被怎么称呼？」——把回答写入该文件：`{"preferred_name": "<称呼>", "updated": "YYYY-MM-DD"}`。之后不要再问。
+3. **写进文档**：`#set document(title: "<文档标题>", author: "<称呼>")`；模板有 `author` / `authors` 参数就传称呼（如 `report.with(title: ..., author: "<称呼>")`）；`title` 填文档标题，不要填文件名。`keywords` 可选。这样导出 PDF 的属性栏（标题 / 作者）就有内容了。
+4. **其他项目按内容填**：文档本身已有明确作者时以文件内容为准，不要硬塞个人称呼——论文 / 简历的作者栏、报告署名、公文发文机关、替他人或机构排版的稿子、模板示例，都按文档里的作者填（公文填发文机关，不填个人）。
+5. **兜底**：文档里也看不出作者、又没有偏好文件可用时，再问用户；用户改口称呼，就更新 `preferences.local.json`。
+
 ### 1. 先定规格
 
 写之前先回答：文档类型（论文/报告/讲义/简历/幻灯片）、纸张与版心、字号行距、单双栏、是否中文、是否需要目录/页眉/文献。
@@ -344,6 +354,7 @@ Typst 是编程排版语言，能用代码知道位置和尺寸，就不该退�
 - [ ] 版式：只用一个主题/单锚点色；字号层级 ≤ 5 档且眯眼测试主角正确；正文行长 22–38 字、行高与行长匹配；间距落在同一 8pt 阶梯；无渐变/圆角/投影/每页三卡等反模式（见 [12-版式设计](references/12-版式设计.md) §10）。
 - [ ] 字体双版本：所用模板版本与工作流第 0 步的部署来源判定一致（本机长期自用 → `assets/templates/classic/` 方正版；从 GitHub 全新部署 → 先探测字体 + 询问，无方正字体或可能商用用顶层思源版）；classic/ 方正模板未被删除或覆盖；思源版只用 Source Han 族名、不混系统字体，方正版保留原方正族名与版式；方正版仿宋_GBK 字块里的英文/字母走 Times New Roman；`strong` / `emph` 在方正版靠换字族、在思源版可用真实字重，不用假粗斜。
 - [ ] 源文件无 `TODO`、占位文字、注释掉的旧版本。
+- [ ] 文档属性已填：`#set document(title: ..., author: ...)` 的 `title` 是文档标题而非文件名，`author` 不是「作者 / 姓名 / 编辑部 / typst-writing」这类占位——个人文档用偏好称呼，其他项目按文档内容填（工作流 0.5 步）。
 - [ ] 交付物包含 PDF、源文件、字体/包版本说明。
 
 ## 参考文件

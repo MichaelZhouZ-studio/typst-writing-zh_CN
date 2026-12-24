@@ -7,3 +7,6 @@ _tmp_preview/
 assets/templates/_*_check-*.png
 _*_check-*.png
 assets/templates/*-check.pdf
+
+# 本机偏好（称呼等），只留本机，不提交
+preferences.local.json

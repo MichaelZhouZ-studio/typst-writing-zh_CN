@@ -71,6 +71,8 @@ git clone https://github.com/MichaelZhouZ-studio/typst-writing.git "$env:USERPRO
 
 助手会自己按 `SKILL.md` 的流程走：定规格 → 搭语义骨架 → 配全局样式 → 填内容 → 编译修错 → 逐页视觉验收 → 交付。
 
+**第一次在某个设备上使用时**，助手会先问一次你愿意被怎么称呼，把回答写进技能目录下的 `preferences.local.json`（仅本机，已 gitignore、不随仓库提交）。之后每份个人文档都会通过 `#set document(author: ...)` 带上这个称呼，导出的 PDF 在属性栏里就能看到作者，而不是空白。文档本身已有明确作者时（论文、简历、替别人排的稿、公文发文机关），则按文档内容填写，不用个人称呼。
+
 ## Typst 入门教程
 
 有在线版和本地版供您选择，您可以看您个人的学习偏好。

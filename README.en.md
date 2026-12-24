@@ -69,6 +69,8 @@ Once installed, just describe what you need:
 
 The assistant follows the workflow in `SKILL.md`: set the spec → build the semantic skeleton → configure global styles → fill in content → compile and fix errors → inspect every rendered page → deliver.
 
+**On first use on a device**, the assistant asks once how you would like to be addressed and stores the answer in `preferences.local.json` inside the skill directory (local only, gitignored, never committed). Every personal document then sets `#set document(author: ...)` with that name, so the exported PDF shows an author instead of leaving the field blank. When the document itself names its author (a paper, a résumé, a piece typeset for someone else, a formal notice issued by an organisation), the author is taken from the document content instead of the preferred name.
+
 ### Using the scripts directly (optional)
 
 The scripts work without any AI assistant. They need Python 3.9+ and a local `typst` CLI (if missing, they fall back to the Python package from `pip install typst`).
