@@ -157,7 +157,7 @@
   body,
 ) = {
   let running-title = if doc-title != none { doc-title } else { title }
-  set document(title: running-title, author: signer)
+  set document(title: running-title, author: signer, description: if doc-title != none { "标准文书：" + doc-title } else { "标准文书" }, keywords: ("标准文书", "公文"))
 
   // 行高系数（一行文字高度 ÷ 字号，实测）：思源黑体 0.7331
   let serif-r =  0.7288 

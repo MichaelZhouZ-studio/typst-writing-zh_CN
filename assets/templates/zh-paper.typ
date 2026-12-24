@@ -29,7 +29,7 @@
   keywords: (),
   body,
 ) = {
-  set document(title: title, author: authors.join("、"))
+  set document(title: title, author: authors.join("、"), description: "学术论文：" + title, keywords: keywords)
 
   set page(
     paper: "a4",

@@ -71,7 +71,7 @@ git clone https://github.com/MichaelZhouZ-studio/typst-writing.git "$env:USERPRO
 
 助手会自己按 `SKILL.md` 的流程走：定规格 → 搭语义骨架 → 配全局样式 → 填内容 → 编译修错 → 逐页视觉验收 → 交付。
 
-**第一次在某个设备上使用时**，助手会先问一次你愿意被怎么称呼，把回答写进技能目录下的 `preferences.local.json`（仅本机，已 gitignore、不随仓库提交）。之后**用本技能创建的每一份 `.typ`**——不管用模板还是从零写——都会写 `#set document(title: ..., author: ...)`，导出的 PDF 属性栏里就有标题和作者，不再是空白；个人文档的 `author` 用这个称呼，文档本身已有明确作者时（论文、简历、替别人排的稿、公文发文机关）则按文档内容填写。
+**第一次在某个设备上使用时**，助手会先问一次你愿意被怎么称呼，把回答写进技能目录下的 `preferences.local.json`（仅本机，已 gitignore、不随仓库提交）。之后**用本技能创建的每一份 `.typ`**——不管用模板还是从零写——都会写全 `#set document(title: ..., author: ..., description: ..., keywords: ...)`，导出的 PDF 属性栏里标题、作者、主题、关键字都有内容；创建程序由 Typst 自动填，制作工具在用 `scripts/typst_build.py` 编译时自动补（需本机有 PyMuPDF），直接 `typst compile` 会留空。个人文档的 `author` 用这个称呼，文档本身已有明确作者时（论文、简历、替别人排的稿、公文发文机关）则按文档内容填写。
 
 ## Typst 入门教程
 

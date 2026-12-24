@@ -56,7 +56,7 @@
 #let free-cell = align(center, text(fill: rgb("#c0c0c0"), size: 9pt)[—])
 
 // ---------- 全局样式（A4 横版） ----------
-#set document(title: "课程表模板", author: "姓名")
+#set document(title: "课程表模板", author: "姓名", description: "课程表模板", keywords: ("课程表", "Typst"))
 #set page(
   paper: "a4", flipped: true,
   margin: (x: 12mm, y: 12mm),

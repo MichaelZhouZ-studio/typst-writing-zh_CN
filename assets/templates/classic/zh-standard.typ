@@ -101,7 +101,7 @@
   body,
 ) = {
   let running-title = if doc-title != none { doc-title } else { title }
-  set document(title: running-title, author: signer)
+  set document(title: running-title, author: signer, description: if doc-title != none { "标准文书：" + doc-title } else { "标准文书" }, keywords: ("标准文书", "公文"))
 
   let hb = ss-ratio * body-size  // 正文行高
   let fs = ("FZFangSong-Z02", "FangSong")

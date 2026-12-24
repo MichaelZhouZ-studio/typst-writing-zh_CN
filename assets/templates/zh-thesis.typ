@@ -142,7 +142,7 @@
 ) = {
   let book-title = if book-title == none { school + thesis-name } else { book-title }
 
-  set document(title: title, author: author)
+  set document(title: title, author: author, description: "学位论文：" + title, keywords: keywords)
 
   // ---------- 全局排版 ----------
   set page(

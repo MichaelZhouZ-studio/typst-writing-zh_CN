@@ -22,7 +22,7 @@
   body,
 ) = {
   // ---------- 文档属性 ----------
-  set document(title: title, author: author)
+  set document(title: title, author: author, description: if subtitle != none { title + " · " + subtitle } else { title }, keywords: keywords)
 
   // ---------- 页面与字体 ----------
   set page(

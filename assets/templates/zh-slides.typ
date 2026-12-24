@@ -24,7 +24,7 @@
 
 
 // 文档属性：导出 PDF 的属性栏；换标题/作者时改这里（个人文档 author 用偏好称呼，见 SKILL.md 工作流 0.5 步）
-#set document(title: "幻灯片标题", author: "作者")
+#set document(title: "幻灯片标题", author: "作者", description: "幻灯片模板", keywords: ("幻灯片", "Typst"))
 
 #set page(
   paper: "presentation-16-9",

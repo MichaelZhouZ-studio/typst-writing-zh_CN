@@ -287,7 +287,7 @@
 }
 
 // ---------- 页面 ----------
-#set document(title: CV.name + " · " + CV.role, author: CV.name)
+#set document(title: CV.name + " · " + CV.role, author: CV.name, description: CV.name + " 的简历（" + CV.role + "）", keywords: ("简历", CV.role))
 #set text(lang: "zh", region: "CN") // 全局默认；下方按 LANG 覆盖
 #set page(
   paper: "a4", margin: 0pt, fill: rgb("#ffffff"),

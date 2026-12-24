@@ -33,7 +33,7 @@
 #let accent-word(body) = text(font: FZ-LT-DB, fill: CT.accent, body)
 
 // ---------- 页面（3:5 卡，一页一卡） ----------
-#set document(title: "社媒图文卡", author: "作者")
+#set document(title: "社媒图文卡", author: "作者", description: "社媒图文卡模板", keywords: ("社媒图文", "知识卡片"))
 #set page(
   width: 480pt, height: 800pt,
   margin: (x: 34pt, y: 40pt),

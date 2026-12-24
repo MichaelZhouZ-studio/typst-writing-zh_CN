@@ -84,7 +84,7 @@
 )
 
 // ---------- 全局默认 ----------
-#set document(title: "网格，是看不见的秩序 · Swiss Slides", author: "typst-writing")
+#set document(title: "网格，是看不见的秩序 · Swiss Slides", author: "typst-writing", description: "瑞士国际主义风幻灯片模板", keywords: ("幻灯片", "瑞士网格", "Typst"))
 #set text(lang: "zh", region: "CN", font: SRC-LT-R, size: 12.5pt, fill: T.ink)
 #set par(justify: false, leading: 0.72em, spacing: 0.8em, first-line-indent: 0em)
 

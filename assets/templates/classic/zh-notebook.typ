@@ -39,7 +39,7 @@
 #let kai(body) = text(font: FZ-KAI, body)
 
 // ---------- 全局样式 ----------
-#set document(title: "学习笔记模板", author: "姓名")
+#set document(title: "学习笔记模板", author: "姓名", description: "学习笔记模板", keywords: ("学习笔记", "Typst"))
 #set page(
   paper: "a4",
   margin: (top: 23mm, bottom: 23mm, left: 25mm, right: 23mm),

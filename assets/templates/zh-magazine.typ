@@ -97,7 +97,7 @@
 #let mag-sub = "THE QUIET GRID"
 
 // ---------- 全局排版：中文长文默认值 ----------
-#set document(title: mag-title + " · " + mag-sub, author: "编辑部")
+#set document(title: mag-title + " · " + mag-sub, author: "编辑部", description: "电子杂志长文：" + mag-title, keywords: ("电子杂志", "长文"))
 #set text(lang: "zh", region: "CN", font: SRC-SONG, size: 10.5pt, fill: T.ink)
 #set par(
   justify: true,

@@ -14,6 +14,11 @@
     0  成功（可能有警告）
     1  编译失败
     2  参数/环境错误
+
+PDF 元数据：Typst 自己会写 标题 / 作者 / 主题 / 关键字 / 创建程序（/Title /Author
+/Subject /Keywords /Creator），但不写「制作工具」（/Producer）。编译完成后若本机装有
+PyMuPDF（pip install pymupdf），本脚本会把 /Producer 增量补成与 /Creator 相同的值；
+没有该库或直接用 `typst compile` 时，制作工具一栏保持为空，其余字段不受影响。
 """
 
 from __future__ import annotations
@@ -62,6 +67,40 @@ def normalize_png_output(output: str) -> str:
     return output
 
 
+def fill_pdf_producer(pdf_path: Path) -> None:
+    """把 PDF 的「制作工具」(/Producer) 补成与「创建程序」(/Creator) 相同。
+
+    Typst 只写 /Creator（如 "Typst 0.15.1"），不写 /Producer，PDF 属性栏里
+    制作工具一栏就是空的。用 PyMuPDF 增量保存补上，不重排页面、不动其他元数据。
+    没装 PyMuPDF 时静默跳过（不影响编译结果）。
+    """
+    try:
+        if not pdf_path.exists():
+            return
+        try:
+            import pymupdf as fitz  # type: ignore
+        except ImportError:
+            import fitz  # type: ignore
+        doc = fitz.open(str(pdf_path))
+        try:
+            md = dict(doc.metadata or {})
+            if md.get("producer"):
+                return
+            md["producer"] = md.get("creator") or "Typst"
+            doc.set_metadata(md)
+            doc.save(
+                str(pdf_path),
+                incremental=True,
+                encryption=fitz.PDF_ENCRYPT_KEEP,
+            )
+        finally:
+            doc.close()
+    except ImportError:
+        pass
+    except Exception as exc:  # noqa: BLE001 - 元数据补写失败不应影响编译结果
+        eprint(f"提示：未能补写 PDF 制作工具（/Producer）：{exc}")
+
+
 def run_cli(args: argparse.Namespace, cli: str, output: str | None) -> int:
     cmd = [cli, "compile", args.input]
     if output:
@@ -87,7 +126,11 @@ def run_cli(args: argparse.Namespace, cli: str, output: str | None) -> int:
     except OSError as exc:
         eprint(f"无法启动 typst CLI: {exc}")
         return 2
-    return 0 if proc.returncode == 0 else 1
+    if proc.returncode != 0:
+        return 1
+    if not args.png and not args.watch and output:
+        fill_pdf_producer(Path(output))
+    return 0
 
 
 def run_python(args: argparse.Namespace, output: str | None) -> int:
@@ -141,6 +184,8 @@ def run_python(args: argparse.Namespace, output: str | None) -> int:
         # 返回 None 通常意味着编译器没有产生输出。
         eprint("注意：编译器没有返回输出数据，请检查输出路径。")
         return 1
+    if not args.png and output:
+        fill_pdf_producer(Path(output))
     return 0
 
 

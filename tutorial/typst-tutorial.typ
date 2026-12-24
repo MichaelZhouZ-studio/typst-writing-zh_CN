@@ -5,7 +5,7 @@
 
 #import "@preview/pointless-size:0.1.2": zh
 
-#set document(title: "Typst 入门教程", author: "typst-writing")
+#set document(title: "Typst 入门教程", author: "typst-writing", description: "Typst 中文入门教程：快速上手、基础文档、学术写作与 Word 对照", keywords: ("Typst", "中文排版", "入门教程"))
 #set page(paper: "a4", margin: 2.5cm)
 #set text(
   lang: "zh",

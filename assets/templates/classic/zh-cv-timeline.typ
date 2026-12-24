@@ -234,7 +234,7 @@
 }
 
 // ---------- 页面 ----------
-#set document(title: CV.name + " · " + CV.role, author: CV.name)
+#set document(title: CV.name + " · " + CV.role, author: CV.name, description: CV.name + " 的简历（" + CV.role + "）", keywords: ("简历", CV.role))
 #set text(lang: "zh", region: "CN", font: body-font, size: 10pt, fill: T.ink,
   ligatures: if ATS-FRIENDLY { false } else { true })
 #set page(paper: "a4", margin: (x: 2.2cm, top: 2.0cm, bottom: 1.9cm))
