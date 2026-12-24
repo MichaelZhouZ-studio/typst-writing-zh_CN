@@ -33,7 +33,7 @@ Scenarios covered: course papers, academic papers, technical reports, theses, ma
 
 | Item | Where | Notes |
 |---|---|---|
-| Main skill file | [`SKILL.md`](SKILL.md) | Five principles, task routing table, minimal starter, three-mode cheat sheet, Chinese typography defaults, twelve hard rules, six-step workflow, error first-aid table, package selection, pre-delivery checklist |
+| Main skill file | [`SKILL.md`](SKILL.md) | Five principles, task routing table, minimal starter, three-mode cheat sheet, Chinese typography defaults, fourteen hard rules, six-step workflow, error first-aid table, package selection, pre-delivery checklist |
 | Topic references (13) | [`references/`](references/) | From syntax to layout design and debugging; read on demand, not cover to cover |
 | Chinese templates (7) | [`assets/templates/`](assets/templates/) | All compile as-is; replace the content and go — including thesis, magazine-style long read, and Swiss-style slides |
 | Helper scripts (3) | [`scripts/`](scripts/) | Build/export, pre-compile typography lint, and environment/font checkup |
@@ -144,7 +144,7 @@ Each template's header comment documents its parameters and required fonts; fiel
 | [`10-范例库.md`](references/10-范例库.md) | Complete compilable examples with walkthroughs |
 | [`11-写作规范.md`](references/11-写作规范.md) | Structure, headings, figures and tables, numbers, units, punctuation, citations, AI-writing caveats |
 | [`12-版式设计.md`](references/12-版式设计.md) | Five-step design process, magazine/Swiss theme tokens, dual-version directories (top-level Source Han commercial-OK / classic/ personal) and font mapping, type scale, measure and leading, 8pt spacing, layout skeletons, anti-patterns, polish and critique, Typst layout pitfalls |
-| [`14-简历版式与自适应.md`](references/14-简历版式与自适应.md) | Study breakdown of six Universe CV packages and their source repos, three complementary skeletons sharing a seven-theme registry, `layout`/`measure` adaptation, selection guide and anti-patterns |
+| [`14-简历版式与自适应.md`](references/14-简历版式与自适应.md) | Study breakdown of six Universe CV packages and their source repos, three complementary skeletons sharing a seven-theme registry, `layout`/`measure` adaptation, selection guide and anti-patterns; §7 one-page CV balancing and multi-role config; §8 replicating an existing layout, flow-based body, single-column alignment, Typst pitfalls, multi-version convergence |
 | [`13-测验与练习.md`](references/13-测验与练习.md) | Quiz/workbook/exam-prep genre: fill-in blank component, question stems, options layout, answer tables, callout font-slot separation, quiz checklist |
 | [`typst-tutorial.typ`](tutorial/typst-tutorial.typ) | Typst beginner tutorial (written in Typst, source is the example): quick start + basic documents + academic writing + Word→Typst cheat sheet (all four parts complete) |
 
