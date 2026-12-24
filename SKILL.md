@@ -361,7 +361,7 @@ Typst 是编程排版语言，能用代码知道位置和尺寸，就不该退�
 11. [11-写作规范](references/11-写作规范.md)：结构、标题、图表、数字、单位、标点、文献、AI 写作注意。
 12. [12-版式设计](references/12-版式设计.md)：设计五步、杂志/瑞士主题 token、双版本并存目录（顶层思源默认 / classic/ 自用）与字族映射、字号音阶、行长行高、8pt 网格、版式骨架库、反模式、打磨与评审、Typst 版式坑。
 13. [13-测验与练习](references/13-测验与练习.md)：测验卷/练习册/备考指南体裁——填空横线 `blank()` 组件、题干组件、选项排版、答案表、提示框字位分离（标题黑体位+内容楷体位）、组卷检查清单。
-14. [14-简历版式与自适应](references/14-简历版式与自适应.md)：6 套 Universe 简历模板的原始仓库学习拆解、四类互补骨架、layout/measure 自适应配平、对比度守卫、中英双语与选版决策树。
+14. [14-简历版式与自适应](references/14-简历版式与自适应.md)：6 套 Universe 简历模板的原始仓库学习拆解、四类互补骨架、layout/measure 自适应配平、对比度守卫、中英双语与选版决策树；附中文一页简历墨迹配平、孤行/拆词 `#box`、仿宋西文回退与多岗位单分支配置实战（§7）。
 
 模板：`assets/templates/zh-report.typ`（技术报告）、`zh-standard.typ`（标准文书）、`zh-paper.typ`（学术论文）、`zh-slides.typ`（幻灯片）、`zh-thesis.typ`（学位论文）、`zh-magazine.typ`（电子杂志长文）、`zh-swiss-slides.typ`（瑞士风幻灯片）、`zh-notebook.typ`（学习笔记/讲义）、`zh-timetable.typ`（课程表/周计划，A4 横版）、`zh-social-card.typ`（社媒图文卡，3:5）、`zh-cv-timeline.typ`（时间轴单栏简历，已并入 ATS 友好特性）、`zh-cv-data.typ`（数据驱动双栏简历）、`zh-cv-sidebar.typ`（彩色侧栏双栏简历）。每套模板在 `assets/templates/classic/` 下有同名方正字族自用版。
 
