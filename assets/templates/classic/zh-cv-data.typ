@@ -301,6 +301,7 @@
 #let cv-doc(cv, theme: T, ratio: COL-RATIO, lang: LANG) = {
   let data = validate(cv)
   let b = data.basics
+  set document(title: b.name + " · " + b.role, author: b.name) // PDF 属性栏；author 按实际作者 / 偏好称呼填（SKILL.md 0.5 步）
   set text(lang: "zh", region: "CN") // 默认；下方按 lang 覆盖
   set page(paper: "a4", margin: (x: 1.9cm, top: 1.8cm, bottom: 1.8cm), fill: rgb("#ffffff"))
   set text(font: body-font, size: 9.8pt, fill: theme.ink,

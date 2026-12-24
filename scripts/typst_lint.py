@@ -12,6 +12,7 @@
       顶层思源模板带 FONTSET="source" 只校验思源族名，classic/ 自用模板带
       FONTSET="founder" 只校验方正族名；无标记的旧文件按原逻辑校验）
     - 中文文档是否设置 lang/region
+    - 是否写了 #set document(title, author)（缺了 PDF 属性栏是空的；占位 author 给 INFO）
     - 反斜杠路径（Typst 0.15 起禁止）
     - @preview 包是否漏写版本
     - LaTeX / Markdown 语法残留
@@ -243,6 +244,34 @@ def lint_text(path: Path, text: str, fonts: set[str] | None) -> Report:
             report.add("WARN", 1, '中文文档未设置 lang: "zh"，断行和标点会按英文规则处理')
         if not re.search(r'region\s*:\s*"(CN|TW|HK)"', text):
             report.add("INFO", 1, '建议设置 region: "CN"（或 TW/HK）')
+
+    # 文档属性：每份交付文档都应有 #set document(title: ..., author: ...)，否则 PDF 属性栏是空的
+    doc = re.search(r"set\s+document\s*\(", text)
+    if not doc:
+        report.add(
+            "WARN", 1,
+            "缺少 #set document(title: ..., author: ...)，导出的 PDF 属性栏会是空的",
+        )
+    else:
+        depth, end = 0, min(len(text), doc.end() + 2000)
+        for i in range(doc.end() - 1, end):
+            if text[i] == "(":
+                depth += 1
+            elif text[i] == ")":
+                depth -= 1
+                if depth == 0:
+                    end = i
+                    break
+        body = text[doc.end():end]
+        if not re.search(r"\bauthor\s*:", body):
+            report.add("WARN", 1, "set document 缺少 author，导出的 PDF 作者栏会是空的")
+        else:
+            am = re.search(r'\bauthor\s*:\s*"([^"]*)"', body)
+            if am and am.group(1).strip() in ("作者", "姓名", "佚名", "编辑部", "typst-writing", "Your Name"):
+                report.add(
+                    "INFO", 1,
+                    f'set document 的 author 仍是占位 "{am.group(1)}"，交付前改成实际作者或偏好称呼',
+                )
 
     for key, lineno in refs:
         if key not in labelled:
